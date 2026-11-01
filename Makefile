@@ -369,6 +369,7 @@ SOURCES += src/simutrans/descriptor/reader/tunnel_reader.cc
 SOURCES += src/simutrans/descriptor/reader/vehicle_reader.cc
 SOURCES += src/simutrans/descriptor/reader/way_obj_reader.cc
 SOURCES += src/simutrans/descriptor/reader/way_reader.cc
+SOURCES += src/simutrans/descriptor/reader/multires_reader.cc
 SOURCES += src/simutrans/descriptor/reader/xref_reader.cc
 SOURCES += src/simutrans/descriptor/sound_desc.cc
 SOURCES += src/simutrans/descriptor/tunnel_desc.cc

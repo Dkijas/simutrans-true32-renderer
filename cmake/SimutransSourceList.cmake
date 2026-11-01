@@ -61,6 +61,7 @@ target_sources(simutrans PRIVATE
 	src/simutrans/descriptor/reader/vehicle_reader.cc
 	src/simutrans/descriptor/reader/way_obj_reader.cc
 	src/simutrans/descriptor/reader/way_reader.cc
+	src/simutrans/descriptor/reader/multires_reader.cc
 	src/simutrans/descriptor/reader/xref_reader.cc
 	src/simutrans/descriptor/sound_desc.cc
 	src/simutrans/descriptor/tunnel_desc.cc

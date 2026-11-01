@@ -211,7 +211,13 @@ if (SIMUTRANS_MULTI_THREAD)
 endif (SIMUTRANS_MULTI_THREAD)
 
 if (SIMUTRANS_BACKEND STREQUAL "sdl2")
-	target_sources(simutrans PRIVATE src/simutrans/display/simgraph16.cc src/simutrans/sys/simsys_s2.cc src/simutrans/sound/sdl2_sound.cc)
+	# SIMUTRANS_TRUE32=ON compiles the 32-bit renderer instead of simgraph16 and
+	# sets COLOUR_DEPTH=32, which is what simgraph.cc keys g_simgraph32 off.
+	if (SIMUTRANS_TRUE32)
+		target_sources(simutrans PRIVATE src/simutrans/display/simgraph32.cc src/simutrans/display/stlab_xr32.cc src/simutrans/sys/simsys_s2.cc src/simutrans/sound/sdl2_sound.cc)
+	else ()
+		target_sources(simutrans PRIVATE src/simutrans/display/simgraph16.cc src/simutrans/sys/simsys_s2.cc src/simutrans/sound/sdl2_sound.cc)
+	endif ()
 	target_include_directories(simutrans PRIVATE ${SDL2_INCLUDE_DIRS})
 	if (MINGW)
 		target_link_libraries(simutrans PRIVATE ${SDL2_STATIC_LIBRARIES})
@@ -224,7 +230,11 @@ if (SIMUTRANS_BACKEND STREQUAL "sdl2")
 	else ()
 		target_link_libraries(simutrans PRIVATE PkgConfig::SDL2)
 	endif ()
-	target_compile_definitions(simutrans PRIVATE COLOUR_DEPTH=16)
+	if (SIMUTRANS_TRUE32)
+		set(SIMUTRANS_COLOUR_DEPTH 32)
+	else ()
+		set(SIMUTRANS_COLOUR_DEPTH 16)
+	endif ()
 
 elseif (SIMUTRANS_BACKEND STREQUAL "sdl3")
 	# Asking for a backend whose library is missing has to say so. Without this
@@ -240,14 +250,23 @@ elseif (SIMUTRANS_BACKEND STREQUAL "sdl3")
 			"or the sdl3 vcpkg port) and configure again.")
 	endif ()
 
-	# SDL3 as the platform layer, with the EXISTING software renderer on top:
-	# simgraph16 still draws into a CPU framebuffer, exactly as for sdl2.
+	# SDL3 as the platform layer, with a software renderer on top drawing into a
+	# CPU framebuffer, exactly as for sdl2: simgraph16 at 16 bit, simgraph32 at
+	# 32 bit. simsys_s3.cc is already written against PIXVAL rather than against
+	# a fixed width - the framebuffer, its pitch, the pixel format and its alpha
+	# mask all follow COLOUR_DEPTH - so selecting the renderer is all that this
+	# needs.
 	# Sound is sdl3_sound.cc, the SDL3 counterpart of the sdl2_sound.cc the
 	# sdl2 backend uses. Music is not an SDL concern for either backend: it
 	# comes from the same per-platform routines, selected further down, unless
 	# SIMUTRANS_USE_SDL3_MIXER is set.
-	target_sources(simutrans PRIVATE src/simutrans/display/simgraph16.cc src/simutrans/sys/simsys_s3.cc
-		src/simutrans/sound/sdl3_sound.cc)
+	if (SIMUTRANS_TRUE32)
+		target_sources(simutrans PRIVATE src/simutrans/display/simgraph32.cc src/simutrans/display/stlab_xr32.cc src/simutrans/sys/simsys_s3.cc
+			src/simutrans/sound/sdl3_sound.cc)
+	else ()
+		target_sources(simutrans PRIVATE src/simutrans/display/simgraph16.cc src/simutrans/sys/simsys_s3.cc
+			src/simutrans/sound/sdl3_sound.cc)
+	endif ()
 	target_include_directories(simutrans PRIVATE ${SDL3_INCLUDE_DIRS})
 	if (MINGW)
 		# The static libSDL3.a pulls in a long tail of Windows libraries
@@ -265,7 +284,11 @@ elseif (SIMUTRANS_BACKEND STREQUAL "sdl3")
 	else ()
 		target_link_libraries(simutrans PRIVATE PkgConfig::SDL3)
 	endif ()
-	target_compile_definitions(simutrans PRIVATE COLOUR_DEPTH=16)
+	if (SIMUTRANS_TRUE32)
+		set(SIMUTRANS_COLOUR_DEPTH 32)
+	else ()
+		set(SIMUTRANS_COLOUR_DEPTH 16)
+	endif ()
 
 	# Opt-in: music through SDL3_mixer, mixed into the sound stream above. It
 	# replaces the per-platform MIDI routine (and FluidSynth, which SDL3_mixer
@@ -311,11 +334,11 @@ elseif (SIMUTRANS_BACKEND STREQUAL "sdl3")
 elseif (SIMUTRANS_BACKEND STREQUAL "gdi")
 	target_sources(simutrans PRIVATE src/simutrans/display/simgraph16.cc src/simutrans/sys/simsys_w.cc ${BACKUP_SOUND} )
 	target_link_libraries(simutrans PRIVATE imm32 xaudio2_8)
-	target_compile_definitions(simutrans PRIVATE COLOUR_DEPTH=16)
+	set(SIMUTRANS_COLOUR_DEPTH 16)
 
 elseif (SIMUTRANS_BACKEND STREQUAL "none")
 	target_sources(simutrans PRIVATE src/simutrans/display/simgraph0.cc src/simutrans/sys/simsys_posix.cc src/simutrans/sound/no_sound.cc src/simutrans/music/no_midi.cc)
-	target_compile_definitions(simutrans PRIVATE COLOUR_DEPTH=0)
+	set(SIMUTRANS_COLOUR_DEPTH 0)
 
 else ()
 	# An unknown name used to fall through to the headless build with a warning, so
@@ -325,6 +348,14 @@ else ()
 		"sdl2, sdl3, gdi and none, all lowercase. Stopping rather than compiling headless.")
 endif ()
 
+
+# COLOUR_DEPTH decides the width of PIXVAL, and sys/simsys.h declares three
+# functions in terms of it. simusquirrel is an OBJECT library linked into the
+# same executable and one of its sources includes that header, so it has to be
+# told the same value; otherwise the two halves of one binary disagree about
+# what a screen pixel is.
+target_compile_definitions(simutrans     PRIVATE COLOUR_DEPTH=${SIMUTRANS_COLOUR_DEPTH})
+target_compile_definitions(simusquirrel  PRIVATE COLOUR_DEPTH=${SIMUTRANS_COLOUR_DEPTH})
 
 #
 # Link dependencies

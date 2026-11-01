@@ -370,9 +370,16 @@ resolution dr_query_screen_resolution()
 
 bool internal_create_surfaces(int tex_width, int tex_height)
 {
-	// The pixel format needs to match the graphics code within simgraph16.cc.
-	// Note that alpha is handled by simgraph16, not by SDL.
+	// The pixel format has to match the graphics code: RGB565 for
+	// simgraph16.cc, ARGB8888 for simgraph32.cc. Alpha inside the
+	// framebuffer is handled by the renderer, not by SDL - but ARGB8888
+	// carries an alpha mask and the check below must expect it.
+#if COLOUR_DEPTH == 32
+	const Uint32 pixel_format  = SDL_PIXELFORMAT_ARGB8888;
+	const Uint32 expected_amask = 0xFF000000u;
+#else
 	const Uint32 pixel_format = SDL_PIXELFORMAT_RGB565;
+#endif
 
 #ifdef MSG_LEVEL
 	// List all render drivers and their supported pixel formats.
@@ -424,17 +431,24 @@ bool internal_create_surfaces(int tex_width, int tex_height)
 		return false;
 	}
 
-	// Color component bitmasks for the RGB565 pixel format used by simgraph16.cc
+	// Color component bitmasks for the pixel format the renderer writes
 	int bpp;
 	Uint32 rmask, gmask, bmask, amask;
 	if(  !SDL_PixelFormatEnumToMasks( pixel_format, &bpp, &rmask, &gmask, &bmask, &amask )  ) {
 		dbg->error( "internal_create_surfaces(SDL2)", "Pixel format error. Couldn't generate masks: %s", SDL_GetError() );
 		return false;
 	}
+#if COLOUR_DEPTH == 32
+	else if(  bpp != COLOUR_DEPTH  ||  amask != expected_amask  ) {
+		dbg->error( "internal_create_surfaces(SDL2)", "Pixel format error. Bpp got %d, needed %d. Amask got %u, needed %u.", bpp, COLOUR_DEPTH, amask, expected_amask );
+		return false;
+	}
+#else
 	else if(  bpp != COLOUR_DEPTH  ||  amask != 0  ) {
 		dbg->error( "internal_create_surfaces(SDL2)", "Pixel format error. Bpp got %d, needed %d. Amask got %d, needed 0.", bpp, COLOUR_DEPTH, amask );
 		return false;
 	}
+#endif
 
 	screen = SDL_CreateRGBSurface( 0, tex_width, tex_height, bpp, rmask, gmask, bmask, amask );
 	if(  screen == NULL  ) {
@@ -513,12 +527,14 @@ void dr_os_close()
 
 
 // resizes screen
-int dr_textur_resize(unsigned short** const textur, int tex_w, int const tex_h)
+int dr_textur_resize(PIXVAL** const textur, int tex_w, int const tex_h)
 {
 	// enforce multiple of 16 pixels, or there are likely mismatches
 	const int tex_pitch = max((tex_w + 15) & 0x7FF0, 16);
 
+#if COLOUR_DEPTH != 32
 	SDL_UnlockTexture( screen_tx );
+#endif
 	if(  tex_pitch != screen->w  ||  tex_h != screen->h  ) {
 		// Recreate the SDL surfaces at the new resolution.
 		// First free surface and then renderer.
@@ -550,14 +566,21 @@ int dr_textur_resize(unsigned short** const textur, int tex_w, int const tex_h)
 }
 
 
-unsigned short *dr_textur_init()
+PIXVAL *dr_textur_init()
 {
+#if COLOUR_DEPTH == 32
+	// The framebuffer is the surface; dr_flush() uploads it with
+	// SDL_UpdateTexture. Holding a lock on the streaming texture meanwhile
+	// leaves D3D9 showing a black ARGB8888 texture, so no lock is taken.
+	return (PIXVAL*)screen->pixels;
+#else
 	// SDL_LockTexture modifies pixels, so copy it first
 	void *pixels = screen->pixels;
 	int pitch = screen->pitch;
 
 	SDL_LockTexture( screen_tx, NULL, &pixels, &pitch );
-	return (unsigned short*)screen->pixels;
+	return (PIXVAL*)screen->pixels;
+#endif
 }
 
 
