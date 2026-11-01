@@ -236,7 +236,16 @@ int dr_os_open(const scr_size window_size, sint16 fs)
 	header.biClrUsed       = 0;
 	header.biClrImportant  = 0;
 	DWORD* const masks = (DWORD*)AllDib->bmiColors;
-#ifdef RGB555
+#if COLOUR_DEPTH == 32
+	// the framebuffer is ARGB8888; BI_RGB at 32 bpp describes exactly that
+	// (validated against the DIB masks with a standalone control). The
+	// RGB565 bit fields below would make GDI read 16 bit masks out of
+	// 32 bit words.
+	header.biCompression   = BI_RGB;
+	masks[0]               = 0;
+	masks[1]               = 0;
+	masks[2]               = 0;
+#elif defined(RGB555)
 	masks[0]               = 0x01;
 	masks[1]               = 0x02;
 	masks[2]               = 0x03;
@@ -277,7 +286,7 @@ void dr_os_close()
 
 
 // resizes screen
-int dr_textur_resize(unsigned short** const textur, int w, int const h)
+int dr_textur_resize(PIXVAL** const textur, int w, int const h)
 {
 #ifdef MULTI_THREAD
 	EnterCriticalSection( &redraw_underway );
@@ -299,7 +308,7 @@ int dr_textur_resize(unsigned short** const textur, int w, int const h)
 		MaxSize.right = w;
 		MaxSize.bottom = h;
 		AllDibData = MALLOCN(PIXVAL, img_w * img_h);
-		*textur = (unsigned short*)AllDibData;
+		*textur = (PIXVAL*)AllDibData;
 	}
 
 	AllDib->bmiHeader.biWidth  = img_w;
@@ -320,13 +329,13 @@ int dr_textur_resize(unsigned short** const textur, int w, int const h)
 }
 
 
-unsigned short *dr_textur_init()
+PIXVAL *dr_textur_init()
 {
 	size_t const n = AllDib->bmiHeader.biWidth * AllDib->bmiHeader.biHeight;
 	AllDibData = MALLOCN(PIXVAL, n);
 	// start with black
 	MEMZERON(AllDibData, n);
-	return (unsigned short*)AllDibData;
+	return (PIXVAL*)AllDibData;
 }
 
 
@@ -336,7 +345,10 @@ unsigned short *dr_textur_init()
  */
 PIXVAL get_system_color(rgb888_t col)
 {
-#ifdef RGB555
+#if COLOUR_DEPTH == 32
+	// full ARGB8888: the screen colour keeps every channel bit
+	return 0xFF000000u | ((uint32)col.r << 16) | ((uint32)col.g << 8) | (uint32)col.b;
+#elif defined(RGB555)
 	return ((col.r & 0xF8) << 7) | ((col.g & 0xF8) << 2) | (col.b >> 3); // 15 Bit
 #else
 	return ((col.r & 0xF8) << 8) | ((col.g & 0xFC) << 3) | (col.b >> 3);

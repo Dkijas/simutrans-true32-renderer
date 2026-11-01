@@ -612,9 +612,16 @@ static void internal_destroy_texture()
 
 static bool internal_create_surfaces(int tex_width, int tex_height)
 {
-	// The pixel format needs to match the graphics code within simgraph16.cc.
-	// Note that alpha is handled by simgraph16, not by SDL.
+	// The pixel format has to match the graphics code: RGB565 for
+	// simgraph16.cc, ARGB8888 for simgraph32.cc. Alpha inside the
+	// framebuffer is handled by the renderer, not by SDL - but ARGB8888
+	// carries an alpha mask and the check below must expect it.
+#if COLOUR_DEPTH == 32
+	const SDL_PixelFormat pixel_format  = SDL_PIXELFORMAT_ARGB8888;
+	const Uint32          expected_amask = 0xFF000000u;
+#else
 	const SDL_PixelFormat pixel_format = SDL_PIXELFORMAT_RGB565;
+#endif
 
 	if(  !renderer  ) {
 		/* SDL2->SDL3: SDL_CreateRenderer takes a driver name instead of an
@@ -647,9 +654,10 @@ static bool internal_create_surfaces(int tex_width, int tex_height)
 	const bool integer_scaling = (x_scale & (SCALE_NEUTRAL_X - 1)) == 0  &&  (y_scale & (SCALE_NEUTRAL_Y - 1)) == 0;
 	SDL_SetTextureScaleMode( screen_tx, integer_scaling ? SDL_SCALEMODE_NEAREST : SDL_SCALEMODE_LINEAR );
 
-	/* The format has to be exactly COLOUR_DEPTH bits with no alpha, or the
-	 * PIXVALs written by simgraph16 mean something else on screen. Checked
-	 * rather than assumed.
+	/* The format has to be exactly COLOUR_DEPTH bits with exactly the alpha
+	 * mask the renderer expects - none at 16, 0xFF000000 at 32 - or the
+	 * PIXVALs it writes mean something else on screen. Checked rather than
+	 * assumed.
 	 *
 	 * SDL2->SDL3: SDL_PixelFormatEnumToMasks was replaced by
 	 * SDL_GetPixelFormatDetails, which returns a pointer OWNED BY SDL. Unlike
@@ -659,11 +667,19 @@ static bool internal_create_surfaces(int tex_width, int tex_height)
 		dbg->error( "internal_create_surfaces(SDL3)", "Pixel format error: %s", SDL_GetError() );
 		return false;
 	}
+#if COLOUR_DEPTH == 32
+	if(  details->bits_per_pixel != COLOUR_DEPTH  ||  details->Amask != expected_amask  ) {
+		dbg->error( "internal_create_surfaces(SDL3)", "Pixel format error. Bpp got %d, needed %d. Amask got %u, needed %u.",
+			details->bits_per_pixel, COLOUR_DEPTH, details->Amask, expected_amask );
+		return false;
+	}
+#else
 	if(  details->bits_per_pixel != COLOUR_DEPTH  ||  details->Amask != 0  ) {
 		dbg->error( "internal_create_surfaces(SDL3)", "Pixel format error. Bpp got %d, needed %d. Amask got %u, needed 0.",
 			details->bits_per_pixel, COLOUR_DEPTH, details->Amask );
 		return false;
 	}
+#endif
 
 	return true;
 }
@@ -788,16 +804,16 @@ void dr_os_close()
 }
 
 
-unsigned short *dr_textur_init()
+PIXVAL *dr_textur_init()
 {
 	// Never NULL in normal operation: dr_os_open() fails outright when the
 	// allocation fails, rather than handing back a pointer nobody checks.
-	return (unsigned short *)framebuffer;
+	return framebuffer;
 }
 
 
 // resizes screen
-int dr_textur_resize(unsigned short **const textur, int tex_w, int const tex_h)
+int dr_textur_resize(PIXVAL **const textur, int tex_w, int const tex_h)
 {
 	// enforce multiple of 16 pixels, or there are likely mismatches
 	const int tex_pitch = max( (tex_w + 15) & 0x7FF0, 16 );
@@ -826,6 +842,11 @@ int dr_textur_resize(unsigned short **const textur, int tex_w, int const tex_h)
  */
 PIXVAL get_system_color(rgb888_t col)
 {
+#if COLOUR_DEPTH == 32
+	// full ARGB8888: the screen colour keeps every channel bit, exactly as
+	// simsys_w.cc computes it, so all backends agree bit for bit
+	return 0xFF000000u | ((uint32)col.r << 16) | ((uint32)col.g << 8) | (uint32)col.b;
+#else
 	/* SDL2->SDL3: SDL_AllocFormat/SDL_FreeFormat became
 	 * SDL_GetPixelFormatDetails, whose result belongs to SDL and must not be
 	 * freed, and SDL_MapRGB gained a palette argument. */
@@ -837,6 +858,7 @@ PIXVAL get_system_color(rgb888_t col)
 	const unsigned int ret = SDL_MapRGB( details, NULL, col.r, col.g, col.b );
 	assert( (ret & 0xFFFF0000u) == 0 );
 	return (PIXVAL)ret;
+#endif
 }
 
 

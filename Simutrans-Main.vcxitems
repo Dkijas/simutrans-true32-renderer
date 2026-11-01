@@ -76,6 +76,7 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)src\simutrans\descriptor\reader\vehicle_reader.cc" />
     <ClCompile Include="$(MSBuildThisFileDirectory)src\simutrans\descriptor\reader\way_obj_reader.cc" />
     <ClCompile Include="$(MSBuildThisFileDirectory)src\simutrans\descriptor\reader\way_reader.cc" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\simutrans\descriptor\reader\multires_reader.cc" />
     <ClCompile Include="$(MSBuildThisFileDirectory)src\simutrans\descriptor\reader\xref_reader.cc" />
     <ClCompile Include="$(MSBuildThisFileDirectory)src\simutrans\descriptor\sound_desc.cc" />
     <ClCompile Include="$(MSBuildThisFileDirectory)src\simutrans\descriptor\tunnel_desc.cc" />

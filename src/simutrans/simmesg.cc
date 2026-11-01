@@ -71,9 +71,9 @@ void message_node_t::rdwr(loadsave_t *file)
 	else {
 		// the saved word is 32 bit because the savegame says so, not because a
 		// screen colour happens to fit in one
-		SAVED_PIXVAL saved = (SAVED_PIXVAL)color;
+		SAVED_PIXVAL saved = flagged_colour_to_saved( color );
 		file->rdwr_long( saved );
-		color = (FLAGGED_PIXVAL)saved;
+		color = saved_to_flagged_colour( saved );
 	}
 	file->rdwr_long( time );
 	if(  file->is_loading()  ) {

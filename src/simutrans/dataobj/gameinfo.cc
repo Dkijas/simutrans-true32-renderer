@@ -129,9 +129,9 @@ void gameinfo_t::rdwr(loadsave_t *file)
 	for( int y=0;  y<MINIMAP_SIZE;  y++  ) {
 		for( int x=0;  x<MINIMAP_SIZE;  x++  ) {
 			// one 16 bit word per pixel is the protocol, whatever a screen pixel is
-			NETWORK_PIXVAL c = (NETWORK_PIXVAL)map_pixval.at(x,y);
+			NETWORK_PIXVAL c = network_colour_from_screen( map_pixval.at(x,y) );
 			file->rdwr_short( c );
-			map_pixval.at(x,y) = (PIXVAL)c;
+			map_pixval.at(x,y) = screen_colour_from_network( c );
 		}
 	}
 
