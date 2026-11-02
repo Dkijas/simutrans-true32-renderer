@@ -222,8 +222,14 @@ static stlab_xr32_zoom_t *stlab_xr32_zoom_build(const stlab_xr32_image_t *img,
 	uint32 *acc_w = MALLOCN( uint32, nd );   ///< non-semantic weight numerator, x255
 	uint32 *opq   = MALLOCN( uint32, nd );   ///< samples on an opaque source pixel
 	uint32 *alp   = MALLOCN( uint32, nd );   ///< sum of their straight alpha
+	// v1 key weight denominator: every sample on a non-hole source pixel counts 255, except a
+	// TRANSLUCENT key (a record on a pixel with alpha < 255), which counts its alpha, so a glass
+	// key mixed with other pixels gets its premultiplied share. With opaque keys only (every pak
+	// written before translucent keys had records) kw == 255 * opq and the result is unchanged.
+	uint32 *kw    = MALLOCN( uint32, nd );
 	MEMZERON( acc_r, nd );  MEMZERON( acc_g, nd );  MEMZERON( acc_b, nd );
 	MEMZERON( acc_w, nd );  MEMZERON( opq, nd );    MEMZERON( alp, nd );
+	MEMZERON( kw, nd );
 	// XR32-PRISSI-NIGHT-IMAGE-PROTOTYPE-01: the night plane is reduced with the same samples
 	uint32 *nac = NULL;                      ///< r,g,b,w per destination
 	uint32 *nop = NULL, *nal = NULL;
@@ -345,6 +351,8 @@ static stlab_xr32_zoom_t *stlab_xr32_zoom_build(const stlab_xr32_image_t *img,
 						continue;
 					}
 					const uint8 k = skey[si];
+					const uint32 om = ( k != 0  &&  a < 255 ) ? (uint32)a : 255u;
+					kw[d] += om * wg;
 					if(  k == 0  ) {
 						// a normal pixel: its colour is weighted by its alpha (straight alpha,
 						// averaged as premultiplied), so a translucent pixel counts for less
@@ -358,7 +366,7 @@ static stlab_xr32_zoom_t *stlab_xr32_zoom_build(const stlab_xr32_image_t *img,
 						// resolve returns fg outright for it, so its weight is 1, not
 						// its coverage, and it leaves nothing for the day-colour term
 						const uint32 cov = sufb[si] ? 255u : scov[si];
-						ka[k] += cov * wg;
+						ka[k] += cov * om * wg;
 						any_key = true;
 						if(  !sufb[si]  ) {
 							// the under-colour carries the rest of this pixel's weight
@@ -376,8 +384,10 @@ static stlab_xr32_zoom_t *stlab_xr32_zoom_build(const stlab_xr32_image_t *img,
 			}
 			// normalise over the OPAQUE samples, the same set the plane averages over, so that
 			// (255 - SUM cov) is exactly the plane's share. Dividing by every sample instead
-			// would darken every pixel whose box contains a hole.
-			const uint32 c = opq[d] ? opq[d] : 1;
+			// would darken every pixel whose box contains a hole. v1 keys are weighted (ka, kw above)
+			// so that a translucent key counts its alpha; for opaque keys this is the same division
+			// scaled by 255, which rounds identically (half-up of 255*q over 255*c == of q over c).
+			const uint32 c = v2 ? ( opq[d] ? opq[d] : 1 ) : ( kw[d] ? kw[d] : 1 );
 			stlab_zoom_sem_t e;
 			e.dest = d;
 			e.n = 0;
@@ -467,7 +477,7 @@ static stlab_xr32_zoom_t *stlab_xr32_zoom_build(const stlab_xr32_image_t *img,
 		free( nac );  free( nop );  free( nal );
 	}
 
-	free( acc_r );  free( acc_g );  free( acc_b );  free( acc_w );
+	free( acc_r );  free( acc_g );  free( acc_b );  free( acc_w );  free( kw );
 	free( opq );    free( alp );
 	free( skey );   free( scov );   free( sufb );
 	free( sur );    free( sug );    free( sub );
