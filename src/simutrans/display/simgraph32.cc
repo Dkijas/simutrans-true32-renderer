@@ -32,7 +32,6 @@
 static bool stlab_xr32_zoom_prepare(image_id n);   // native zoom for candidate-backed images
 static bool stlab_xr32_hires_prepare(image_id n);  // MRES: an authored 2x candidate at exactly 2/1
 static void stlab_nightgen_register(image_id id);  // XR32-PRISSI-NIGHT-IMAGE-PROTOTYPE-01: generated night (experiment)
-static void stlab_xr32_release_above(image_id above);   // XR32-COAST-RENDERING-01: freed images drop their XR32 data
 bool stlab_xr32_recode_daytime(image_id n, sint8 player_nr);   // XR32-UI-DAYTIME-01: daynight=false at night
 void stlab_xr32_forget_daytime();                              // XR32-UI-DAYTIME-01: the palette changed
 const PIXVAL *stlab_xr32_base_runs(image_id n, sint8 player_nr, bool daynight, scr_coord_val *x, scr_coord_val *y,
@@ -2788,7 +2787,6 @@ static bool simgraph32_is_display_init()
 
 static void simgraph32_free_all_images_above(image_id above)
 {
-	stlab_xr32_release_above( above );
 	while(  anz_images > above  ) {
 		anz_images--;
 		imd32 &d = images[anz_images];
