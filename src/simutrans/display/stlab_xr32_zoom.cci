@@ -641,10 +641,10 @@ static bool stlab_xr32_zoom_ensure(image_id n, stlab_xr32_slot_t *s)
 	if(  s->zoom != NULL  ) {
 		stlab_xr32_zoom_release( s );
 	}
-	// XR32-COAST-RENDERING-01: a derived tile's raster is composed for this one build
-	stlab_xr32_image_t derived;
+	// XR32-COAST-RENDERING-01: a derived tile's raster (XR32-A12-P1: from the cache of composed rasters)
+	std::shared_ptr<const stlab_xr32_image_t> derived;
 	const stlab_xr32_image_t *src = stlab_xr32_source( n, s, derived );
-	if(  src == &derived  &&  num == 2  &&  den == 1  ) {
+	if(  derived  &&  src == derived.get()  &&  num == 2  &&  den == 1  ) {
 		// XR32-TESTING5-A11: a derived coast tile takes the legacy 2/1 outline, as its beach mask does
 		s->zoom = stlab_xr32_zoom_build_2x_legacy( src );
 	}
