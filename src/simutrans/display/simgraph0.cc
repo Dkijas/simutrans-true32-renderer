@@ -213,6 +213,9 @@ simgraph_t g_simgraph0 = {
 	/*.add_poly_clip               =*/ simgraph0_add_poly_clip,
 	/*.clear_all_poly_clip         =*/ simgraph0_clear_all_poly_clip,
 	/*.activate_ribi_clip          =*/ simgraph0_activate_ribi_clip,
+
+	/*.derive_water_tile           =*/ NULL,
+	/*.derive_climate_tile         =*/ NULL,
 };
 
 

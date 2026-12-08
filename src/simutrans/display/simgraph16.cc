@@ -554,6 +554,9 @@ simgraph_t g_simgraph16 = {
 	/*.add_poly_clip               =*/ simgraph16_add_poly_clip,
 	/*.clear_all_poly_clip         =*/ simgraph16_clear_all_poly_clip,
 	/*.activate_ribi_clip          =*/ simgraph16_activate_ribi_clip,
+
+	/*.derive_water_tile           =*/ NULL,
+	/*.derive_climate_tile         =*/ NULL,
 };
 
 static uint32 zoom_factor = ZOOM_NEUTRAL;
