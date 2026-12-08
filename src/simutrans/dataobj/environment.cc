@@ -186,6 +186,7 @@ rgb888_t env_t::background_color_rgb;
 PIXVAL env_t::background_color;
 bool env_t::draw_earth_border;
 bool env_t::draw_outside_tile;
+bool env_t::xr32_images;
 uint8 env_t::show_vehicle_states;
 bool env_t::visualize_schedule;
 sint8 env_t::daynight_level;
@@ -326,6 +327,7 @@ void env_t::init()
 	background_color_rgb = { 0x40, 0x40, 0x40 }; // COL_GREY2
 	draw_earth_border = true;
 	draw_outside_tile = false;
+	xr32_images = false;
 
 	show_vehicle_states = 1;
 

@@ -371,6 +371,9 @@ public:
 	/// true if the outside tiles should be shown
 	static bool draw_outside_tile;
 
+	/// use the 32-bit images (XR32 nodes) of the pakset; simuconf.tab "xr32_images" (pakset, then user)
+	static bool xr32_images;
+
 	/**
 	 * Show labels (city and station names, ...)
 	 * and waiting indicator bar for stations

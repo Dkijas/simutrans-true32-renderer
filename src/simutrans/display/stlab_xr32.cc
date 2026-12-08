@@ -15,6 +15,7 @@
 #include <vector>
 
 #include "../simdebug.h"
+#include "../dataobj/environment.h"
 #include "stlab_xr32_linear.h"
 
 static const uint8 XR32_MAGIC[4] = { 'X', 'R', '3', '2' };
@@ -61,12 +62,13 @@ bool stlab_nightgen_enabled()
 
 bool stlab_xr32_enabled()
 {
+	// SIMUTRANS_XR32=0/1 stays as a diagnostic override; otherwise simuconf.tab decides (xr32_images)
 	static int cached = -1;
 	if(  cached < 0  ) {
 		const char *e = getenv("SIMUTRANS_XR32");
-		cached = (e != NULL  &&  e[0] == '1') ? 1 : 0;
+		cached = (e != NULL  &&  (e[0] == '0'  ||  e[0] == '1')) ? e[0] - '0' : 2;
 	}
-	return cached == 1;
+	return cached == 2 ? env_t::xr32_images : cached == 1;
 }
 
 
