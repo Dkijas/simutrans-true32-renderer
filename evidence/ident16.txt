@@ -1,0 +1,61 @@
+start 2026-12-08T17:00:36+01:00 gdbgate a9aad996a3dc1101
+  run base-s3 px40scene: rc=0 frames 16 errors "errors": []
+  run base-s3b px40scene: rc=0 frames 16 errors "errors": []
+  run a-s3 px40scene: rc=0 frames 16 errors "errors": []
+  run base-s2 px40scene: rc=0 frames 16 errors "errors": []
+  run a-s2 px40scene: rc=0 frames 16 errors "errors": []
+  run t9-X16-s3 px40scene: rc=0 frames 16 errors "errors": []
+  run x-X16-s3 px40scene: rc=0 frames 16 errors "errors": []
+  STABLE base-s3 on px40scene: 8 of 8
+  STABLE base-s3b on px40scene: 8 of 8
+  STABLE a-s3 on px40scene: 8 of 8
+  STABLE base-s2 on px40scene: 8 of 8
+  STABLE a-s2 on px40scene: 8 of 8
+  STABLE t9-X16-s3 on px40scene: 8 of 8
+  STABLE x-X16-s3 on px40scene: 8 of 8
+  COMPARE base-s3b vs base-s3 on px40scene: 16 of 16 frames identical
+  COMPARE a-s3 vs base-s3 on px40scene: 16 of 16 frames identical
+  COMPARE a-s2 vs base-s2 on px40scene: 16 of 16 frames identical
+  COMPARE x-X16-s3 vs t9-X16-s3 on px40scene: 16 of 16 frames identical
+  COMPARE t9-X16-s3 vs base-s3 on px40scene: 12 of 16 frames identical; differ: z10-l0a.raw z10-l0b.raw z10-l4a.raw z10-l4b.raw
+  run base-s3 tpyr: rc=0 frames 16 errors "errors": []
+  run base-s3b tpyr: rc=0 frames 16 errors "errors": []
+  run a-s3 tpyr: rc=0 frames 16 errors "errors": []
+  run base-s2 tpyr: rc=0 frames 16 errors "errors": []
+  run a-s2 tpyr: rc=0 frames 16 errors "errors": []
+  run t9-X16-s3 tpyr: rc=0 frames 16 errors "errors": []
+  run x-X16-s3 tpyr: rc=0 frames 16 errors "errors": []
+  STABLE base-s3 on tpyr: 8 of 8
+  STABLE base-s3b on tpyr: 8 of 8
+  STABLE a-s3 on tpyr: 8 of 8
+  STABLE base-s2 on tpyr: 8 of 8
+  STABLE a-s2 on tpyr: 8 of 8
+  STABLE t9-X16-s3 on tpyr: 8 of 8
+  STABLE x-X16-s3 on tpyr: 8 of 8
+  COMPARE base-s3b vs base-s3 on tpyr: 16 of 16 frames identical
+  COMPARE a-s3 vs base-s3 on tpyr: 16 of 16 frames identical
+  COMPARE a-s2 vs base-s2 on tpyr: 0 of 16 frames identical; differ: z0-l0a.raw z0-l0b.raw z0-l4a.raw z0-l4b.raw z10-l0a.raw z10-l0b.raw z10-l4a.raw z10-l4b.raw z13-l0a.raw z13-l0b.raw z13-l4a.raw z13-l4b.raw z7-l0a.raw z7-l0b.raw z7-l4a.raw z7-l4b.raw
+  COMPARE x-X16-s3 vs t9-X16-s3 on tpyr: 16 of 16 frames identical
+  COMPARE t9-X16-s3 vs base-s3 on tpyr: 8 of 16 frames identical; differ: z10-l0a.raw z10-l0b.raw z10-l4a.raw z10-l4b.raw z13-l0a.raw z13-l0b.raw z13-l4a.raw z13-l4b.raw
+  run base-s3 tflat: rc=0 frames 16 errors "errors": []
+  run base-s3b tflat: rc=0 frames 16 errors "errors": []
+  run a-s3 tflat: rc=0 frames 16 errors "errors": []
+  run base-s2 tflat: rc=0 frames 16 errors "errors": []
+  run a-s2 tflat: rc=0 frames 16 errors "errors": []
+  run t9-X16-s3 tflat: rc=0 frames 16 errors "errors": []
+  run x-X16-s3 tflat: rc=0 frames 16 errors "errors": []
+  STABLE base-s3 on tflat: 8 of 8
+  STABLE base-s3b on tflat: 8 of 8
+  STABLE a-s3 on tflat: 8 of 8
+  STABLE base-s2 on tflat: 8 of 8
+  STABLE a-s2 on tflat: 8 of 8
+  STABLE t9-X16-s3 on tflat: 8 of 8
+  STABLE x-X16-s3 on tflat: 8 of 8
+  COMPARE base-s3b vs base-s3 on tflat: 16 of 16 frames identical
+  COMPARE a-s3 vs base-s3 on tflat: 16 of 16 frames identical
+  COMPARE a-s2 vs base-s2 on tflat: 12 of 16 frames identical; differ: z13-l0a.raw z13-l0b.raw z13-l4a.raw z13-l4b.raw
+  COMPARE x-X16-s3 vs t9-X16-s3 on tflat: 16 of 16 frames identical
+  COMPARE t9-X16-s3 vs base-s3 on tflat: 12 of 16 frames identical; differ: z13-l0a.raw z13-l0b.raw z13-l4a.raw z13-l4b.raw
+IDENT16_DONE 2026-12-08T17:08:46+01:00
+A/A SDL2 base-s2 run 2 vs run 1 on tflat: 12 of 16 identical; differ: fb16_z13-l0a.raw fb16_z13-l0b.raw fb16_z13-l4a.raw fb16_z13-l4b.raw 
+A/A SDL2 base-s2 run 3 vs run 1 on tflat: 12 of 16 identical; differ: fb16_z13-l0a.raw fb16_z13-l0b.raw fb16_z13-l4a.raw fb16_z13-l4b.raw 

@@ -1,0 +1,16 @@
+== mem_analyze out/ML 2026-12-08T20:33:36+01:00
+id | dur min | start MB | end MB | max MB | slope MB/h | late MB/h | max 5-min step MB | handles start->end (max) | threads | frames | cache held max KB (entries) | cap KB | verdict
+B0-LA-coastzoom | 44.6 | 1975.2 | 1983.4 | 1987.2 | +13.5 | +17.6 | +3.5 | 1219->1368 (1376) | 25->44 | 200000 | no cache | - | ok
+B0-N-zoomx-cap256 | 44.2 | 1951.3 | 1960.2 | 1964.1 | +11.6 | +6.5 | +2.5 | 1199->1351 (1359) | 25->44 | 200000 | no cache | - | ok
+B3-LA-coastzoom | 44.3 | 1982.1 | 1987.9 | 1987.9 | +8.8 | +6.0 | +1.5 | 1219->1367 (1377) | 25->44 | 200000 | 13690 (429) | 16384 | ok
+B3-N-zoomx-cap256 | 44.2 | 1954.9 | 1957.9 | 1961.2 | +8.6 | +8.2 | +3.7 | 1199->1352 (1359) | 25->44 | 200000 | 255 (8) | 256 | ok
+
+flags: 0
+== CONTROL
+id | dur min | start MB | end MB | max MB | slope MB/h | late MB/h | max 5-min step MB | handles start->end (max) | threads | frames | cache held max KB (entries) | cap KB | verdict
+B0-LA-coastzoom | 44.6 | 1975.2 | 1983.4 | 1987.2 | +13.5 | +17.6 | +3.5 | 1219->1368 (1376) | 25->44 | 200000 | no cache | - | ok
+B0-N-zoomx-cap256 | 44.2 | 1951.3 | 1960.2 | 1964.1 | +11.6 | +6.5 | +2.5 | 1199->1351 (1359) | 25->44 | 200000 | no cache | - | ok
+B3-LA-coastzoom | 44.3 | 1982.1 | 1998.5 | 1999.3 | +28.8 | +26.0 | +3.2 | 1219->1367 (1377) | 25->44 | 200000 | 13690 (429) | 16384 | GROWTH NEW-GROWTH vs B0 +15.2 MB/h
+B3-N-zoomx-cap256 | 44.2 | 1954.9 | 1968.5 | 1969.4 | +28.6 | +28.2 | +4.9 | 1199->1352 (1359) | 25->44 | 200000 | 255 (8) | 256 | GROWTH NEW-GROWTH vs B0 +17.0 MB/h
+CONTROL (synthetic +20 MB/h on every B3 series): every B3 row must say GROWTH and NEW-GROWTH
+flags: 4

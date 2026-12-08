@@ -1,0 +1,35 @@
+Index: src/simutrans/descriptor/ground_desc.cc
+===================================================================
+--- src/simutrans/descriptor/ground_desc.cc
++++ src/simutrans/descriptor/ground_desc.cc
+@@ -93,7 +93,7 @@ static image_t* create_textured_tile(const image_t* image_lightmap, const image_
+ /* combines a texture and a lightmap
+  * does a very simple stretching of the texture and the mix images
+  * BEWARE: Assumes all images but image_lightmap are square!
+- * BEWARE: no special colors or your will see literally blue!
++ * special and transparent colors in the mixmap are taken as their RGB
+  */
+ static image_t* create_alpha_tile(const image_t* image_lightmap, slope_t::type slope, const image_t* image_alphamap)
+ {
+@@ -212,15 +212,14 @@ static image_t* create_alpha_tile(const image_t* image_lightmap, slope_t::type s
+ 
+ 				// see only the mixmap for mixing
+ 				//
+-				// clear 0x8000 bit as it has special meaning,
+-				// confuses rezoom_img() and crashes later
+-				PIXVAL px = alphamap[alphamap_offset];
+-				if (image_alphamap->is_transparent(px)) {
++				// a special or transparent colour has no meaning in a mask, so use its RGB
++				// (a set 0x8000 bit confuses rezoom_img() and crashes later)
++				STORED_PIXVAL px = alphamap[alphamap_offset];
++				if (px & 0x8000) {
+ 					image_t::RGBA rgba = image_alphamap->get_rgba(px);
+-					rgba.a = 0;
+-					px = image_alphamap->get_pixval(rgba);
++					px = ((rgba.r & 0xF8) << 7) | ((rgba.g & 0xF8) << 2) | (rgba.b >> 3);
+ 				}
+-				*dest++ = alphamap[alphamap_offset] & 0x7fff;
++				*dest++ = px;
+ 				tile_x++;
+ 			}
+ 			tile_x += *dest;

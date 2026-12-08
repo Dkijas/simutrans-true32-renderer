@@ -1,0 +1,4 @@
+T-N proto X vs t9 (r12423): rows 2600 differing 0 | t9 r12423 vs testing-8 t8c: rows 2600 differing 0 | CONTROL t7 vs t8: rows 2600 differing 0
+T-NK proto X vs t9 (r12423): rows 2600 differing 0 | t9 r12423 vs testing-8 t8c: rows 2600 differing 0 | CONTROL t7 vs t8: rows 2600 differing 0
+W proto X vs t9 (r12423): rows 650 differing 0 | t9 r12423 vs testing-8 t8c: rows 650 differing 0 | CONTROL t7 vs t8: rows 650 differing 0
+DN proto X vs t9 (r12423): rows 50823 differing 0 | t9 r12423 vs testing-8 t8c: rows 50823 differing 0 | CONTROL t7 vs t8: rows 50823 differing 71

@@ -1,0 +1,4 @@
+TOTAL images 87; compared pixels 377842; run pixels (level 0 != D, excluded) 0; E4 differing 0 (max channel diff 0); legacy night differs from level 4 on 353954 pixels
+transparency encoding: day planes hold 0 pixels of the key colour E7FFFF with alpha 255; night planes 0 (they use alpha 0)
+VERDICT E0 PASS, E4 PASS
+CONTROL (night plane := day plane): VERDICT E0 PASS, E4 FAIL

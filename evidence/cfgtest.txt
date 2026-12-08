@@ -1,0 +1,7 @@
+start 2026-12-08T17:08:46+01:00 beta zip bd8c8830a6cbae29
+C1: rc=0 errors "errors": [] "images_with_night_plane": 87 "xr32_slots": 50940 
+C2: rc=0 errors "errors": [] "images_with_night_plane": 0 "xr32_slots": 0 
+C3: rc=0 errors "errors": [] "images_with_night_plane": 0 "xr32_slots": 0 
+C4: rc=0 errors "errors": [] "images_with_night_plane": 0 "xr32_slots": 0 
+C5: rc=0 errors "errors": [] "images_with_night_plane": 0 "xr32_slots": 0 
+CFGTEST_DONE 2026-12-08T17:09:41+01:00

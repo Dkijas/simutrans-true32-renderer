@@ -1,0 +1,5 @@
+== 2026-12-08T20:07:21+01:00 exe sha256 8c24cb312f79977b
+PROTO A wire: 0 of 224 palette indices reach the client in a colour other than its own
+rc=0
+CONTROL r12423 wire: 224 of 224 palette indices reach the client in a colour other than its own
+rc=1

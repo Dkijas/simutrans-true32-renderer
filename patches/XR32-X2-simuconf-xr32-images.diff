@@ -1,0 +1,74 @@
+Index: src/simutrans/dataobj/environment.cc
+===================================================================
+--- src/simutrans/dataobj/environment.cc
++++ src/simutrans/dataobj/environment.cc
+@@ -186,6 +186,7 @@ rgb888_t env_t::background_color_rgb;
+ PIXVAL env_t::background_color;
+ bool env_t::draw_earth_border;
+ bool env_t::draw_outside_tile;
++bool env_t::xr32_images;
+ uint8 env_t::show_vehicle_states;
+ bool env_t::visualize_schedule;
+ sint8 env_t::daynight_level;
+@@ -326,6 +327,7 @@ void env_t::init()
+ 	background_color_rgb = { 0x40, 0x40, 0x40 }; // COL_GREY2
+ 	draw_earth_border = true;
+ 	draw_outside_tile = false;
++	xr32_images = false;
+ 
+ 	show_vehicle_states = 1;
+ 
+Index: src/simutrans/dataobj/environment.h
+===================================================================
+--- src/simutrans/dataobj/environment.h
++++ src/simutrans/dataobj/environment.h
+@@ -371,6 +371,9 @@ public:
+ 	/// true if the outside tiles should be shown
+ 	static bool draw_outside_tile;
+ 
++	/// use the 32-bit images (XR32 nodes) of the pakset; simuconf.tab "xr32_images" (pakset, then user)
++	static bool xr32_images;
++
+ 	/**
+ 	 * Show labels (city and station names, ...)
+ 	 * and waiting indicator bar for stations
+Index: src/simutrans/dataobj/settings.cc
+===================================================================
+--- src/simutrans/dataobj/settings.cc
++++ src/simutrans/dataobj/settings.cc
+@@ -809,6 +809,7 @@ void settings_t::parse_simuconf( tabfile_t& simuconf, sint16& disp_width, sint16
+ 	env_t::tree_info      = contents.get_int( "tree_info",          env_t::tree_info      ) != 0;
+ 	env_t::ground_info    = contents.get_int( "ground_info",        env_t::ground_info    ) != 0;
+ 	env_t::townhall_info  = contents.get_int( "townhall_info",      env_t::townhall_info  ) != 0;
++	env_t::xr32_images    = contents.get_int( "xr32_images",        env_t::xr32_images    ) != 0;
+ 	env_t::single_info    = contents.get_int( "only_single_info",   env_t::single_info    ) != 0;
+ 	env_t::single_line_gui = contents.get_int( "single_line_gui",  env_t::single_line_gui ) != 0;
+ 
+Index: src/simutrans/display/stlab_xr32.cc
+===================================================================
+--- src/simutrans/display/stlab_xr32.cc
++++ src/simutrans/display/stlab_xr32.cc
+@@ -15,6 +15,7 @@
+ #include <vector>
+ 
+ #include "../simdebug.h"
++#include "../dataobj/environment.h"
+ #include "stlab_xr32_linear.h"
+ 
+ static const uint8 XR32_MAGIC[4] = { 'X', 'R', '3', '2' };
+@@ -61,12 +62,13 @@ bool stlab_nightgen_enabled()
+ 
+ bool stlab_xr32_enabled()
+ {
++	// SIMUTRANS_XR32=0/1 stays as a diagnostic override; otherwise simuconf.tab decides (xr32_images)
+ 	static int cached = -1;
+ 	if(  cached < 0  ) {
+ 		const char *e = getenv("SIMUTRANS_XR32");
+-		cached = (e != NULL  &&  e[0] == '1') ? 1 : 0;
++		cached = (e != NULL  &&  (e[0] == '0'  ||  e[0] == '1')) ? e[0] - '0' : 2;
+ 	}
+-	return cached == 1;
++	return cached == 2 ? env_t::xr32_images : cached == 1;
+ }
+ 
+ 

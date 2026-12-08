@@ -1,0 +1,2 @@
+gfx=0x7ff76a451fa0 g_simgraph0=0x7ff76a451fa0 same=True
+palette_lookup(i) == i for 256 of 256 indices; e.g. lookup(120)=120 -> read as RGB565 by a client: R=0 G=3 B=24

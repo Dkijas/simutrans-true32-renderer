@@ -1,0 +1,119 @@
+Index: src/simutrans/descriptor/ground_desc.cc
+===================================================================
+--- src/simutrans/descriptor/ground_desc.cc
++++ src/simutrans/descriptor/ground_desc.cc
+@@ -29,10 +29,6 @@ const int totalslopes = 81;
+ #endif
+ 
+ 
+-#if COLOUR_DEPTH == 32
+-#include "../display/stlab_xr32.h"   // XR32-COAST-RENDERING-01 (A4)
+-#endif
+-
+ /* combines a texture and a lightmap
+  * just weights all pixels by the lightmap
+  * @param binary if true, then a binary decision is made: if lightmap is grey then take original pixel, if not set to black
+@@ -854,13 +850,10 @@ void ground_desc_t::init_ground_textures(karte_t *world)
+ 				int slope = double_grounds ? dslope : slopetable[dslope];
+ 				final_tile = create_textured_tile( light_map->get_image_ptr( slope ), water_stage_texture[stage], true);
+ 				ground_image_list.append( final_tile );
+-#if COLOUR_DEPTH == 32
+-				// XR32 (A4): the tile's 32-bit picture comes from the sea's XR32 data, if it has any
+-				if(  light_map->get_image_ptr( slope )  ) {
+-					stlab_xr32_derive_water_tile( final_tile->get_id(), light_map->get_image_ptr( slope )->get_id(),
++				if(  gfx->derive_water_tile  &&  light_map->get_image_ptr( slope )  ) {
++					gfx->derive_water_tile( final_tile->get_id(), light_map->get_image_ptr( slope )->get_id(),
+ 						sea->get_image( 0, stage ), boden_texture->get_image( water_climate ) );
+ 				}
+-#endif
+ 			}
+ 		}
+ 	}
+@@ -878,12 +871,9 @@ void ground_desc_t::init_ground_textures(karte_t *world)
+ 				int slope = double_grounds ? dslope : slopetable[dslope];
+ 				final_tile = create_textured_tile( light_map->get_image_ptr( slope ), boden_texture->get_image_ptr( i+1 ) );
+ 				ground_image_list.append( final_tile );
+-#if COLOUR_DEPTH == 32
+-				// XR32 (A12): the tile's 32-bit picture comes from the climate texture's XR32 data, if it has any
+-				if(  light_map->get_image_ptr( slope )  ) {
+-					stlab_xr32_derive_climate_tile( final_tile->get_id(), light_map->get_image_ptr( slope )->get_id(), boden_texture->get_image( i+1 ) );
++				if(  gfx->derive_climate_tile  &&  light_map->get_image_ptr( slope )  ) {
++					gfx->derive_climate_tile( final_tile->get_id(), light_map->get_image_ptr( slope )->get_id(), boden_texture->get_image( i+1 ) );
+ 				}
+-#endif
+ 			}
+ 		}
+ 	}
+@@ -894,12 +884,9 @@ void ground_desc_t::init_ground_textures(karte_t *world)
+ 			int slope = double_grounds ? dslope : slopetable[dslope];
+ 			final_tile = create_textured_tile( light_map->get_image_ptr( slope ), boden_texture->get_image_ptr( arctic_climate ) );
+ 			ground_image_list.append( final_tile );
+-#if COLOUR_DEPTH == 32
+-			// XR32 (A12): snow, from the arctic texture's XR32 data
+-			if(  light_map->get_image_ptr( slope )  ) {
+-				stlab_xr32_derive_climate_tile( final_tile->get_id(), light_map->get_image_ptr( slope )->get_id(), boden_texture->get_image( arctic_climate ) );
++			if(  gfx->derive_climate_tile  &&  light_map->get_image_ptr( slope )  ) {
++				gfx->derive_climate_tile( final_tile->get_id(), light_map->get_image_ptr( slope )->get_id(), boden_texture->get_image( arctic_climate ) );
+ 			}
+-#endif
+ 		}
+ 	}
+ 
+Index: src/simutrans/display/simgraph.h
+===================================================================
+--- src/simutrans/display/simgraph.h
++++ src/simutrans/display/simgraph.h
+@@ -407,6 +407,11 @@ struct simgraph_t
+ 	void (*add_poly_clip)(int x0_,int y0_, int x1, int y1, int ribi  CLIP_NUM_DEF);
+ 	void (*clear_all_poly_clip)(CLIP_NUM_DEF0);
+ 	void (*activate_ribi_clip)(int ribi  CLIP_NUM_DEF);
++
++	/// Optional (NULL: nothing to do): a renderer that keeps its own picture of the generated ground tiles
++	/// builds it here from the sources ground_desc_t used for the tile
++	bool (*derive_water_tile)(image_id tile, image_id light, image_id sea, image_id ref);
++	bool (*derive_climate_tile)(image_id tile, image_id light, image_id tex);
+ };
+ 
+ 
+Index: src/simutrans/display/simgraph0.cc
+===================================================================
+--- src/simutrans/display/simgraph0.cc
++++ src/simutrans/display/simgraph0.cc
+@@ -213,6 +213,9 @@ simgraph_t g_simgraph0 = {
+ 	/*.add_poly_clip               =*/ simgraph0_add_poly_clip,
+ 	/*.clear_all_poly_clip         =*/ simgraph0_clear_all_poly_clip,
+ 	/*.activate_ribi_clip          =*/ simgraph0_activate_ribi_clip,
++
++	/*.derive_water_tile           =*/ NULL,
++	/*.derive_climate_tile         =*/ NULL,
+ };
+ 
+ 
+Index: src/simutrans/display/simgraph16.cc
+===================================================================
+--- src/simutrans/display/simgraph16.cc
++++ src/simutrans/display/simgraph16.cc
+@@ -554,6 +554,9 @@ simgraph_t g_simgraph16 = {
+ 	/*.add_poly_clip               =*/ simgraph16_add_poly_clip,
+ 	/*.clear_all_poly_clip         =*/ simgraph16_clear_all_poly_clip,
+ 	/*.activate_ribi_clip          =*/ simgraph16_activate_ribi_clip,
++
++	/*.derive_water_tile           =*/ NULL,
++	/*.derive_climate_tile         =*/ NULL,
+ };
+ 
+ static uint32 zoom_factor = ZOOM_NEUTRAL;
+Index: src/simutrans/display/simgraph32.cc
+===================================================================
+--- src/simutrans/display/simgraph32.cc
++++ src/simutrans/display/simgraph32.cc
+@@ -1962,6 +1962,9 @@ simgraph_t g_simgraph32 = {
+ 	/*.add_poly_clip               =*/ simgraph32_add_poly_clip,
+ 	/*.clear_all_poly_clip         =*/ simgraph32_clear_all_poly_clip,
+ 	/*.activate_ribi_clip          =*/ simgraph32_activate_ribi_clip,
++
++	/*.derive_water_tile           =*/ stlab_xr32_derive_water_tile,
++	/*.derive_climate_tile         =*/ stlab_xr32_derive_climate_tile,
+ };
+ 
+ 

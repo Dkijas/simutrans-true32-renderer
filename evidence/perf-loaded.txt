@@ -1,0 +1,240 @@
+
+== PC coastnight  (runs: B0 5, B0q 5, B3 5)
+                                     B0                     B0q                      B3
+FPS                 93.58 [91.39-93.88]     93.26 [91.73-93.88]     93.45 [91.80-93.70]
+work P50 ms         3.613 [3.564-3.850]     3.699 [3.646-3.868]     3.622 [3.582-3.768]
+work P95         11.034 [10.466-13.533]  11.272 [11.042-13.625]  11.182 [11.018-13.127]
+work P99         12.742 [11.758-15.785]  12.875 [12.571-15.734]  12.986 [12.453-15.934]
+event frames              298 [291-300]           296 [289-299]           297 [294-300]
+event P50 ms        3.995 [3.811-4.127]     4.149 [3.881-4.244]     3.908 [3.828-4.173]
+event P95        11.862 [11.145-14.492]  12.214 [11.705-15.209]  12.176 [11.932-14.781]
+event P99        13.017 [12.650-16.300]  13.381 [12.725-16.249]  13.410 [12.946-16.438]
+zoom ev frames                  0 [0-0]                 0 [0-0]                 0 [0-0]
+zoom ev P50                           -                       -                       -
+zoom ev P95                           -                       -                       -
+compositions              132 [121-132]           121 [121-132]           121 [121-132]
+comp CPU ms               5.4 [5.0-6.0]           5.7 [5.2-6.0]           5.2 [4.7-5.9]
+hit ratio           0.959 [0.959-0.963]     0.962 [0.959-0.963]     0.962 [0.959-0.963]
+held KB             12547 [12500-12547]     12547 [12547-12547]     12547 [12547-12547]
+peak WS MB             1881 [1880-1882]        1880 [1874-1880]        1881 [1880-1882]
+  fps      B3-B0 t9-t8 -0.127 (no measurable difference (|d| <= spread 2.49)) | A/A B0q-B0 -0.319 (no measurable difference (|d| <= spread 2.49))
+  w50      B3-B0 t9-t8 +0.009 (no measurable difference (|d| <= spread 0.286)) | A/A B0q-B0 +0.086 (no measurable difference (|d| <= spread 0.286))
+  w95      B3-B0 t9-t8 +0.147 (no measurable difference (|d| <= spread 3.07)) | A/A B0q-B0 +0.237 (no measurable difference (|d| <= spread 3.07))
+  w99      B3-B0 t9-t8 +0.244 (no measurable difference (|d| <= spread 4.03)) | A/A B0q-B0 +0.133 (no measurable difference (|d| <= spread 4.03))
+  ev50     B3-B0 t9-t8 -0.087 (no measurable difference (|d| <= spread 0.345)) | A/A B0q-B0 +0.154 (no measurable difference (|d| <= spread 0.362))
+  ev95     B3-B0 t9-t8 +0.314 (no measurable difference (|d| <= spread 3.35)) | A/A B0q-B0 +0.352 (no measurable difference (|d| <= spread 3.5))
+  ev99     B3-B0 t9-t8 +0.392 (no measurable difference (|d| <= spread 3.65)) | A/A B0q-B0 +0.364 (no measurable difference (|d| <= spread 3.65))
+  zv50     B3-B0 t9-t8 +nan (n/a) | A/A B0q-B0 +nan (n/a)
+  zv95     B3-B0 t9-t8 +nan (n/a) | A/A B0q-B0 +nan (n/a)
+  comp_ms  B3-B0 t9-t8 -0.161 (no measurable difference (|d| <= spread 1.17)) | A/A B0q-B0 +0.361 (no measurable difference (|d| <= spread 1.04))
+  peak     B3-B0 t9-t8 +0.300 (no measurable difference (|d| <= spread 2)) | A/A B0q-B0 -0.500 (no measurable difference (|d| <= spread 6.2))
+
+== PC coastzoom  (runs: B0 5, B0q 5, B3 5)
+                                     B0                     B0q                      B3
+FPS                 77.25 [72.69-77.41]     76.95 [72.06-77.26]     76.30 [71.81-77.32]
+work P50 ms         3.497 [3.449-4.126]     3.560 [3.519-4.124]     3.725 [3.523-4.070]
+work P95         12.805 [12.296-16.699]  12.986 [12.853-16.904]  14.161 [12.900-18.080]
+work P99         32.844 [32.542-45.642]  33.686 [33.182-46.091]  34.419 [32.967-50.714]
+event frames              261 [253-262]           259 [250-267]           260 [246-262]
+event P50 ms        3.965 [3.903-4.845]     3.960 [3.801-4.916]     4.160 [3.954-4.684]
+event P95        31.581 [31.307-44.135]  32.622 [31.880-44.561]  32.948 [31.869-47.684]
+event P99        33.987 [33.205-47.639]  34.890 [34.093-49.294]  36.285 [35.138-52.371]
+zoom ev frames               53 [52-68]              54 [49-66]              55 [54-65]
+zoom ev P50       29.642 [7.135-29.958]   29.635 [7.459-31.421]   29.741 [7.851-30.722]
+zoom ev P95      33.977 [33.224-47.157]  34.906 [34.091-48.497]  36.164 [35.136-52.190]
+compositions               110 [99-111]            110 [99-111]            109 [98-110]
+comp CPU ms               2.7 [2.3-2.9]           2.8 [2.5-3.5]           2.6 [2.6-2.9]
+hit ratio           0.961 [0.960-0.967]     0.961 [0.960-0.967]     0.961 [0.961-0.967]
+held KB             13690 [13690-13690]     13690 [13690-13690]     13690 [13690-13690]
+peak WS MB             1894 [1881-1895]        1894 [1892-1895]        1895 [1892-1896]
+  fps      B3-B0 t9-t8 -0.958 (no measurable difference (|d| <= spread 5.51)) | A/A B0q-B0 -0.302 (no measurable difference (|d| <= spread 5.2))
+  w50      B3-B0 t9-t8 +0.228 (no measurable difference (|d| <= spread 0.677)) | A/A B0q-B0 +0.063 (no measurable difference (|d| <= spread 0.677))
+  w95      B3-B0 t9-t8 +1.356 (no measurable difference (|d| <= spread 5.18)) | A/A B0q-B0 +0.181 (no measurable difference (|d| <= spread 4.4))
+  w99      B3-B0 t9-t8 +1.575 (no measurable difference (|d| <= spread 17.7)) | A/A B0q-B0 +0.842 (no measurable difference (|d| <= spread 13.1))
+  ev50     B3-B0 t9-t8 +0.195 (no measurable difference (|d| <= spread 0.942)) | A/A B0q-B0 -0.005 (no measurable difference (|d| <= spread 1.12))
+  ev95     B3-B0 t9-t8 +1.368 (no measurable difference (|d| <= spread 15.8)) | A/A B0q-B0 +1.042 (no measurable difference (|d| <= spread 12.8))
+  ev99     B3-B0 t9-t8 +2.298 (no measurable difference (|d| <= spread 17.2)) | A/A B0q-B0 +0.902 (no measurable difference (|d| <= spread 15.2))
+  zv50     B3-B0 t9-t8 +0.098 (no measurable difference (|d| <= spread 22.9)) | A/A B0q-B0 -0.007 (no measurable difference (|d| <= spread 24))
+  zv95     B3-B0 t9-t8 +2.187 (no measurable difference (|d| <= spread 17.1)) | A/A B0q-B0 +0.929 (no measurable difference (|d| <= spread 14.4))
+  comp_ms  B3-B0 t9-t8 -0.014 (no measurable difference (|d| <= spread 0.691)) | A/A B0q-B0 +0.136 (no measurable difference (|d| <= spread 1.04))
+  peak     B3-B0 t9-t8 +0.400 (no measurable difference (|d| <= spread 14.4)) | A/A B0q-B0 -0.500 (no measurable difference (|d| <= spread 14.4))
+
+== PF scroll  (runs: B0 5, B0q 5, B3 5)
+                                     B0                     B0q                      B3
+FPS                 91.13 [59.25-91.57]     89.84 [77.00-92.63]     92.22 [47.43-92.85]
+work P50 ms         2.888 [2.526-8.161]     2.734 [2.637-2.868]     2.867 [2.591-3.355]
+work P95          11.637 [6.514-36.960]   13.335 [9.816-30.208]   10.885 [4.899-54.804]
+work P99         18.566 [13.971-54.694]  22.058 [12.566-36.892]   13.276 [7.923-59.689]
+event frames                 11 [11-11]              11 [10-11]              11 [11-53]
+event P50 ms        3.517 [2.470-9.346]     3.121 [2.874-3.978]     3.425 [2.702-4.327]
+event P95         11.549 [9.980-32.430]    8.460 [7.153-17.258]    7.926 [4.865-57.371]
+event P99        13.268 [11.471-35.125]    9.799 [9.601-22.696]    9.658 [4.892-59.858]
+zoom ev frames                  0 [0-0]                 0 [0-0]                 0 [0-0]
+zoom ev P50                           -                       -                       -
+zoom ev P95                           -                       -                       -
+compositions                    4 [4-4]                 4 [4-4]                 4 [4-4]
+comp CPU ms               0.3 [0.2-0.3]           0.2 [0.2-0.3]           0.2 [0.2-0.3]
+hit ratio           0.000 [0.000-0.000]     0.000 [0.000-0.000]     0.000 [0.000-0.932]
+held KB                1087 [1087-1087]        1087 [1087-1087]        1087 [1087-1087]
+peak WS MB             1865 [1859-1865]        1865 [1864-1866]        1865 [1862-1866]
+  fps      B3-B0 t9-t8 +1.083 (no measurable difference (|d| <= spread 45.4)) | A/A B0q-B0 -1.295 (no measurable difference (|d| <= spread 32.3))
+  w50      B3-B0 t9-t8 -0.021 (no measurable difference (|d| <= spread 5.63)) | A/A B0q-B0 -0.154 (no measurable difference (|d| <= spread 5.63))
+  w95      B3-B0 t9-t8 -0.752 (no measurable difference (|d| <= spread 49.9)) | A/A B0q-B0 +1.698 (no measurable difference (|d| <= spread 30.4))
+  w99      B3-B0 t9-t8 -5.290 (no measurable difference (|d| <= spread 51.8)) | A/A B0q-B0 +3.492 (no measurable difference (|d| <= spread 40.7))
+  ev50     B3-B0 t9-t8 -0.092 (no measurable difference (|d| <= spread 6.88)) | A/A B0q-B0 -0.396 (no measurable difference (|d| <= spread 6.88))
+  ev95     B3-B0 t9-t8 -3.623 (no measurable difference (|d| <= spread 52.5)) | A/A B0q-B0 -3.089 (no measurable difference (|d| <= spread 22.4))
+  ev99     B3-B0 t9-t8 -3.610 (no measurable difference (|d| <= spread 55)) | A/A B0q-B0 -3.469 (no measurable difference (|d| <= spread 23.7))
+  zv50     B3-B0 t9-t8 +nan (n/a) | A/A B0q-B0 +nan (n/a)
+  zv95     B3-B0 t9-t8 +nan (n/a) | A/A B0q-B0 +nan (n/a)
+  comp_ms  B3-B0 t9-t8 -0.010 (no measurable difference (|d| <= spread 0.0764)) | A/A B0q-B0 -0.016 (no measurable difference (|d| <= spread 0.109))
+  peak     B3-B0 t9-t8 +0.700 (no measurable difference (|d| <= spread 6.2)) | A/A B0q-B0 +0.700 (no measurable difference (|d| <= spread 6.2))
+
+== PF static  (runs: B0 5, B0q 5, B3 5)
+                                     B0                     B0q                      B3
+FPS                95.05 [92.33-100.00]     97.01 [81.88-97.83]    98.72 [85.81-100.00]
+work P50 ms         2.902 [2.825-3.289]     2.963 [2.853-3.030]     3.056 [2.848-4.439]
+work P95          11.882 [3.551-17.412]   11.474 [5.389-27.048]   11.050 [3.522-24.689]
+work P99          23.849 [3.823-25.356]  19.566 [13.502-33.168]   13.836 [3.830-38.176]
+event frames                    0 [0-0]                 0 [0-0]                 0 [0-0]
+event P50 ms                          -                       -                       -
+event P95                             -                       -                       -
+event P99                             -                       -                       -
+zoom ev frames                  0 [0-0]                 0 [0-0]                 0 [0-0]
+zoom ev P50                           -                       -                       -
+zoom ev P95                           -                       -                       -
+compositions                    0 [0-0]                 0 [0-0]                 0 [0-0]
+comp CPU ms               0.0 [0.0-0.0]           0.0 [0.0-0.0]           0.0 [0.0-0.0]
+hit ratio                             -                       -                       -
+held KB                   799 [799-799]           799 [799-799]           799 [799-799]
+peak WS MB             1864 [1842-1865]        1864 [1863-1865]        1863 [1843-1864]
+  fps      B3-B0 t9-t8 +3.666 (no measurable difference (|d| <= spread 14.2)) | A/A B0q-B0 +1.951 (no measurable difference (|d| <= spread 15.9))
+  w50      B3-B0 t9-t8 +0.154 (no measurable difference (|d| <= spread 1.59)) | A/A B0q-B0 +0.061 (no measurable difference (|d| <= spread 0.464))
+  w95      B3-B0 t9-t8 -0.832 (no measurable difference (|d| <= spread 21.2)) | A/A B0q-B0 -0.407 (no measurable difference (|d| <= spread 21.7))
+  w99      B3-B0 t9-t8 -10.013 (no measurable difference (|d| <= spread 34.3)) | A/A B0q-B0 -4.283 (no measurable difference (|d| <= spread 21.5))
+  ev50     B3-B0 t9-t8 +nan (n/a) | A/A B0q-B0 +nan (n/a)
+  ev95     B3-B0 t9-t8 +nan (n/a) | A/A B0q-B0 +nan (n/a)
+  ev99     B3-B0 t9-t8 +nan (n/a) | A/A B0q-B0 +nan (n/a)
+  zv50     B3-B0 t9-t8 +nan (n/a) | A/A B0q-B0 +nan (n/a)
+  zv95     B3-B0 t9-t8 +nan (n/a) | A/A B0q-B0 +nan (n/a)
+  comp_ms  B3-B0 t9-t8 +0.000 (no measurable difference (|d| <= spread 0)) | A/A B0q-B0 +0.000 (no measurable difference (|d| <= spread 0))
+  peak     B3-B0 t9-t8 -0.800 (no measurable difference (|d| <= spread 22.6)) | A/A B0q-B0 +0.100 (no measurable difference (|d| <= spread 22.6))
+
+== PF zoomx  (runs: B0 5, B0q 5, B3 5)
+                                     B0                     B0q                      B3
+FPS                 67.65 [48.37-69.20]     69.00 [61.63-69.56]     68.52 [62.63-70.08]
+work P50 ms        3.371 [3.004-13.173]     3.557 [3.114-4.227]     3.240 [2.987-3.931]
+work P95         32.708 [30.680-52.096]  31.905 [30.291-36.275]  30.924 [29.442-35.483]
+work P99         52.365 [50.919-78.059]  50.857 [49.737-59.006]  49.264 [48.926-55.614]
+event frames              126 [121-191]           127 [123-128]           125 [121-127]
+event P50 ms     24.010 [22.901-24.587]  23.569 [23.244-25.889]  23.477 [22.401-26.048]
+event P95        52.336 [50.647-74.329]  50.535 [49.647-58.457]  49.181 [48.624-55.455]
+event P99        62.073 [57.386-83.761]  67.345 [53.916-72.131]  70.769 [57.188-78.169]
+zoom ev frames            116 [113-140]           116 [112-120]           116 [107-118]
+zoom ev P50      24.651 [24.433-31.027]  24.717 [23.954-27.690]  23.911 [23.411-27.220]
+zoom ev P95      52.610 [50.868-74.713]  50.937 [49.978-59.125]  49.505 [49.025-55.657]
+compositions              202 [184-301]           193 [166-211]           193 [175-202]
+comp CPU ms               6.3 [5.1-8.0]           5.9 [4.7-7.0]           5.9 [4.6-6.2]
+hit ratio           0.928 [0.896-0.934]     0.931 [0.925-0.940]     0.931 [0.928-0.937]
+held KB               8364 [7693-12055]        8029 [7022-8700]        8029 [7358-8364]
+peak WS MB             1904 [1901-1910]        1901 [1900-1906]        1900 [1898-1909]
+  fps      B3-B0 t9-t8 +0.871 (no measurable difference (|d| <= spread 20.8)) | A/A B0q-B0 +1.351 (no measurable difference (|d| <= spread 20.8))
+  w50      B3-B0 t9-t8 -0.131 (no measurable difference (|d| <= spread 10.2)) | A/A B0q-B0 +0.186 (no measurable difference (|d| <= spread 10.2))
+  w95      B3-B0 t9-t8 -1.784 (no measurable difference (|d| <= spread 21.4)) | A/A B0q-B0 -0.803 (no measurable difference (|d| <= spread 21.4))
+  w99      B3-B0 t9-t8 -3.101 (no measurable difference (|d| <= spread 27.1)) | A/A B0q-B0 -1.508 (no measurable difference (|d| <= spread 27.1))
+  ev50     B3-B0 t9-t8 -0.533 (no measurable difference (|d| <= spread 3.65)) | A/A B0q-B0 -0.441 (no measurable difference (|d| <= spread 2.64))
+  ev95     B3-B0 t9-t8 -3.155 (no measurable difference (|d| <= spread 23.7)) | A/A B0q-B0 -1.801 (no measurable difference (|d| <= spread 23.7))
+  ev99     B3-B0 t9-t8 +8.696 (no measurable difference (|d| <= spread 26.4)) | A/A B0q-B0 +5.272 (no measurable difference (|d| <= spread 26.4))
+  zv50     B3-B0 t9-t8 -0.740 (no measurable difference (|d| <= spread 6.59)) | A/A B0q-B0 +0.066 (no measurable difference (|d| <= spread 6.59))
+  zv95     B3-B0 t9-t8 -3.105 (no measurable difference (|d| <= spread 23.8)) | A/A B0q-B0 -1.673 (no measurable difference (|d| <= spread 23.8))
+  comp_ms  B3-B0 t9-t8 -0.382 (no measurable difference (|d| <= spread 2.92)) | A/A B0q-B0 -0.361 (no measurable difference (|d| <= spread 2.92))
+  peak     B3-B0 t9-t8 -3.600 (no measurable difference (|d| <= spread 10.1)) | A/A B0q-B0 -2.300 (no measurable difference (|d| <= spread 9.5))
+
+== PT daynight  (runs: B0 5, B0q 5, B3 5)
+                                     B0                     B0q                      B3
+FPS                 96.72 [95.95-99.97]     95.69 [93.30-98.11]    96.13 [93.43-100.00]
+work P50 ms         3.360 [3.033-3.515]     3.478 [3.316-3.545]     3.301 [3.096-3.541]
+work P95          12.119 [5.810-15.797]   14.606 [9.823-16.737]   14.769 [6.146-16.366]
+work P99          18.557 [8.010-19.293]  19.452 [17.954-22.743]   19.371 [7.714-22.171]
+event frames                 65 [65-65]              65 [65-65]              65 [65-65]
+event P50 ms       5.766 [5.147-12.651]     6.377 [5.409-7.062]    6.296 [5.528-13.338]
+event P95          9.986 [6.907-19.581]   14.026 [8.356-21.629]   18.976 [7.630-19.747]
+event P99         16.097 [7.248-20.858]  20.099 [10.185-24.771]   20.486 [7.804-21.555]
+zoom ev frames                  0 [0-0]                 0 [0-0]                 0 [0-0]
+zoom ev P50                           -                       -                       -
+zoom ev P95                           -                       -                       -
+compositions                    0 [0-0]                 0 [0-0]                 0 [0-0]
+comp CPU ms               0.0 [0.0-0.0]           0.0 [0.0-0.0]           0.0 [0.0-0.0]
+hit ratio           1.000 [1.000-1.000]     1.000 [1.000-1.000]     1.000 [1.000-1.000]
+held KB                1295 [1295-1295]        1295 [1295-1295]        1295 [1295-1295]
+peak WS MB             1860 [1860-1861]        1860 [1860-1862]        1861 [1860-1862]
+  fps      B3-B0 t9-t8 -0.594 (no measurable difference (|d| <= spread 6.57)) | A/A B0q-B0 -1.036 (no measurable difference (|d| <= spread 4.81))
+  w50      B3-B0 t9-t8 -0.059 (no measurable difference (|d| <= spread 0.482)) | A/A B0q-B0 +0.119 (no measurable difference (|d| <= spread 0.482))
+  w95      B3-B0 t9-t8 +2.650 (no measurable difference (|d| <= spread 10.2)) | A/A B0q-B0 +2.487 (no measurable difference (|d| <= spread 9.99))
+  w99      B3-B0 t9-t8 +0.814 (no measurable difference (|d| <= spread 14.5)) | A/A B0q-B0 +0.895 (no measurable difference (|d| <= spread 11.3))
+  ev50     B3-B0 t9-t8 +0.529 (no measurable difference (|d| <= spread 7.81)) | A/A B0q-B0 +0.611 (no measurable difference (|d| <= spread 7.5))
+  ev95     B3-B0 t9-t8 +8.989 (no measurable difference (|d| <= spread 12.7)) | A/A B0q-B0 +4.040 (no measurable difference (|d| <= spread 13.3))
+  ev99     B3-B0 t9-t8 +4.390 (no measurable difference (|d| <= spread 13.8)) | A/A B0q-B0 +4.003 (no measurable difference (|d| <= spread 14.6))
+  zv50     B3-B0 t9-t8 +nan (n/a) | A/A B0q-B0 +nan (n/a)
+  zv95     B3-B0 t9-t8 +nan (n/a) | A/A B0q-B0 +nan (n/a)
+  comp_ms  B3-B0 t9-t8 +0.000 (no measurable difference (|d| <= spread 0)) | A/A B0q-B0 +0.000 (no measurable difference (|d| <= spread 0))
+  peak     B3-B0 t9-t8 +0.500 (no measurable difference (|d| <= spread 1.4)) | A/A B0q-B0 +0.100 (no measurable difference (|d| <= spread 1.9))
+
+== PT static  (runs: B0 5, B0q 5, B3 5)
+                                     B0                     B0q                      B3
+FPS                 96.47 [93.59-97.47]     96.25 [94.64-99.65]    96.12 [94.64-100.00]
+work P50 ms         3.190 [3.118-3.210]     3.191 [2.933-3.275]     3.200 [3.005-3.225]
+work P95         14.039 [11.053-15.820]   13.962 [7.543-15.949]   14.645 [3.878-15.492]
+work P99         18.863 [16.959-22.725]  18.285 [10.885-21.362]   17.686 [4.223-20.386]
+event frames                    0 [0-0]                 0 [0-0]                 0 [0-0]
+event P50 ms                          -                       -                       -
+event P95                             -                       -                       -
+event P99                             -                       -                       -
+zoom ev frames                  0 [0-0]                 0 [0-0]                 0 [0-0]
+zoom ev P50                           -                       -                       -
+zoom ev P95                           -                       -                       -
+compositions                    0 [0-0]                 0 [0-0]                 0 [0-0]
+comp CPU ms               0.0 [0.0-0.0]           0.0 [0.0-0.0]           0.0 [0.0-0.0]
+hit ratio                             -                       -                       -
+held KB                1295 [1295-1295]        1295 [1295-1295]        1295 [1295-1295]
+peak WS MB             1861 [1860-1861]        1861 [1859-1861]        1861 [1860-1861]
+  fps      B3-B0 t9-t8 -0.342 (no measurable difference (|d| <= spread 5.36)) | A/A B0q-B0 -0.211 (no measurable difference (|d| <= spread 5.01))
+  w50      B3-B0 t9-t8 +0.010 (no measurable difference (|d| <= spread 0.221)) | A/A B0q-B0 +0.001 (no measurable difference (|d| <= spread 0.341))
+  w95      B3-B0 t9-t8 +0.606 (no measurable difference (|d| <= spread 11.6)) | A/A B0q-B0 -0.078 (no measurable difference (|d| <= spread 8.41))
+  w99      B3-B0 t9-t8 -1.177 (no measurable difference (|d| <= spread 16.2)) | A/A B0q-B0 -0.578 (no measurable difference (|d| <= spread 10.5))
+  ev50     B3-B0 t9-t8 +nan (n/a) | A/A B0q-B0 +nan (n/a)
+  ev95     B3-B0 t9-t8 +nan (n/a) | A/A B0q-B0 +nan (n/a)
+  ev99     B3-B0 t9-t8 +nan (n/a) | A/A B0q-B0 +nan (n/a)
+  zv50     B3-B0 t9-t8 +nan (n/a) | A/A B0q-B0 +nan (n/a)
+  zv95     B3-B0 t9-t8 +nan (n/a) | A/A B0q-B0 +nan (n/a)
+  comp_ms  B3-B0 t9-t8 +0.000 (no measurable difference (|d| <= spread 0)) | A/A B0q-B0 +0.000 (no measurable difference (|d| <= spread 0))
+  peak     B3-B0 t9-t8 +0.100 (no measurable difference (|d| <= spread 0.8)) | A/A B0q-B0 +0.300 (no measurable difference (|d| <= spread 1.5))
+
+== PT zoomx  (runs: B0 5, B0q 5, B3 5)
+                                     B0                     B0q                      B3
+FPS                 78.20 [76.40-81.12]     77.48 [74.86-81.09]     78.12 [76.74-81.91]
+work P50 ms         2.935 [2.840-3.241]     3.066 [2.718-3.389]     3.024 [2.744-3.143]
+work P95         21.507 [16.179-22.575]  21.898 [17.373-23.030]  21.379 [16.274-22.290]
+work P99         27.316 [23.822-28.957]  30.014 [25.386-31.470]  28.015 [23.008-29.537]
+event frames              121 [118-122]           122 [120-122]           121 [120-122]
+event P50 ms     11.686 [10.882-12.459]   12.004 [9.683-13.413]  10.758 [10.113-13.718]
+event P95        26.862 [23.821-28.951]  27.870 [25.162-30.160]  27.484 [23.015-28.197]
+event P99        31.896 [26.278-35.191]  36.426 [28.856-41.066]  31.427 [25.912-32.868]
+zoom ev frames            110 [110-113]           112 [111-114]           113 [110-114]
+zoom ev P50      12.097 [11.338-13.664]  12.985 [10.067-14.185]  12.303 [10.342-14.186]
+zoom ev P95      27.313 [23.907-29.041]  27.952 [25.244-30.267]  27.621 [23.077-28.640]
+compositions              291 [281-310]           281 [281-303]           281 [276-303]
+comp CPU ms               6.4 [5.7-8.4]           6.5 [5.7-7.5]           6.4 [6.3-8.5]
+hit ratio           0.919 [0.914-0.921]     0.921 [0.916-0.921]     0.921 [0.916-0.923]
+held KB             12392 [11849-12889]     11849 [11849-12777]     11849 [11578-12777]
+peak WS MB             1885 [1879-1909]        1892 [1880-1901]        1888 [1886-1911]
+  fps      B3-B0 t9-t8 -0.079 (no measurable difference (|d| <= spread 5.18)) | A/A B0q-B0 -0.717 (no measurable difference (|d| <= spread 6.23))
+  w50      B3-B0 t9-t8 +0.089 (no measurable difference (|d| <= spread 0.401)) | A/A B0q-B0 +0.131 (no measurable difference (|d| <= spread 0.67))
+  w95      B3-B0 t9-t8 -0.128 (no measurable difference (|d| <= spread 6.4)) | A/A B0q-B0 +0.391 (no measurable difference (|d| <= spread 6.4))
+  w99      B3-B0 t9-t8 +0.700 (no measurable difference (|d| <= spread 6.53)) | A/A B0q-B0 +2.698 (no measurable difference (|d| <= spread 6.08))
+  ev50     B3-B0 t9-t8 -0.928 (no measurable difference (|d| <= spread 3.61)) | A/A B0q-B0 +0.318 (no measurable difference (|d| <= spread 3.73))
+  ev95     B3-B0 t9-t8 +0.622 (no measurable difference (|d| <= spread 5.18)) | A/A B0q-B0 +1.008 (no measurable difference (|d| <= spread 5.13))
+  ev99     B3-B0 t9-t8 -0.469 (no measurable difference (|d| <= spread 8.91)) | A/A B0q-B0 +4.530 (no measurable difference (|d| <= spread 12.2))
+  zv50     B3-B0 t9-t8 +0.206 (no measurable difference (|d| <= spread 3.84)) | A/A B0q-B0 +0.888 (no measurable difference (|d| <= spread 4.12))
+  zv95     B3-B0 t9-t8 +0.309 (no measurable difference (|d| <= spread 5.56)) | A/A B0q-B0 +0.639 (no measurable difference (|d| <= spread 5.13))
+  comp_ms  B3-B0 t9-t8 -0.020 (no measurable difference (|d| <= spread 2.67)) | A/A B0q-B0 +0.095 (no measurable difference (|d| <= spread 2.67))
+  peak     B3-B0 t9-t8 +2.300 (no measurable difference (|d| <= spread 30.4)) | A/A B0q-B0 +6.300 (no measurable difference (|d| <= spread 30.4))

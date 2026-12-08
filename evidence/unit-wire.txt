@@ -1,0 +1,14 @@
+written wire_0.cpp 
+== mutant=0
+W1 SDL3 sender: wire word != r12423 cast in 0 of 65536
+W2 SDL3 receiver (SDL_MapRGB): colour != r12423 cast in 0 of 65536
+W3 GDI-565: sender 0, receiver 0 of 65536
+W4 GDI-555 build (32768 colours): PROTO A's wire word differs from r12423's (the 555 word itself) in 32736; 555 receiver gets its colour back except 0
+rc=0
+written wire_1.cpp (mutant)
+== mutant=1
+W1 SDL3 sender: wire word != r12423 cast in 32768 of 65536
+W2 SDL3 receiver (SDL_MapRGB): colour != r12423 cast in 0 of 65536
+W3 GDI-565: sender 32768, receiver 0 of 65536
+W4 GDI-555 build (32768 colours): PROTO A's wire word differs from r12423's (the 555 word itself) in 32736; 555 receiver gets its colour back except 0
+rc=1

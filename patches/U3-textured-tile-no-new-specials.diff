@@ -1,0 +1,15 @@
+Index: src/simutrans/descriptor/ground_desc.cc
+===================================================================
+--- src/simutrans/descriptor/ground_desc.cc
++++ src/simutrans/descriptor/ground_desc.cc
+@@ -70,7 +70,9 @@ static image_t* create_textured_tile(const image_t* image_lightmap, const image_
+ 					rgba.b = (bc > 255) ? 255 : bc;
+ 					rgba.a = 0;	// ignore alpha for light blending
+ 
+-					*dest++ = image_dest->get_pixval(rgba);
++					// always an ordinary RGB555 colour: a mixed colour that happens to equal
++					// a player or light colour must not become one
++					*dest++ = ((rgba.r & 0xF8) << 7) | ((rgba.g & 0xF8) << 2) | (rgba.b >> 3);
+ 				}
+ 				else {
+ 					*dest++ = texture[offset + x];

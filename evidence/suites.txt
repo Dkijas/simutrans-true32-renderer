@@ -1,0 +1,11 @@
+tests tree = svn r12423:tests c911ea7d47b0a5aaa3d947150de13ba7efd72bad (identical in xr32/t9-r12423, proto/a-boundaries, proto/x-all)
+suite control-a-s3: FAIL (FAILED, last counter [1/310], tests listed 310) exe 463f0c2b3bbcbce2
+suite a-s3: PASS (COMPLETED, last counter [309/309], tests listed 309) exe 463f0c2b3bbcbce2
+suite a-s2: PASS (COMPLETED, last counter [309/309], tests listed 309) exe db957bf275c1ddca
+suite base-s3: PASS (COMPLETED, last counter [309/309], tests listed 309) exe ec360704426b1e20
+suite base-s2: PASS (COMPLETED, last counter [309/309], tests listed 309) exe 70f5612e66693cde
+suite x-X32-s3: PASS (COMPLETED, last counter [309/309], tests listed 309) exe 27c9430de932736c
+suite x-X32-s2: PASS (COMPLETED, last counter [309/309], tests listed 309) exe 1ca7753ca48671ce
+suite x-X16-s3: PASS (COMPLETED, last counter [309/309], tests listed 309) exe a015bb182532287c
+suite t9-X32-s3: PASS (COMPLETED, last counter [309/309], tests listed 309) exe 9f9cc4b0f9e0f397
+SUITES_DONE

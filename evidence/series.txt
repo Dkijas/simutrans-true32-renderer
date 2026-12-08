@@ -1,0 +1,58 @@
+== series 2026-12-08T20:33:40+01:00
+applied S1-colour-boundaries-r12423.diff -> 1d78e15 tree f44ecae
+S1 alone tree f44ecae9c255a5ef04ad603bb9cb35aac85cb67b proto/a-boundaries tree f44ecae9c255a5ef04ad603bb9cb35aac85cb67b
+S1 alone: SAME TREE as proto/a-boundaries
+applied U5-cmake-ole32.diff -> e7d2236 tree fd3348b
+std1-s3 ref=e7d223609ca1557d2bda488f9b407857f87d5796 tree=fd3348b8732a rc=0 warnings=26 size 20479836 sha256 ec360704426b1e2019052c37615459af5da07fcea9dd3611cddad8d23946b75b depth=16 backend=sdl3 backend_cache=sdl3 flags= rev=12423 dump=0 ole32-edit=no build_s=54
+applied U6-stored-pixval.diff -> 2194323 tree 68ad38b
+std2-s3 ref=2194323e1dcfadd60231ef5dca658aae1a96cff3 tree=68ad38bdca5a rc=0 warnings=26 size 20479836 sha256 ec360704426b1e2019052c37615459af5da07fcea9dd3611cddad8d23946b75b depth=16 backend=sdl3 backend_cache=sdl3 flags= rev=12423 dump=0 ole32-edit=no build_s=63
+applied U1-get_rgba-translucent-decode.diff -> bb87071 tree ce17236
+std3-s3 ref=bb87071fa453f3a728bb6b1e91f14d2ab3069ba9 tree=ce17236e45fb rc=0 warnings=26 size 20479324 sha256 9237ff50499be00430413611d3d081c84204f141243163743a201a91348b98ea depth=16 backend=sdl3 backend_cache=sdl3 flags= rev=12423 dump=0 ole32-edit=no build_s=55
+applied U2-alpha-tile-special-colours.diff -> b827f05 tree a32fb68
+std4-s3 ref=b827f05f23b2d207cba36d4704dc480eff0a966e tree=a32fb68670a2 rc=0 warnings=26 size 20479836 sha256 0884108c4f6e4325da8ead07f1df45d3f07a0e1e75c2b4b400277088d6a09df5 depth=16 backend=sdl3 backend_cache=sdl3 flags= rev=12423 dump=0 ole32-edit=no build_s=51
+applied U3-textured-tile-no-new-specials.diff -> f1460e0 tree 96f7164
+std5-s3 ref=f1460e0a4a6283acb61a49cb408c7d184c0db702 tree=96f7164d607c rc=0 warnings=26 size 20479836 sha256 15614595712a6d58cb5b00d5c27fa09e66eafeaaf73b0b0ca8f07b549d2b3f74 depth=16 backend=sdl3 backend_cache=sdl3 flags= rev=12423 dump=0 ole32-edit=no build_s=52
+applied S1-colour-boundaries-r12423.diff -> af31a6c tree 7d17bfb
+std6-s3 ref=af31a6c6a3c8dec9e5ec3f75fb852107759314cd tree=7d17bfb2a0a6 rc=0 warnings=26 size 20480423 sha256 8834f1e3286ddd3264f1502256cd96fafc6fe4bb4e58db86205b80a8a2d1a2ad depth=16 backend=sdl3 backend_cache=sdl3 flags= rev=12423 dump=0 ole32-edit=no build_s=51
+std6-s2 ref=af31a6c6a3c8dec9e5ec3f75fb852107759314cd tree=7d17bfb2a0a6 rc=0 warnings=26 size 18008538 sha256 5de5d9328a9126b95f51afbe78735e390918015a210cbda29b01be0972cf4d2e depth=16 backend=sdl2 backend_cache=sdl2 flags= rev=12423 dump=0 ole32-edit=no build_s=52
+std6-none ref=af31a6c6a3c8dec9e5ec3f75fb852107759314cd tree=7d17bfb2a0a6 rc=0 warnings=284 size 11828124 sha256 3f5fc75eeab06336dfb67d1c912e126d03674b1feeaf3df0c04cd0a97ae2ca4a depth=16 backend=none backend_cache=none flags= rev=12423 dump=0 ole32-edit=no build_s=49
+std6-makeobj ref=af31a6c6a3c8dec9e5ec3f75fb852107759314cd tree=7d17bfb2a0a6 rc=0 warnings=16 size 1432181 sha256 38e949ef43a1657ae70c92b0c67d20ef82513cf87474ede3cdb33e55c5f533e0 depth=16 backend=none backend_cache=none flags= rev=12423 dump=0 ole32-edit=no build_s=5
+applied XR32-X1-ground-hooks.diff -> 96fb168 tree 97b56a3
+applied XR32-X2-simuconf-xr32-images.diff -> 4cd2c7f tree fe8f17d
+X1+X2 tree fe8f17d66e367d10fa266a6ea16fbccc762200f3 proto/x-all tree fe8f17d66e367d10fa266a6ea16fbccc762200f3
+X1+X2: SAME TREE as proto/x-all
+x1-X32-s3 ref=96fb16864e2aaac62807d9daeb45adb19dde6f97 tree=97b56a3eda00 rc=0 warnings=26 size 20657041 sha256 d634a80820e99a621f5afe63da3b226d66fcb8fb36c9321cc9595e10d76bb520 depth=32 backend=sdl3 backend_cache=sdl3 flags= rev=12423 dump=0 ole32-edit=yes build_s=54
+x1-X16-s3 ref=96fb16864e2aaac62807d9daeb45adb19dde6f97 tree=97b56a3eda00 rc=0 warnings=26 size 20503767 sha256 62000ecc722725a44393340e37e29d8981483519e2fe787557a7372456110d21 depth=16 backend=sdl3 backend_cache=sdl3 flags= rev=12423 dump=0 ole32-edit=yes build_s=51
+-- warning sets (paths stripped), compared with the matching base
+  std1-s3 vs base-s3: 26 unique warnings, set difference 0 lines
+  std2-s3 vs base-s3: 26 unique warnings, set difference 0 lines
+  std3-s3 vs base-s3: 26 unique warnings, set difference 0 lines
+  std4-s3 vs base-s3: 26 unique warnings, set difference 0 lines
+  std5-s3 vs base-s3: 26 unique warnings, set difference 0 lines
+  std6-s3 vs base-s3: 26 unique warnings, set difference 0 lines
+  std6-s2 vs base-s2: 26 unique warnings, set difference 0 lines
+  std6-none vs base-none: 39 unique warnings, set difference 22 lines
+  std6-makeobj vs base-makeobj: 3 unique warnings, set difference 0 lines
+  x1-X32-s3 vs t9-X32-s3: 26 unique warnings, set difference 0 lines
+  x1-X16-s3 vs t9-X16-s3: 26 unique warnings, set difference 0 lines
+-- suites
+suite control-std6-s3: FAIL (FAILED, last counter [1/310], tests listed 310) exe 8834f1e3286ddd32
+suite std6-s3: PASS (COMPLETED, last counter [309/309], tests listed 309) exe 8834f1e3286ddd32
+suite std6-s2: PASS (COMPLETED, last counter [309/309], tests listed 309) exe 5de5d9328a9126b9
+suite x1-X32-s3: PASS (COMPLETED, last counter [309/309], tests listed 309) exe d634a80820e99a62
+SUITES_DONE
+SERIES_DONE 2026-12-08T20:50:57+01:00
+-- warning sets with line:column removed (the patches shift lines), 2026-12-08T20:51:18+01:00
+  std1-s3 vs base-s3: 22 unique, set difference 0 lines
+  std2-s3 vs base-s3: 22 unique, set difference 0 lines
+  std3-s3 vs base-s3: 22 unique, set difference 0 lines
+  std4-s3 vs base-s3: 22 unique, set difference 0 lines
+  std5-s3 vs base-s3: 22 unique, set difference 0 lines
+  std6-s3 vs base-s3: 22 unique, set difference 0 lines
+  std6-s2 vs base-s2: 22 unique, set difference 0 lines
+  std6-none vs base-none: 35 unique, set difference 0 lines
+  std6-makeobj vs base-makeobj: 3 unique, set difference 0 lines
+  x1-X32-s3 vs t9-X32-s3: 22 unique, set difference 0 lines
+  x1-X16-s3 vs t9-X16-s3: 22 unique, set difference 0 lines
+-- CONTROL: base-none against base-makeobj (different sets) must differ
+  set difference 34 lines
