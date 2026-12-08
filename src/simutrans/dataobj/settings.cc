@@ -809,6 +809,7 @@ void settings_t::parse_simuconf( tabfile_t& simuconf, sint16& disp_width, sint16
 	env_t::tree_info      = contents.get_int( "tree_info",          env_t::tree_info      ) != 0;
 	env_t::ground_info    = contents.get_int( "ground_info",        env_t::ground_info    ) != 0;
 	env_t::townhall_info  = contents.get_int( "townhall_info",      env_t::townhall_info  ) != 0;
+	env_t::xr32_images    = contents.get_int( "xr32_images",        env_t::xr32_images    ) != 0;
 	env_t::single_info    = contents.get_int( "only_single_info",   env_t::single_info    ) != 0;
 	env_t::single_line_gui = contents.get_int( "single_line_gui",  env_t::single_line_gui ) != 0;
 
