@@ -8,6 +8,7 @@
 #include "../descriptor/image.h"
 
 #include "simgraph.h"
+#include "simgraph_palette.h"
 
 
 extern const sint32 zoom_num[1] = { 1 };
@@ -17,6 +18,7 @@ static PIXVAL          simgraph0_palette_lookup             (palette_index_t idx
 static palette_index_t simgraph0_palette_indexof            (PIXVAL color);
 static rgb888_t        simgraph0_get_color_rgb              (palette_index_t idx);
 static rgb888_t        simgraph0_get_pixval_rgb             (PIXVAL c);
+static PIXVAL          simgraph0_rgb_to_pixval              (rgb888_t rgb);
 static void            simgraph0_env_t_rgb_to_system_colors ();
 static void            simgraph0_set_player_color_scheme    (const int player, const uint8 col1, const uint8 col2);
 static void            simgraph0_set_light_color            (int light_idx, rgb888_t day_light, rgb888_t night_light);
@@ -129,6 +131,7 @@ simgraph_t g_simgraph0 = {
 	/*.palette_indexof             =*/ simgraph0_palette_indexof,
 	/*.get_color_rgb               =*/ simgraph0_get_color_rgb,
 	/*.get_pixval_rgb              =*/ simgraph0_get_pixval_rgb,
+	/*.rgb_to_pixval               =*/ simgraph0_rgb_to_pixval,
 	/*.env_t_rgb_to_system_colors  =*/ simgraph0_env_t_rgb_to_system_colors,
 	/*.set_player_color_scheme     =*/ simgraph0_set_player_color_scheme,
 	/*.set_light_color             =*/ simgraph0_set_light_color,
@@ -232,14 +235,30 @@ static palette_index_t simgraph0_palette_indexof(PIXVAL color)
 }
 
 
-static rgb888_t simgraph0_get_color_rgb(palette_index_t)
+static rgb888_t simgraph0_get_color_rgb(palette_index_t idx)
 {
-	return { 0,0,0 };
+	return idx < SPECIAL_COLOR_COUNT ? special_pal[idx] : rgb888_t{ 0,0,0 };
 }
 
-static rgb888_t simgraph0_get_pixval_rgb(PIXVAL)
+static rgb888_t simgraph0_get_pixval_rgb(PIXVAL c)
 {
-	return { 0,0,0 };
+	// without a renderer a PIXVAL is the palette index (simgraph0_palette_lookup)
+	return simgraph0_get_color_rgb( (palette_index_t)c );
+}
+
+
+static PIXVAL simgraph0_rgb_to_pixval(rgb888_t rgb)
+{
+	// the nearest palette index, since that is what a PIXVAL is here
+	int best = 0, best_d = 0x7FFFFFFF;
+	for(  int i = 0;  i < SPECIAL_COLOR_COUNT  &&  best_d > 0;  i++  ) {
+		const int dr = special_pal[i].r - rgb.r, dg = special_pal[i].g - rgb.g, db = special_pal[i].b - rgb.b;
+		if(  dr*dr + dg*dg + db*db < best_d  ) {
+			best_d = dr*dr + dg*dg + db*db;
+			best = i;
+		}
+	}
+	return (PIXVAL)best;
 }
 
 static void simgraph0_env_t_rgb_to_system_colors()
