@@ -2004,6 +2004,9 @@ simgraph_t g_simgraph32 = {
 	/*.add_poly_clip               =*/ simgraph32_add_poly_clip,
 	/*.clear_all_poly_clip         =*/ simgraph32_clear_all_poly_clip,
 	/*.activate_ribi_clip          =*/ simgraph32_activate_ribi_clip,
+
+	/*.derive_water_tile           =*/ stlab_xr32_derive_water_tile,
+	/*.derive_climate_tile         =*/ stlab_xr32_derive_climate_tile,
 };
 
 

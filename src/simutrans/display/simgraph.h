@@ -410,6 +410,11 @@ struct simgraph_t
 	void (*add_poly_clip)(int x0_,int y0_, int x1, int y1, int ribi  CLIP_NUM_DEF);
 	void (*clear_all_poly_clip)(CLIP_NUM_DEF0);
 	void (*activate_ribi_clip)(int ribi  CLIP_NUM_DEF);
+
+	/// Optional (NULL: nothing to do): a renderer that keeps its own picture of the generated ground tiles
+	/// builds it here from the sources ground_desc_t used for the tile
+	bool (*derive_water_tile)(image_id tile, image_id light, image_id sea, image_id ref);
+	bool (*derive_climate_tile)(image_id tile, image_id light, image_id tex);
 };
 
 
