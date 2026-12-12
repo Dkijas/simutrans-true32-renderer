@@ -112,6 +112,14 @@ static scr_coord_val disp_actual_width = 0; // window width
 static scr_coord_val disp_height       = 0;
 
 
+/// rgb888 -> screen colour: the rgb_to_pixval entry of the gfx table, and every colour table below
+static PIXVAL simgraph32_rgb_to_pixval(rgb888_t col)
+{
+	// rgb888 -> ARGB8888, fully opaque, every channel bit kept
+	return 0xFF000000u | ((uint32)col.r << 16) | ((uint32)col.g << 8) | (uint32)col.b;
+}
+
+
 /*
  * ---------------------------------------------------------------------------
  * Screen colour tables, ARGB8888
@@ -119,7 +127,7 @@ static scr_coord_val disp_height       = 0;
  * Same index space and same arithmetic as simgraph16.cc: the source values are
  * RGB555 plus the special indices held in STORED_PIXVAL. The only difference is
  * the output width, and that difference lives entirely inside
- * get_system_color(), which the backend supplies. Nothing here is quantised to
+ * simgraph32_rgb_to_pixval(). Nothing here is quantised to
  * RGB565 first -- the day/night arithmetic is already RGB888, so it lands in
  * the 32 bit table at full precision.
  * ---------------------------------------------------------------------------
@@ -169,7 +177,7 @@ static void calc_base_pal_from_night_shift(const int night)
 		G = (int)(G * RG_night_multiplier);
 		B = (int)(B * B_night_multiplier);
 
-		rgbmap_day_night[i] = get_system_color({ (uint8)R, (uint8)G, (uint8)B });
+		rgbmap_day_night[i] = simgraph32_rgb_to_pixval({ (uint8)R, (uint8)G, (uint8)B });
 	}
 
 	// the same again for the RGB343 semitransparent colours
@@ -183,7 +191,7 @@ static void calc_base_pal_from_night_shift(const int night)
 		B = (int)(B * B_night_multiplier);
 
 		rgbmap_day_night[0x8000 + MAX_PLAYER_COUNT + LIGHT_COUNT + i] =
-			get_system_color({ (uint8)R, (uint8)G, (uint8)B });
+			simgraph32_rgb_to_pixval({ (uint8)R, (uint8)G, (uint8)B });
 	}
 
 	// player colours (also used for the map and the GUI)
@@ -192,12 +200,12 @@ static void calc_base_pal_from_night_shift(const int night)
 		const int G = (int)(special_pal[i].g * RG_night_multiplier);
 		const int B = (int)(special_pal[i].b * B_night_multiplier);
 
-		specialcolormap_day_night[i] = get_system_color({ (uint8)R, (uint8)G, (uint8)B });
+		specialcolormap_day_night[i] = simgraph32_rgb_to_pixval({ (uint8)R, (uint8)G, (uint8)B });
 	}
 
 	// special light colours
 	for(  i = 0;  i < LIGHT_COUNT;  i++  ) {
-		specialcolormap_day_night[SPECIAL_COLOR_COUNT + i] = get_system_color( display_day_lights[i] );
+		specialcolormap_day_night[SPECIAL_COLOR_COUNT + i] = simgraph32_rgb_to_pixval( display_day_lights[i] );
 	}
 
 	// black for the forbidden entries
@@ -227,7 +235,7 @@ static void calc_base_pal_from_night_shift(const int night)
 		const int B = (day_B * day + night_B * night2) >> 2;
 
 		rgbmap_day_night[0x8000 + MAX_PLAYER_COUNT + i] =
-			get_system_color({ (uint8)max(R, 0), (uint8)max(G, 0), (uint8)max(B, 0) });
+			simgraph32_rgb_to_pixval({ (uint8)max(R, 0), (uint8)max(G, 0), (uint8)max(B, 0) });
 	}
 
 	// the screen caches were built against the tables this function has just replaced,
@@ -647,7 +655,7 @@ struct PixelOps32 {
 #ifdef NC_POLICY16
 		/* NEGATIVE CONTROL ONLY: the SCREEN16 semantic applied inside the
 		 * SCREEN32 policy - every pixel through an RGB565 round trip. */
-		while(  src < end  ) { *dest++ = rgb565_to_screen_colour( screen_colour_to_rgb565( *src++ ) ); }
+		while(  src < end  ) { *dest++ = simgraph32_rgb_to_pixval( rgb565_to_rgb888( rgb888_to_rgb565( simgraph32_get_pixval_rgb( *src++ ) ) ) ); }
 #else
 		pixcopy32(dest, src, end);
 #endif
@@ -1808,6 +1816,7 @@ static PIXVAL          simgraph32_palette_lookup             (palette_index_t id
 static palette_index_t simgraph32_palette_indexof            (PIXVAL color);
 static rgb888_t        simgraph32_get_color_rgb              (palette_index_t idx);
 static rgb888_t        simgraph32_get_pixval_rgb             (PIXVAL c);
+static PIXVAL          simgraph32_rgb_to_pixval              (rgb888_t rgb);
 static void            simgraph32_env_t_rgb_to_system_colors ();
 static void            simgraph32_set_player_color_scheme    (const int player, const uint8 col1, const uint8 col2);
 static void            simgraph32_set_light_color            (int light_idx, rgb888_t day_light, rgb888_t night_light);
@@ -1920,6 +1929,7 @@ simgraph_t g_simgraph32 = {
 	/*.palette_indexof             =*/ simgraph32_palette_indexof,
 	/*.get_color_rgb               =*/ simgraph32_get_color_rgb,
 	/*.get_pixval_rgb              =*/ simgraph32_get_pixval_rgb,
+	/*.rgb_to_pixval               =*/ simgraph32_rgb_to_pixval,
 	/*.env_t_rgb_to_system_colors  =*/ simgraph32_env_t_rgb_to_system_colors,
 	/*.set_player_color_scheme     =*/ simgraph32_set_player_color_scheme,
 	/*.set_light_color             =*/ simgraph32_set_light_color,
@@ -2052,13 +2062,13 @@ static rgb888_t simgraph32_get_pixval_rgb(PIXVAL c)
 static void simgraph32_env_t_rgb_to_system_colors()
 {
 	// get system colours for the default colours or settings.xml
-	env_t::default_window_title_color = get_system_color(env_t::default_window_title_color_rgb);
-	env_t::front_window_text_color    = get_system_color(env_t::front_window_text_color_rgb);
-	env_t::bottom_window_text_color   = get_system_color(env_t::bottom_window_text_color_rgb);
-	env_t::tooltip_color              = get_system_color(env_t::tooltip_color_rgb);
-	env_t::tooltip_textcolor          = get_system_color(env_t::tooltip_textcolor_rgb);
-	env_t::cursor_overlay_color       = get_system_color(env_t::cursor_overlay_color_rgb);
-	env_t::background_color           = get_system_color(env_t::background_color_rgb);
+	env_t::default_window_title_color = simgraph32_rgb_to_pixval(env_t::default_window_title_color_rgb);
+	env_t::front_window_text_color    = simgraph32_rgb_to_pixval(env_t::front_window_text_color_rgb);
+	env_t::bottom_window_text_color   = simgraph32_rgb_to_pixval(env_t::bottom_window_text_color_rgb);
+	env_t::tooltip_color              = simgraph32_rgb_to_pixval(env_t::tooltip_color_rgb);
+	env_t::tooltip_textcolor          = simgraph32_rgb_to_pixval(env_t::tooltip_textcolor_rgb);
+	env_t::cursor_overlay_color       = simgraph32_rgb_to_pixval(env_t::cursor_overlay_color_rgb);
+	env_t::background_color           = simgraph32_rgb_to_pixval(env_t::background_color_rgb);
 }
 
 static scr_coord_val simgraph32_set_base_raster_width(scr_coord_val new_raster)
