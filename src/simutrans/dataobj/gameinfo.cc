@@ -129,20 +129,16 @@ void gameinfo_t::rdwr(loadsave_t *file)
 	file->rdwr_long( size_y );
 	for (int y = 0; y < MINIMAP_SIZE; y++) {
 		for (int x = 0; x < MINIMAP_SIZE; x++) {
-			if constexpr (sizeof(PIXVAL) != 2) {
-				// one 16 bit RGB565 word per pixel is the protocol, whatever a screen pixel is
-				if (file->is_loading()) {
-					NETWORK_PIXVAL c = 0;
-					file->rdwr_short(c);
-					map_pixval.at(x, y) = gfx->rgb_to_pixval(rgb565_to_rgb888(c));
-				}
-				else {
-					NETWORK_PIXVAL c = rgb888_to_rgb565(gfx->get_pixval_rgb(map_pixval.at(x, y)));
-					file->rdwr_short(c);
-				}
+			// one 16 bit RGB565 word per pixel is the protocol, whatever a screen pixel is
+			// (for an RGB565 PIXVAL both conversions are the identity)
+			if (file->is_loading()) {
+				NETWORK_PIXVAL c = 0;
+				file->rdwr_short(c);
+				map_pixval.at(x, y) = gfx->rgb_to_pixval(rgb565_to_rgb888(c));
 			}
 			else {
-				file->rdwr_short(map_pixval.at(x, y));
+				NETWORK_PIXVAL c = rgb888_to_rgb565(gfx->get_pixval_rgb(map_pixval.at(x, y)));
+				file->rdwr_short(c);
 			}
 		}
 	}
