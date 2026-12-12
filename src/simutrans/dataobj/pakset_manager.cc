@@ -34,13 +34,13 @@
  * that build's image_t carries the fields it reads. In every other
  * configuration the loader behaves as it always did and skips the node. */
 #if defined(COLOUR_DEPTH) && COLOUR_DEPTH == 32
-#	include "../display/stlab_xr32_load.cci"
+#	include "../display/xr32_image_loader.cci"
 #else
-static inline bool stlab_xr32_enabled() { return false; }
-static inline void stlab_xr32_pair_candidates(obj_desc_t **, int, const obj_type *) { }
-static inline bool stlab_xr32_read_candidate(FILE *, uint32) { return false; }
-static inline bool stlab_xnex_read_candidate(FILE *, uint32) { return false; }
-static inline void stlab_xr32_identity_finish() { }
+static inline bool xr32_enabled() { return false; }
+static inline void xr32_pair_candidates(obj_desc_t **, int, const obj_type *) { }
+static inline bool xr32_read_candidate(FILE *, uint32) { return false; }
+static inline bool xr32_xnex_read_candidate(FILE *, uint32) { return false; }
+static inline void xr32_identity_finish() { }
 #endif
 
 
@@ -269,8 +269,8 @@ bool pakset_manager_t::finish_loading()
 	resolve_xrefs();
 	// after the xrefs, so object replacement has settled
 	resolve_multires();
-	if(  stlab_xr32_enabled()  ) {
-		stlab_xr32_identity_finish();
+	if(  xr32_enabled()  ) {
+		xr32_identity_finish();
 	}
 
 	for(auto const& elem : *registered_readers) {
@@ -458,8 +458,8 @@ bool pakset_manager_t::read_nodes(FILE *fp, obj_desc_t *&data, int node_depth, u
 		multires_note_children( data, child_kinds );
 
 		// pair any candidate node parsed while reading these children
-		if(  stlab_xr32_enabled()  ) {
-			stlab_xr32_pair_candidates( data->children, node.nchildren, child_kinds.empty() ? NULL : &child_kinds[0] );
+		if(  xr32_enabled()  ) {
+			xr32_pair_candidates( data->children, node.nchildren, child_kinds.empty() ? NULL : &child_kinds[0] );
 		}
 
 		if(node_depth<2  ||  node.type!=obj_cursor) {
@@ -470,15 +470,15 @@ bool pakset_manager_t::read_nodes(FILE *fp, obj_desc_t *&data, int node_depth, u
 	else {
 		// no reader found ...
 		// consume the candidate node instead of skipping it
-		bool stlab_consumed = false;
-		if(  stlab_xr32_enabled()  &&  memcmp(&node.type, "XR32", 4) == 0  ) {
-			stlab_consumed = stlab_xr32_read_candidate( fp, node.size );
+		bool xr32_consumed = false;
+		if(  xr32_enabled()  &&  memcmp(&node.type, "XR32", 4) == 0  ) {
+			xr32_consumed = xr32_read_candidate( fp, node.size );
 		}
-		// XR32-PRISSI-NIGHT-IMAGE-PROTOTYPE-01: the experimental night node, same seam
-		else if(  stlab_xr32_enabled()  &&  memcmp(&node.type, "XNEX", 4) == 0  ) {
-			stlab_consumed = stlab_xnex_read_candidate( fp, node.size );
+		// XR32 night images (experiment): the experimental night node, same seam
+		else if(  xr32_enabled()  &&  memcmp(&node.type, "XNEX", 4) == 0  ) {
+			xr32_consumed = xr32_xnex_read_candidate( fp, node.size );
 		}
-		if(  !stlab_consumed  ) {
+		if(  !xr32_consumed  ) {
 			dbg->warning("pakset_manager_t::read_nodes", "Skipping unknown %.4s-node\n", reinterpret_cast<const char *>(&node.type));
 			if (fseek(fp, node.size, SEEK_CUR) != 0) {
 				return false;

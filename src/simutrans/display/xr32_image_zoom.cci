@@ -13,16 +13,16 @@
  *     D(P,N) = night_N(plane) * (255 - SUM cov_k) / 255
  *            + SUM_k cov_k * C(k, P, N) / 255
  *
- * With one key this is byte-for-byte the formula stlab_xr32_resolve() already
+ * With one key this is byte-for-byte the formula xr32_resolve() already
  * uses, which is why the on-disk format does not move: the v1 tuple is the
  * one-key case of the general form.
  * ==========================================================================*/
 
 #include <vector>
-#include "stlab_xr32_linear.h"   // XR32-SEMANTIC-MASK-PIPELINE-01: v2 zoom composes in linear light
+#include "srgb_linear.h"   // XR32 semantic masks: v2 zoom composes in linear light
 
-/// mirrors XR32_CLASS_LIGHT in stlab_xr32.cc, which is private to that unit
-#define STLAB_ZOOM_CLASS_LIGHT (3)
+/// mirrors XR32_CLASS_LIGHT in xr32_image.cc, which is private to that unit
+#define XR32_ZOOM_CLASS_LIGHT (3)
 
 /// How many distinct semantic keys one destination pixel may carry inline.
 ///
@@ -32,11 +32,11 @@
 /// pixels than num/den suggests, and six pixels in the corpus carried five keys.
 /// Eight leaves headroom over the measured maximum; the overflow path below is
 /// still there, still counted, and must read zero.
-#define STLAB_ZOOM_INLINE_KEYS (8)
+#define XR32_ZOOM_INLINE_KEYS (8)
 
 /// keys: 1..8 PLAYER_COLOUR_1 tone 0..7, 9..16 PLAYER_COLOUR_2 tone 0..7,
 /// 17..31 LIGHT index 0..14. 0 means "no semantics".
-#define STLAB_ZOOM_KEY_MAX (32)
+#define XR32_ZOOM_KEY_MAX (32)
 
 
 /**
@@ -47,27 +47,27 @@
  * the inline array holds four and the overflow list takes the rest, which the
  * corpus says never exceeds five in total.
  */
-struct stlab_zoom_sem_t {
+struct xr32_zoom_sem_t {
 	uint32 dest;                              ///< destination pixel index
 	uint8  n;                                 ///< number of distinct keys
-	uint8  key[STLAB_ZOOM_INLINE_KEYS];       ///< ascending, always
-	uint8  cov[STLAB_ZOOM_INLINE_KEYS];       ///< round(255 * weight), same order
+	uint8  key[XR32_ZOOM_INLINE_KEYS];       ///< ascending, always
+	uint8  cov[XR32_ZOOM_INLINE_KEYS];       ///< round(255 * weight), same order
 };
 
 
 /// the derived per-scale cache. Runtime only; never serialised.
-struct stlab_xr32_zoom_t {
+struct xr32_zoom_t {
 	uint16 width = 0, height = 0;
 	sint16 x = 0, y = 0;
 	sint32 num = 1, den = 1;                  ///< the scale this was built for
 	uint8 *rgba = NULL;                       ///< day-space plane, width*height*4
-	stlab_zoom_sem_t *sem = NULL;             ///< ascending by dest
+	xr32_zoom_sem_t *sem = NULL;             ///< ascending by dest
 	uint32 sem_count = 0;
 	uint32 rich_count = 0;                    ///< of those, with two or more keys
 	bool   linear = false;                    ///< XR32 v2: compose in linear light
-	uint8 *night = NULL;                      ///< XR32-PRISSI-NIGHT-IMAGE-PROTOTYPE-01: zoomed night plane
+	uint8 *night = NULL;                      ///< XR32 night images (experiment): zoomed night plane
 
-	~stlab_xr32_zoom_t()
+	~xr32_zoom_t()
 	{
 		free( rgba );
 		free( sem );
@@ -80,34 +80,34 @@ struct stlab_xr32_zoom_t {
 
 /* The night transform of an 8-bit channel has 256 answers. Built with the very
  * same expression the C2 patch certified, in this translation unit because that
- * table is private to stlab_xr32.cc. Rebuilt only when the multipliers move. */
-static double stlab_zlut_rgm = -1.0, stlab_zlut_bm = -1.0;
-static uint8  stlab_zlut_rg[256], stlab_zlut_b[256];
+ * table is private to xr32_image.cc. Rebuilt only when the multipliers move. */
+static double xr32_zlut_rgm = -1.0, xr32_zlut_bm = -1.0;
+static uint8  xr32_zlut_rg[256], xr32_zlut_b[256];
 
 
-static void stlab_zoom_night_lut(double rgm, double bm)
+static void xr32_zoom_night_lut(double rgm, double bm)
 {
-	if(  rgm == stlab_zlut_rgm  &&  bm == stlab_zlut_bm  ) {
+	if(  rgm == xr32_zlut_rgm  &&  bm == xr32_zlut_bm  ) {
 		return;
 	}
 	for(  int v = 0;  v < 256;  v++  ) {
 		int r = (int)(v * rgm);
 		if(  r < 0  ) r = 0;
 		if(  r > 255  ) r = 255;
-		stlab_zlut_rg[v] = (uint8)r;
+		xr32_zlut_rg[v] = (uint8)r;
 		int c = (int)(v * bm);
 		if(  c < 0  ) c = 0;
 		if(  c > 255  ) c = 255;
-		stlab_zlut_b[v] = (uint8)c;
+		xr32_zlut_b[v] = (uint8)c;
 	}
-	stlab_zlut_rgm = rgm;
-	stlab_zlut_bm = bm;
+	xr32_zlut_rgm = rgm;
+	xr32_zlut_bm = bm;
 }
 
 
-static uint8 stlab_zoom_key_of(uint8 cls, uint8 param)
+static uint8 xr32_zoom_key_of(uint8 cls, uint8 param)
 {
-	if(  cls == STLAB_ZOOM_CLASS_LIGHT  ) {
+	if(  cls == XR32_ZOOM_CLASS_LIGHT  ) {
 		return (uint8)(17 + (param % LIGHT_COUNT));
 	}
 	return (uint8)((cls == 2 ? 9 : 1) + (param & 7));
@@ -122,14 +122,14 @@ static uint8 stlab_zoom_key_of(uint8 cls, uint8 param)
  * day/night interpolated table. Neither depends on the pixel, which is the
  * property the whole representation rests on.
  */
-static uint32 stlab_zoom_key_colour(uint8 key, sint8 player_nr)
+static uint32 xr32_zoom_key_colour(uint8 key, sint8 player_nr)
 {
 	if(  key >= 17  ) {
-		return stlab_light_colour_argb( (uint8)(key - 17) );
+		return xr32_light_colour_argb( (uint8)(key - 17) );
 	}
 	const uint8 cls = (key >= 9) ? 2 : 1;
 	const uint8 tone = (uint8)((key - (cls == 2 ? 9 : 1)) & 7);
-	return stlab_player_colour_argb( player_nr, cls, tone );
+	return xr32_player_colour_argb( player_nr, cls, tone );
 }
 
 
@@ -138,7 +138,7 @@ static uint32 stlab_zoom_key_colour(uint8 key, sint8 player_nr)
 /**
  * Build the scaled cache for one node at one scale.
  *
- * XR32-ZOOM-GEOMETRY-01 (A1): the geometry and the sampling grid are those of the legacy resampler
+ * XR32 zoom geometry (A1): the geometry and the sampling grid are those of the legacy resampler
  * (zoom_core_rezoom in zoom_core.h), so an XR32 image covers the same screen pixels as its 16-bit
  * picture at every zoom step:
  *   - an image whose plain scaled size rounds to 0 is not drawn (NULL), as before;
@@ -158,14 +158,14 @@ static uint32 stlab_zoom_key_colour(uint8 key, sint8 player_nr)
 
 /// one axis of the sampling grid: for every destination index, the source indices its den samples
 /// land on and how many land on each, ascending; samples outside the image are not listed (holes)
-struct stlab_zoom_axis_t {
+struct xr32_zoom_axis_t {
 	std::vector<uint32> first;   ///< per destination index, its first entry; first[dn] is the end
 	std::vector<uint32> src;
 	std::vector<uint32> count;
 };
 
 
-static void stlab_zoom_axis(stlab_zoom_axis_t &a, uint32 n, uint32 dn, sint32 num, sint32 den, sint32 rem)
+static void xr32_zoom_axis(xr32_zoom_axis_t &a, uint32 n, uint32 dn, sint32 num, sint32 den, sint32 rem)
 {
 	a.first.assign( dn + 1, 0 );
 	a.src.clear();
@@ -190,7 +190,7 @@ static void stlab_zoom_axis(stlab_zoom_axis_t &a, uint32 n, uint32 dn, sint32 nu
 }
 
 
-static stlab_xr32_zoom_t *stlab_xr32_zoom_build(const stlab_xr32_image_t *img,
+static xr32_zoom_t *xr32_zoom_build(const xr32_image_t *img,
                                                 sint32 num, sint32 den)
 {
 	const uint32 w = img->width, h = img->height;
@@ -203,14 +203,14 @@ static stlab_xr32_zoom_t *stlab_xr32_zoom_build(const stlab_xr32_image_t *img,
 	const uint32 dh = ((h + (uint32)den - 1) / (uint32)den) * (uint32)num;
 	const uint32 nd = dw * dh;
 
-	stlab_xr32_zoom_t *z = new stlab_xr32_zoom_t();
+	xr32_zoom_t *z = new xr32_zoom_t();
 	z->width = (uint16)dw;
 	z->height = (uint16)dh;
 	z->x = (sint16)(((sint32)img->x * num) / den);
 	z->y = (sint16)(((sint32)img->y * num) / den);
 	z->num = num;
 	z->den = den;
-	// XR32-SEMANTIC-MASK-PIPELINE-01 -- NOT FOR COMMIT: v2 sources carry up to four
+	// XR32 semantic masks: v2 sources carry up to four
 	// contributors per pixel and the plane IS the under-colour
 	const bool v2 = img->version == 2;
 	z->linear = v2;
@@ -230,7 +230,7 @@ static stlab_xr32_zoom_t *stlab_xr32_zoom_build(const stlab_xr32_image_t *img,
 	MEMZERON( acc_r, nd );  MEMZERON( acc_g, nd );  MEMZERON( acc_b, nd );
 	MEMZERON( acc_w, nd );  MEMZERON( opq, nd );    MEMZERON( alp, nd );
 	MEMZERON( kw, nd );
-	// XR32-PRISSI-NIGHT-IMAGE-PROTOTYPE-01: the night plane is reduced with the same samples
+	// XR32 night images (experiment): the night plane is reduced with the same samples
 	uint32 *nac = NULL;                      ///< r,g,b,w per destination
 	uint32 *nop = NULL, *nal = NULL;
 	if(  img->night  ) {
@@ -240,7 +240,7 @@ static stlab_xr32_zoom_t *stlab_xr32_zoom_build(const stlab_xr32_image_t *img,
 	}
 
 	// the semantic key and coverage of every source pixel; records overwrite in
-	// order, exactly as stlab_xr32_resolve() applies them
+	// order, exactly as xr32_resolve() applies them
 	uint8 *skey = MALLOCN( uint8, w * h );
 	uint8 *scov = MALLOCN( uint8, w * h );
 	uint8 *sufb = MALLOCN( uint8, w * h );
@@ -256,8 +256,8 @@ static stlab_xr32_zoom_t *stlab_xr32_zoom_build(const stlab_xr32_image_t *img,
 		v2c = MALLOCN( uint8, w * h * 4 );
 		MEMZERON( v2n, w * h );
 		for(  uint32 r = 0;  r < img->run_count;  r++  ) {
-			const stlab_xr32_run_t &run = img->runs[r];
-			const uint8 k = stlab_zoom_key_of( run.cls, run.param );
+			const xr32_run_t &run = img->runs[r];
+			const uint8 k = xr32_zoom_key_of( run.cls, run.param );
 			for(  uint32 i = 0;  i < run.length;  i++  ) {
 				const uint32 idx = run.start + i;
 				if(  idx >= w * h  ||  v2n[idx] >= 4  ) {
@@ -270,8 +270,8 @@ static stlab_xr32_zoom_t *stlab_xr32_zoom_build(const stlab_xr32_image_t *img,
 		}
 	}
 	for(  uint32 r = 0;  !v2  &&  r < img->run_count;  r++  ) {
-		const stlab_xr32_run_t &run = img->runs[r];
-		const uint8 k = stlab_zoom_key_of( run.cls, run.param );
+		const xr32_run_t &run = img->runs[r];
+		const uint8 k = xr32_zoom_key_of( run.cls, run.param );
 		for(  uint32 i = 0;  i < run.length;  i++  ) {
 			const uint32 idx = run.start + i;
 			if(  idx >= w * h  ) {
@@ -289,21 +289,21 @@ static stlab_xr32_zoom_t *stlab_xr32_zoom_build(const stlab_xr32_image_t *img,
 	// the semantic side: at most one entry per destination, written in ascending order
 	const bool has_sem = img->run_count > 0;
 	if(  has_sem  ) {
-		z->sem = MALLOCN( stlab_zoom_sem_t, nd );
+		z->sem = MALLOCN( xr32_zoom_sem_t, nd );
 	}
 	uint32 w_sem = 0;
 
-	stlab_zoom_axis_t ax, ay;
-	stlab_zoom_axis( ax, w, dw, num, den, x_rem );
-	stlab_zoom_axis( ay, h, dh, num, den, y_rem );
+	xr32_zoom_axis_t ax, ay;
+	xr32_zoom_axis( ax, w, dw, num, den, x_rem );
+	xr32_zoom_axis( ay, h, dh, num, den, y_rem );
 
 	for(  uint32 dy = 0;  dy < dh;  dy++  ) {
 		for(  uint32 dx = 0;  dx < dw;  dx++  ) {
 			const uint32 d = dy * dw + dx;
-			uint32 ka[STLAB_ZOOM_KEY_MAX];
+			uint32 ka[XR32_ZOOM_KEY_MAX];
 			bool any_key = false;
 			if(  has_sem  ) {
-				for(  uint32 t = 0;  t < STLAB_ZOOM_KEY_MAX;  t++  ) { ka[t] = 0; }
+				for(  uint32 t = 0;  t < XR32_ZOOM_KEY_MAX;  t++  ) { ka[t] = 0; }
 			}
 			for(  uint32 ey = ay.first[dy];  ey < ay.first[dy + 1];  ey++  ) {
 				const uint32 sy = ay.src[ey], cy = ay.count[ey];
@@ -388,10 +388,10 @@ static stlab_xr32_zoom_t *stlab_xr32_zoom_build(const stlab_xr32_image_t *img,
 			// so that a translucent key counts its alpha; for opaque keys this is the same division
 			// scaled by 255, which rounds identically (half-up of 255*q over 255*c == of q over c).
 			const uint32 c = v2 ? ( opq[d] ? opq[d] : 1 ) : ( kw[d] ? kw[d] : 1 );
-			stlab_zoom_sem_t e;
+			xr32_zoom_sem_t e;
 			e.dest = d;
 			e.n = 0;
-			for(  uint32 k = 1;  k < STLAB_ZOOM_KEY_MAX;  k++  ) {   // ascending by key
+			for(  uint32 k = 1;  k < XR32_ZOOM_KEY_MAX;  k++  ) {   // ascending by key
 				if(  ka[k] == 0  ) {
 					continue;
 				}
@@ -400,7 +400,7 @@ static stlab_xr32_zoom_t *stlab_xr32_zoom_build(const stlab_xr32_image_t *img,
 				if(  cov == 0  ) {
 					continue;                       // rounds away to nothing
 				}
-				if(  e.n < STLAB_ZOOM_INLINE_KEYS  ) {
+				if(  e.n < XR32_ZOOM_INLINE_KEYS  ) {
 					e.key[e.n] = (uint8)k;
 					e.cov[e.n] = (uint8)(cov > 255 ? 255 : cov);
 					e.n++;
@@ -408,8 +408,8 @@ static stlab_xr32_zoom_t *stlab_xr32_zoom_build(const stlab_xr32_image_t *img,
 				else {
 					// never truncate silently: fold the smallest into the largest so
 					// the total semantic weight is preserved
-					uint32 sum = (uint32)e.cov[STLAB_ZOOM_INLINE_KEYS - 1] + cov;
-					e.cov[STLAB_ZOOM_INLINE_KEYS - 1] = (uint8)(sum > 255 ? 255 : sum);
+					uint32 sum = (uint32)e.cov[XR32_ZOOM_INLINE_KEYS - 1] + cov;
+					e.cov[XR32_ZOOM_INLINE_KEYS - 1] = (uint8)(sum > 255 ? 255 : sum);
 				}
 			}
 			if(  e.n == 0  ) {
@@ -441,7 +441,7 @@ static stlab_xr32_zoom_t *stlab_xr32_zoom_build(const stlab_xr32_image_t *img,
 		z->sem = NULL;
 	}
 	else if(  z->sem != NULL  &&  w_sem < nd  ) {
-		stlab_zoom_sem_t *shrunk = (stlab_zoom_sem_t *)realloc( z->sem, w_sem * sizeof(stlab_zoom_sem_t) );
+		xr32_zoom_sem_t *shrunk = (xr32_zoom_sem_t *)realloc( z->sem, w_sem * sizeof(xr32_zoom_sem_t) );
 		if(  shrunk  ) {
 			z->sem = shrunk;
 		}
@@ -493,16 +493,16 @@ static stlab_xr32_zoom_t *stlab_xr32_zoom_build(const stlab_xr32_image_t *img,
  * pixel whose three neighbours towards the next source pixel are opaque is filled with the mean of two of them, an
  * opaque one whose three are transparent is dropped (zoomin_pixel), and one pixel of a superpixel that would vanish
  * is kept. The beach mask a sloped coast is blended with (draw_alpha in grund.cc) is a 16-bit image and is zoomed that
- * way; stlab_xr32_zoom_build() doubles the pixels of the water tile. Where the mask says water and the doubled tile
+ * way; xr32_zoom_build() doubles the pixels of the water tile. Where the mask says water and the doubled tile
  * has no pixel, the land shows: known issue A11 of testing-4.
  *
- * A derived tile has the pixel set of its 16-bit tile and no semantics (stlab_xr32_derive_water_tile), so its 2/1
+ * A derived tile has the pixel set of its 16-bit tile and no semantics (xr32_derive_water_tile), so its 2/1
  * cache is built here with the legacy rule, in the legacy order, over its XR32 planes. A pixel the legacy copies takes
  * that source pixel, which is what doubling gives it; a pixel the legacy fills takes the mean of the same two
  * neighbours, by day and at night; a pixel the legacy drops is a hole. Every other image and scale is built by
- * stlab_xr32_zoom_build().
+ * xr32_zoom_build().
  */
-static stlab_xr32_zoom_t *stlab_xr32_zoom_build_2x_legacy(const stlab_xr32_image_t *img)
+static xr32_zoom_t *xr32_zoom_build_2x_legacy(const xr32_image_t *img)
 {
 	const sint32 w = img->width, h = img->height;
 	if(  w <= 0  ||  h <= 0  ||  img->run_count != 0  ||  img->rgba == NULL  ) {
@@ -573,7 +573,7 @@ static stlab_xr32_zoom_t *stlab_xr32_zoom_build_2x_legacy(const stlab_xr32_image
 		copy( (size_t)(dh - 1) * dw + x * 2 + 1, x, h - 1 );
 	}
 
-	stlab_xr32_zoom_t *z = new stlab_xr32_zoom_t();
+	xr32_zoom_t *z = new xr32_zoom_t();
 	z->width = (uint16)dw;
 	z->height = (uint16)dh;
 	z->x = (sint16)((sint32)img->x * 2);
@@ -611,7 +611,7 @@ static stlab_xr32_zoom_t *stlab_xr32_zoom_build_2x_legacy(const stlab_xr32_image
 }
 
 
-static void stlab_xr32_zoom_release(stlab_xr32_slot_t *s)
+static void xr32_zoom_release(xr32_slot_t *s)
 {
 	if(  s == NULL  ||  s->zoom == NULL  ) {
 		return;
@@ -627,29 +627,29 @@ static void stlab_xr32_zoom_release(stlab_xr32_slot_t *s)
  * One scale at a time, exactly the lifetime zoom_data already has. A player or
  * a night change never reaches here, which is the whole point of the design.
  */
-static bool stlab_xr32_zoom_ensure(image_id n, stlab_xr32_slot_t *s)
+static bool xr32_zoom_ensure(image_id n, xr32_slot_t *s)
 {
 	if(  s == NULL  ||  s->img == NULL  ) {
 		return false;
 	}
-	// XR32-FIT-IMG-TO-WIDTH-01: a fitted image is scaled by the step fit_img_to_width() chose, not the world's
+	// XR32 fit to width: a fitted image is scaled by the step fit_img_to_width() chose, not the world's
 	const sint32 num = s->fit_num ? s->fit_num : g_simgraph32.zoom_num[zoom_factor32];
 	const sint32 den = s->fit_num ? s->fit_den : g_simgraph32.zoom_den[zoom_factor32];
 	if(  s->zoom != NULL  &&  s->zoom->num == num  &&  s->zoom->den == den  ) {
 		return true;
 	}
 	if(  s->zoom != NULL  ) {
-		stlab_xr32_zoom_release( s );
+		xr32_zoom_release( s );
 	}
-	// XR32-COAST-RENDERING-01: a derived tile's raster (XR32-A12-P1: from the cache of composed rasters)
-	std::shared_ptr<const stlab_xr32_image_t> derived;
-	const stlab_xr32_image_t *src = stlab_xr32_source( n, s, derived );
+	// XR32 coast rendering: a derived tile's raster (XR32-A12-P1: from the cache of composed rasters)
+	std::shared_ptr<const xr32_image_t> derived;
+	const xr32_image_t *src = xr32_source( n, s, derived );
 	if(  derived  &&  src == derived.get()  &&  num == 2  &&  den == 1  ) {
 		// XR32-TESTING5-A11: a derived coast tile takes the legacy 2/1 outline, as its beach mask does
-		s->zoom = stlab_xr32_zoom_build_2x_legacy( src );
+		s->zoom = xr32_zoom_build_2x_legacy( src );
 	}
 	else {
-		s->zoom = src ? stlab_xr32_zoom_build( src, num, den ) : NULL;
+		s->zoom = src ? xr32_zoom_build( src, num, den ) : NULL;
 	}
 	return s->zoom != NULL;
 }
@@ -663,17 +663,17 @@ static bool stlab_xr32_zoom_ensure(image_id n, stlab_xr32_slot_t *s)
  * Mirrors the legacy branch's bookkeeping exactly - same flags, same frees - so
  * the surrounding renderer cannot tell which representation served the scale.
  */
-static bool stlab_xr32_zoom_prepare(image_id n)
+static bool xr32_zoom_prepare(image_id n)
 {
-	stlab_xr32_slot_t *s = stlab_slot( n, false );
+	xr32_slot_t *s = xr32_slot( n, false );
 	if(  s == NULL  ||  s->img == NULL  ) {
 		return false;
 	}
-	// XR32-NONZOOMABLE-01 (N5): an image that is not zoomable keeps its base geometry at every world zoom, exactly
+	// XR32 non-zoomable images (N5): an image that is not zoomable keeps its base geometry at every world zoom, exactly
 	// as the legacy branch of rezoom_img32() does; only a fit step (fit_img_to_width) scales it
 	if(  (zoom_factor32 == ZOOM_NEUTRAL  ||  (images[n].recode_flags & FLAG_ZOOMABLE) == 0)  &&  s->fit_num == 0  ) {
 		// back at neutral the scaled cache is dead weight and the base geometry rules
-		stlab_xr32_zoom_release( s );
+		xr32_zoom_release( s );
 		images[n].x   = images[n].base_x;
 		images[n].y   = images[n].base_y;
 		images[n].w   = images[n].base_w;
@@ -688,7 +688,7 @@ static bool stlab_xr32_zoom_prepare(image_id n)
 		images[n].recode_flags &= ~FLAG_REZOOM;
 		return true;
 	}
-	if(  !stlab_xr32_zoom_ensure( n, s )  ) {
+	if(  !xr32_zoom_ensure( n, s )  ) {
 		// the image degenerates at this scale (its width or height scales to 0): the
 		// legacy resampler then sets h = 0 and the image is not drawn. Do the same,
 		// with the same scaled x/y/w; the base geometry would draw it unscaled, at
@@ -730,25 +730,25 @@ static bool stlab_xr32_zoom_prepare(image_id n)
 /**
  * Resolve one scaled image into the screen run stream, for one player.
  *
- * Identical in shape to stlab_xr32_recode(): the only difference is where the
+ * Identical in shape to xr32_recode(): the only difference is where the
  * pixels and the semantics come from. Rounding happens once, here, half-up.
  */
-static bool stlab_xr32_zoom_resolve(const stlab_xr32_zoom_t *z, sint8 player_nr,
+static bool xr32_zoom_resolve(const xr32_zoom_t *z, sint8 player_nr,
                                     uint32 *out_argb)
 {
 	double rgm = 1.0, bm = 1.0;
-	stlab_night_multipliers( &rgm, &bm );
-	stlab_zoom_night_lut( rgm, bm );
-	const uint8 *lrg = stlab_zlut_rg;
-	const uint8 *lb  = stlab_zlut_b;
+	xr32_night_multipliers( &rgm, &bm );
+	xr32_zoom_night_lut( rgm, bm );
+	const uint8 *lrg = xr32_zlut_rg;
+	const uint8 *lb  = xr32_zlut_b;
 
 	const uint32 npx = (uint32)z->width * z->height;
 	if(  z->night  ) {
-		// XR32-PRISSI-NIGHT-IMAGE-PROTOTYPE-01: the scaled DAY and NIGHT planes, 'abc' transition
-		const int lv = stlab_night_level();
+		// XR32 night images (experiment): the scaled DAY and NIGHT planes, 'abc' transition
+		const int lv = xr32_night_level();
 		const int n2 = lv < 4 ? lv : 4;
 		for(  uint32 i = 0;  i < npx;  i++  ) {
-			out_argb[i] = stlab_dn_pixel( z->rgba + (size_t)i * 4, z->night + (size_t)i * 4, n2, lrg, lb );
+			out_argb[i] = xr32_dn_pixel( z->rgba + (size_t)i * 4, z->night + (size_t)i * 4, n2, lrg, lb );
 		}
 	}
 	for(  uint32 i = 0;  z->night == NULL  &&  i < npx;  i++  ) {
@@ -765,7 +765,7 @@ static bool stlab_xr32_zoom_resolve(const stlab_xr32_zoom_t *z, sint8 player_nr,
 
 	// the semantic contributions, in ascending destination order
 	for(  uint32 e = 0;  e < z->sem_count;  e++  ) {
-		const stlab_zoom_sem_t &s = z->sem[e];
+		const xr32_zoom_sem_t &s = z->sem[e];
 		if(  s.dest >= npx  ||  out_argb[s.dest] == 0  ) {
 			continue;
 		}
@@ -775,7 +775,7 @@ static bool stlab_xr32_zoom_resolve(const stlab_xr32_zoom_t *z, sint8 player_nr,
 		const int base_r = (int)((u >> 16) & 0xFF), base_g = (int)((u >> 8) & 0xFF), base_b = (int)(u & 0xFF);
 		int tot = 0, ar = 0, ag = 0, ab = 0;
 		for(  uint8 j = 0;  j < s.n;  j++  ) {
-			const uint32 c = stlab_zoom_key_colour( s.key[j], player_nr );
+			const uint32 c = xr32_zoom_key_colour( s.key[j], player_nr );
 			const int cov = s.cov[j];
 			tot += cov;
 			ar += (int)((c >> 16) & 0xFF) * cov;
@@ -787,22 +787,22 @@ static bool stlab_xr32_zoom_resolve(const stlab_xr32_zoom_t *z, sint8 player_nr,
 		}
 		const int rest = 255 - tot;
 		if(  z->linear  ) {
-			// XR32 v2: the same weights, composed in linear light (stlab_xr32_linear.h)
-			uint32 lr = (uint32)rest * stlab_lin16[base_r];
-			uint32 lg = (uint32)rest * stlab_lin16[base_g];
-			uint32 lbb = (uint32)rest * stlab_lin16[base_b];
+			// XR32 v2: the same weights, composed in linear light (srgb_linear.h)
+			uint32 lr = (uint32)rest * srgb_to_linear16[base_r];
+			uint32 lg = (uint32)rest * srgb_to_linear16[base_g];
+			uint32 lbb = (uint32)rest * srgb_to_linear16[base_b];
 			for(  uint8 j = 0;  j < s.n;  j++  ) {
-				const uint32 c = stlab_zoom_key_colour( s.key[j], player_nr );
-				lr += (uint32)s.cov[j] * stlab_lin16[(c >> 16) & 0xFF];
-				lg += (uint32)s.cov[j] * stlab_lin16[(c >> 8) & 0xFF];
-				lbb += (uint32)s.cov[j] * stlab_lin16[c & 0xFF];
+				const uint32 c = xr32_zoom_key_colour( s.key[j], player_nr );
+				lr += (uint32)s.cov[j] * srgb_to_linear16[(c >> 16) & 0xFF];
+				lg += (uint32)s.cov[j] * srgb_to_linear16[(c >> 8) & 0xFF];
+				lbb += (uint32)s.cov[j] * srgb_to_linear16[c & 0xFF];
 			}
-			out_argb[s.dest] = (stlab_pack_argb( stlab_lin_encode( lr ), stlab_lin_encode( lg ),
-			                                     stlab_lin_encode( lbb ) ) & 0x00FFFFFFu)
+			out_argb[s.dest] = (xr32_pack_argb( linear_to_srgb( lr ), linear_to_srgb( lg ),
+			                                     linear_to_srgb( lbb ) ) & 0x00FFFFFFu)
 			                   | (u & 0xFF000000u);
 			continue;
 		}
-		out_argb[s.dest] = (stlab_pack_argb( (ar + base_r * rest + 127) / 255,
+		out_argb[s.dest] = (xr32_pack_argb( (ar + base_r * rest + 127) / 255,
 		                                     (ag + base_g * rest + 127) / 255,
 		                                     (ab + base_b * rest + 127) / 255 ) & 0x00FFFFFFu)
 		                   | (u & 0xFF000000u);       // semantics set the colour, the plane the alpha
@@ -815,26 +815,26 @@ static bool stlab_xr32_zoom_resolve(const stlab_xr32_zoom_t *z, sint8 player_nr,
  * The native zoom entry point: produce data[player] for a candidate-backed image
  * at the current scale, without ever touching base_data or the legacy path.
  */
-static bool stlab_xr32_zoom_recode(image_id n, sint8 player_nr)
+static bool xr32_zoom_recode(image_id n, sint8 player_nr)
 {
-	stlab_xr32_slot_t *s = stlab_slot( n, false );
+	xr32_slot_t *s = xr32_slot( n, false );
 	if(  s == NULL  ||  s->img == NULL  ) {
 		return false;
 	}
-	if(  !stlab_xr32_zoom_ensure( n, s )  ) {
+	if(  !xr32_zoom_ensure( n, s )  ) {
 		return false;
 	}
-	const stlab_xr32_zoom_t *z = s->zoom;
+	const xr32_zoom_t *z = s->zoom;
 	const uint32 w = z->width, h = z->height, npx = w * h;
 
-	if(  !stlab_scratch_reserve( npx, stlab_xr32_encode_cap( w, h ) )  ) {
+	if(  !xr32_scratch_reserve( npx, xr32_encode_cap( w, h ) )  ) {
 		return false;
 	}
-	uint32 *raster = stlab_scratch_raster;
-	stlab_xr32_zoom_resolve( z, player_nr, raster );
+	uint32 *raster = xr32_scratch_raster;
+	xr32_zoom_resolve( z, player_nr, raster );
 
-	PIXVAL *out = stlab_scratch_out;
-	PIXVAL *d = stlab_xr32_encode_rows( raster, w, h, out );
+	PIXVAL *out = xr32_scratch_out;
+	PIXVAL *d = xr32_encode_rows( raster, w, h, out );
 
 	imd32 &im = images[n];
 	const size_t used = (size_t)(d - out);

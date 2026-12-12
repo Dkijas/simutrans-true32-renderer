@@ -28,14 +28,14 @@
 #include "../utils/simstring.h"
 #include "../dataobj/translator.h"
 #include "simgraph32.h"
-#include "stlab_xr32.h"   // the XR32 candidate consumer
-static bool stlab_xr32_zoom_prepare(image_id n);   // native zoom for candidate-backed images
-static bool stlab_xr32_hires_prepare(image_id n);  // MRES: an authored 2x candidate at exactly 2/1
-static void stlab_nightgen_register(image_id id);  // XR32-PRISSI-NIGHT-IMAGE-PROTOTYPE-01: generated night (experiment)
-bool stlab_xr32_recode_daytime(image_id n, sint8 player_nr);   // XR32-UI-DAYTIME-01: daynight=false at night
-void stlab_xr32_forget_daytime();                              // XR32-UI-DAYTIME-01: the palette changed
-const PIXVAL *stlab_xr32_base_runs(image_id n, sint8 player_nr, bool daynight, scr_coord_val *x, scr_coord_val *y,
-                                   scr_coord_val *w, scr_coord_val *h);   // XR32-UI-BASE-01: 1:1 runs for the interface
+#include "xr32_image.h"   // the XR32 candidate consumer
+static bool xr32_zoom_prepare(image_id n);   // native zoom for candidate-backed images
+static bool xr32_hires_prepare(image_id n);  // MRES: an authored 2x candidate at exactly 2/1
+static void xr32_nightgen_register(image_id id);  // XR32 night images (experiment): generated night
+bool xr32_recode_daytime(image_id n, sint8 player_nr);   // XR32 daytime interface images: daynight=false at night
+void xr32_forget_daytime();                              // XR32 daytime interface images: the palette changed
+const PIXVAL *xr32_base_runs(image_id n, sint8 player_nr, bool daynight, scr_coord_val *x, scr_coord_val *y,
+                                   scr_coord_val *w, scr_coord_val *h);   // XR32 1:1 interface runs: 1:1 runs for the interface
 #include "simgraph_palette.h"
 
 #include "../macros.h"
@@ -431,7 +431,7 @@ static inline void pixcopy32(PIXVAL *dest, const PIXVAL *src, const PIXVAL * con
  * Composite one straight-alpha ARGB pixel over the framebuffer, alpha 0..255.
  *
  * The XR32 contract: (s*a + d*(255-a) + 127) / 255 per channel, the same integer
- * arithmetic stlab_xr32_resolve() already uses for its semantic edges. Only XR32
+ * arithmetic xr32_resolve() already uses for its semantic edges. Only XR32
  * screen caches carry such pixels (see colorpixcopy_screen32()).
  */
 static inline PIXVAL blend_straight8_argb(PIXVAL background, PIXVAL foreground)
@@ -1254,7 +1254,7 @@ static void recode32()
 	for(  image_id n = 0;  n < anz_images;  n++  ) {
 		images[n].player_flags = 0xFFFF;   // recode all player colors
 	}
-	stlab_xr32_forget_daytime();
+	xr32_forget_daytime();
 }
 
 
@@ -1275,9 +1275,9 @@ static void rezoom_img32(const image_id n)
 	// A candidate-backed image is scaled natively: the geometry is taken from the
 	// derived cache and every player cache is dropped, exactly as the legacy branch
 	// below does, but no STORED_PIXVAL is read and no conversion is counted.
-	if(  stlab_xr32_has( n )  ) {
+	if(  xr32_has( n )  ) {
 		// Under the SAME lock the legacy branch below takes. This is not a read:
-		// stlab_xr32_zoom_prepare frees images[n].data[i] on every path, so two
+		// xr32_zoom_prepare frees images[n].data[i] on every path, so two
 		// display lanes reaching the same image at once free the same block twice.
 		// The flag is re-checked inside, so a lane that waited does not redo the
 		// work - the protocol the legacy branch already uses.
@@ -1288,7 +1288,7 @@ static void rezoom_img32(const image_id n)
 			return;
 		}
 #endif
-		if(  !stlab_xr32_hires_prepare( n )  &&  !stlab_xr32_zoom_prepare( n )  ) {
+		if(  !xr32_hires_prepare( n )  &&  !xr32_zoom_prepare( n )  ) {
 			// no cache could be built (degenerate size): fall back to base geometry
 			images[n].recode_flags &= ~FLAG_REZOOM;
 		}
@@ -1534,15 +1534,15 @@ static void simgraph32_draw_base_img_blend(const image_id n, scr_coord_val xp, s
 	const PIXVAL colour = get_flagged_colour( color_index );
 	const uint8  level  = get_transparency_level( color_index );
 
-	if(  stlab_xr32_has( n )  ) {
-		// XR32-UI-BASE-01: the 1:1 XR32 runs, blended exactly as the rezoomed form blends its screen cache
+	if(  xr32_has( n )  ) {
+		// XR32 1:1 interface runs: the 1:1 XR32 runs, blended exactly as the rezoomed form blends its screen cache
 		const sint8 p = (player_nr >= 0 && player_nr < MAX_PLAYER_COUNT) ? player_nr : 0;
 		scr_coord_val bx = 0, by = 0, bw = 0, bh = 0;
 #ifdef MULTI_THREAD
 		pthread_mutex_lock( &recode_img_mutex32 );
 #endif
-		const PIXVAL *runs = stlab_xr32_base_runs( n, p, daynight, &bx, &by, &bw, &bh );
-		// drawn under the lock: a palette change frees these runs (stlab_xr32_forget_daytime)
+		const PIXVAL *runs = xr32_base_runs( n, p, daynight, &bx, &by, &bw, &bh );
+		// drawn under the lock: a palette change frees these runs (xr32_forget_daytime)
 		const bool served = runs != NULL;
 		xp += bx;
 		yp += by;
@@ -1734,7 +1734,7 @@ static void display_img_aux32(const image_id n, scr_coord_val xp, scr_coord_val 
 
 /**
  * The blit of display_img_aux32(): screen runs @p sp of a @p w x @p h image whose top left corner is at xp, yp.
- * XR32-UI-BASE-01: also the blit of an image's base-size runs, which are not images[n]'s screen cache.
+ * XR32 1:1 interface runs: also the blit of an image's base-size runs, which are not images[n]'s screen cache.
  */
 static void display_runs32(const PIXVAL *sp, scr_coord_val xp, scr_coord_val yp, const scr_coord_val w, scr_coord_val h, const bool dirty  CLIP_NUM_DEF)
 {
@@ -1995,8 +1995,8 @@ simgraph_t g_simgraph32 = {
 	/*.clear_all_poly_clip         =*/ simgraph32_clear_all_poly_clip,
 	/*.activate_ribi_clip          =*/ simgraph32_activate_ribi_clip,
 
-	/*.derive_water_tile           =*/ stlab_xr32_derive_water_tile,
-	/*.derive_climate_tile         =*/ stlab_xr32_derive_climate_tile,
+	/*.derive_water_tile           =*/ xr32_derive_water_tile,
+	/*.derive_climate_tile         =*/ xr32_derive_climate_tile,
 };
 
 
@@ -2230,7 +2230,7 @@ static image_id simgraph32_register_image(const image_t *image)
 		d.data[p] = NULL;
 	}
 
-	stlab_nightgen_register( n );
+	xr32_nightgen_register( n );
 	return n;
 }
 
@@ -2251,7 +2251,7 @@ static void recode_img(const image_id n, const sint8 player_nr)
 #endif
 	// A candidate-backed image has its screen cache produced from the RGBA plane and
 	// the semantic runs, never from STORED_PIXVAL.
-	if(  stlab_xr32_recode( n, player_nr )  ) {
+	if(  xr32_recode( n, player_nr )  ) {
 		images[n].player_flags &= (uint16)~(1 << player_nr);
 #ifdef MULTI_THREAD
 		pthread_mutex_unlock( &recode_img_mutex32 );
@@ -2446,15 +2446,15 @@ static void simgraph32_draw_color_img(const image_id n, scr_coord_val xp, scr_co
 		simgraph32_mark_rect_dirty_wc( x, y, x + w - 1, y + h - 1 );
 	}
 
-	if(  stlab_xr32_has( n )  ) {
+	if(  xr32_has( n )  ) {
 		// This family reads STORED_PIXVAL directly. For a candidate-backed image that
 		// would be a legacy conversion, so serve it from the screen cache instead -
-		// XR32-UI-DAYTIME-01: resolved for the day, as daynight=false asks (the daytime
+		// XR32 daytime interface images: resolved for the day, as daynight=false asks (the daytime
 		// family below draws a legacy image in its day colours at night too)
 #ifdef MULTI_THREAD
 		pthread_mutex_lock( &recode_img_mutex32 );
 #endif
-		const bool day = stlab_xr32_recode_daytime( n, player_nr );
+		const bool day = xr32_recode_daytime( n, player_nr );
 #ifdef MULTI_THREAD
 		pthread_mutex_unlock( &recode_img_mutex32 );
 #endif
@@ -2529,16 +2529,16 @@ static void simgraph32_draw_base_img(const image_id n, scr_coord_val xp, scr_coo
 		return;
 	}
 
-	if(  stlab_xr32_has( n )  ) {
-		// XR32-UI-BASE-01: base_data is a candidate-backed image's 16-bit picture; draw its 1:1 XR32 runs
+	if(  xr32_has( n )  ) {
+		// XR32 1:1 interface runs: base_data is a candidate-backed image's 16-bit picture; draw its 1:1 XR32 runs
 		const sint8 p = (player_nr >= 0 && player_nr < MAX_PLAYER_COUNT) ? player_nr : 0;
 		scr_coord_val bx = 0, by = 0, bw = 0, bh = 0;
 #ifdef MULTI_THREAD
 		pthread_mutex_lock( &recode_img_mutex32 );
 #endif
-		const PIXVAL *runs = stlab_xr32_base_runs( n, p, daynight, &bx, &by, &bw, &bh );
+		const PIXVAL *runs = xr32_base_runs( n, p, daynight, &bx, &by, &bw, &bh );
 		if(  runs  ) {
-			// drawn under the lock: a palette change frees these runs (stlab_xr32_forget_daytime)
+			// drawn under the lock: a palette change frees these runs (xr32_forget_daytime)
 			display_runs32( runs, xp + bx, yp + by, bw, bh, dirty  CLIP_NUM_PAR );
 		}
 #ifdef MULTI_THREAD
@@ -2606,7 +2606,7 @@ static void simgraph32_fit_img_to_width( const image_id n, sint16 new_w)
 				images[n].recode_flags |= FLAG_REZOOM | FLAG_ZOOMABLE;
 				zoom_factor32 = (uint32)i;
 				// an XR32 image produces its screen cache later, at draw time: it must remember this step
-				stlab_xr32_set_fit( n, g_simgraph32.zoom_num[i], g_simgraph32.zoom_den[i] );
+				xr32_set_fit( n, g_simgraph32.zoom_num[i], g_simgraph32.zoom_den[i] );
 				rezoom_img32( n );
 				images[n].recode_flags &= ~FLAG_ZOOMABLE;
 				images[n].recode_flags |= old_zoom_flag;
@@ -4241,7 +4241,7 @@ void simgraph32_set_light_color(int light_idx, rgb888_t day_colour, rgb888_t nig
 }
 
 
-#include "stlab_xr32_hook.cci"
+#include "xr32_image_renderer.cci"
 
 
 static inline uint32 dirty_lowest_set_bit(uint32 val)

@@ -28,7 +28,7 @@
 #include <zlib.h>
 
 #include "../../simtypes.h"
-#include "stlab_mres_writer.h"
+#include "mres_writer.h"
 
 
 #define MRES_WRITE_VERSION (2)
@@ -155,7 +155,7 @@ struct entry_t {
 	std::vector<uint16> path;
 	const pnode_t *img;
 	const pnode_t *companion;      ///< the XR32 sibling with img_index == this child, or NULL
-	const pnode_t *night;          ///< XR32-PRISSI-NIGHT-IMAGE-PROTOTYPE-01: the XNEX sibling, or NULL
+	const pnode_t *night;          ///< XR32 night images (experiment): the XNEX sibling, or NULL
 };
 
 
@@ -189,7 +189,7 @@ void collect(const pak_t &pak, const pnode_t &node, const entry_t &proto, std::v
 				if(  is_type(x, "XR32")  &&  x.body_len >= 20  &&  rd16(pak.bytes, x.body + 18) == (uint16)k  ) {
 					e.companion = &x;
 				}
-				// XNEX: img_index at body offset 16 (layout in display/stlab_xr32.h)
+				// XNEX: img_index at body offset 16 (layout in display/xr32_image.h)
 				if(  is_type(x, "XNEX")  &&  x.body_len >= 28  &&  rd16(pak.bytes, x.body + 16) == (uint16)k  ) {
 					e.night = &x;
 				}
@@ -247,7 +247,7 @@ void append_header(std::vector<uint8> &out, const char *type, uint16 nchildren, 
 }   // namespace
 
 
-int stlab_mres_main(const char *out_name, const char *base_name, const char *hires_name)
+int mres_main(const char *out_name, const char *base_name, const char *hires_name)
 {
 	pak_t base, hires;
 	if(  !load_pak(base_name, base)  ||  !load_pak(hires_name, hires)  ) {
@@ -271,7 +271,7 @@ int stlab_mres_main(const char *out_name, const char *base_name, const char *hir
 	std::map<std::vector<uint8>, std::vector<uint8> > companion_of_img;   // ambiguity check
 	uint16 count = 0;
 	int skipped_version = 0, ambiguous = 0;
-	unsigned night_children = 0, night_mismatch = 0;   // XR32-PRISSI-NIGHT-IMAGE-PROTOTYPE-01
+	unsigned night_children = 0, night_mismatch = 0;   // XR32 night images (experiment)
 
 	for(  size_t i = 0;  i < base_img.size();  i++  ) {
 		const entry_t &b = base_img[i];

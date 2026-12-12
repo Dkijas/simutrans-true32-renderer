@@ -9,10 +9,10 @@
 #include <string>
 #include "image_writer.h"
 
-/* STLAB-RGBA32-END-TO-END-MAKEOBJ-RUNTIME-01 -- NOT FOR COMMIT */
-#include "stlab_semantic.h"
-#include "stlab_xr32_writer.h"
-#include "stlab_semantic_masks.h"
+/* XR32 makeobj writer */
+#include "xr32_semantic.h"
+#include "xr32_writer.h"
+#include "xr32_semantic_masks.h"
 #include "root_writer.h"
 #include "obj_node.h"
 #include "obj_pak_exception.h"
@@ -45,22 +45,22 @@ std::string image_writer_t::last_img_file;
 raw_image_t image_writer_t::input_img;
 int image_writer_t::img_size = 64;
 
-/* STLAB-RGBA32-END-TO-END-MAKEOBJ-RUNTIME-01 -- NOT FOR COMMIT.
+/* XR32 makeobj writer.
  * One extraction per source PNG, reused by every tile cut from it. */
-static std::string stlab_cached_file;
-static std::vector<uint8> stlab_cached_rgba;
-static std::vector<stlab_semantic_record_t> stlab_cached_records;
-static int stlab_cached_w = 0, stlab_cached_h = 0;
+static std::string xr32_cached_file;
+static std::vector<uint8> xr32_cached_rgba;
+static std::vector<xr32_semantic_record_t> xr32_cached_records;
+static int xr32_cached_w = 0, xr32_cached_h = 0;
 
-/* XR32-SEMANTIC-MASK-PIPELINE-01 -- NOT FOR COMMIT. One mask solve per source PNG. */
-static std::string stlab_masks_file;
-static bool stlab_masks_present = false;
-static std::vector<uint8> stlab_masks_under;
-static std::vector<stlab_sem_contrib_t> stlab_masks_contribs;
-static int stlab_masks_w = 0, stlab_masks_h = 0;
-/* XR32-PRISSI-NIGHT-IMAGE-PROTOTYPE-01 -- EXPERIMENT. The night under plane of the current sheet. */
-static bool stlab_night_present = false;
-static std::vector<uint8> stlab_night_plane;
+/* XR32 semantic masks. One mask solve per source PNG. */
+static std::string xr32_masks_file;
+static bool xr32_masks_present = false;
+static std::vector<uint8> xr32_masks_under;
+static std::vector<xr32_sem_contrib_t> xr32_masks_contribs;
+static int xr32_masks_w = 0, xr32_masks_h = 0;
+/* XR32 night images (experiment). The night under plane of the current sheet. */
+static bool xr32_night_present = false;
+static std::vector<uint8> xr32_night_plane;
 
 
 uint32 image_writer_t::block_getpix(int x, int y)
@@ -98,7 +98,7 @@ uint32 image_writer_t::block_getpix(int x, int y)
 
 
 /* ==========================================================================
- * STLAB-RGBA32-END-TO-END-MAKEOBJ-RUNTIME-01 -- NOT FOR COMMIT.
+ * XR32 makeobj writer.
  *
  * A straight RGBA8888 view of the loaded image, built from block_getpix() so the
  * semantic extractor and the legacy encoder see the same pixels.
@@ -108,7 +108,7 @@ uint32 image_writer_t::block_getpix(int x, int y)
  * 0xFF therefore recovers the source alpha in all three cases: an RGB or grayscale
  * source becomes fully opaque, which is what it is.
  * ==========================================================================*/
-void image_writer_t::stlab_rgba_from_input(std::vector<uint8> &rgba, int &w, int &h)
+void image_writer_t::xr32_rgba_from_input(std::vector<uint8> &rgba, int &w, int &h)
 {
 	w = (int)input_img.get_width();
 	h = (int)input_img.get_height();
@@ -126,12 +126,12 @@ void image_writer_t::stlab_rgba_from_input(std::vector<uint8> &rgba, int &w, int
 }
 
 
-bool image_writer_t::stlab_load_rgba(const char *fname, std::vector<uint8> &rgba, int &w, int &h)
+bool image_writer_t::xr32_load_rgba(const char *fname, std::vector<uint8> &rgba, int &w, int &h)
 {
 	if(  !the_instance.block_load(fname)  ) {
 		return false;
 	}
-	stlab_rgba_from_input(rgba, w, h);
+	xr32_rgba_from_input(rgba, w, h);
 	return true;
 }
 
@@ -423,9 +423,9 @@ void image_writer_t::write_obj(FILE* outfp, obj_node_t& parent, std::string an_i
 	} image;
 	dimension dim;
 	uint16 *pixdata = NULL;
-	// STLAB probe: the region origin in the source image, captured where col/row live
-	int stlab_x0 = 0, stlab_y0 = 0;
-	bool stlab_have_region = false;
+	// XR32: the region origin in the source image, captured where col/row live
+	int xr32_x0 = 0, xr32_y0 = 0;
+	bool xr32_have_region = false;
 
 	// if first char is a '>' then this image is not zoomable
 	if(  an_imagekey[0] == '>'  ) {
@@ -505,11 +505,11 @@ void image_writer_t::write_obj(FILE* outfp, obj_node_t& parent, std::string an_i
 				image_data[x + y * img_size] = block_getpix(x + col, y + row);
 			}
 		}
-		// XR32-PRISSI-NIGHT-IMAGE-PROTOTYPE-01: a night image may light pixels that are transparent by
+		// XR32 night images (experiment): a night image may light pixels that are transparent by
 		// day (a glow). The box of the tile is the union of both, so the night node never needs to
 		// crop; the legacy IMG then only carries transparent margins, which draw nothing.
-		if(  stlab_writer_enabled()  &&  stlab_night_images_requested()  ) {
-			const uint8 *ns = stlab_night_sheet( last_img_file, input_img.get_width(), input_img.get_height() );
+		if(  xr32_writer_enabled()  &&  xr32_night_images_requested()  ) {
+			const uint8 *ns = xr32_night_sheet( last_img_file, input_img.get_width(), input_img.get_height() );
 			if(  ns != NULL  ) {
 				dimension day_dim;
 				init_dim(image_data, &day_dim, img_size);
@@ -525,7 +525,7 @@ void image_writer_t::write_obj(FILE* outfp, obj_node_t& parent, std::string an_i
 				}
 				init_dim(image_data, &dim, img_size);
 				if(  dim.xmin != day_dim.xmin  ||  dim.xmax != day_dim.xmax  ||  dim.ymin != day_dim.ymin  ||  dim.ymax != day_dim.ymax  ) {
-					stlab_night_counters.bbox_grown++;
+					xr32_night_counters.bbox_grown++;
 				}
 			}
 			else {
@@ -533,16 +533,16 @@ void image_writer_t::write_obj(FILE* outfp, obj_node_t& parent, std::string an_i
 			}
 		}
 		else {
-			if(  stlab_writer_enabled()  ) {
-				stlab_night_unrequested_check( last_img_file );
+			if(  xr32_writer_enabled()  ) {
+				xr32_night_unrequested_check( last_img_file );
 			}
 			init_dim(image_data, &dim, img_size);
 		}
 		delete [] image_data;
 
-		stlab_x0 = col + dim.xmin;
-		stlab_y0 = row + dim.ymin;
-		stlab_have_region = true;
+		xr32_x0 = col + dim.xmin;
+		xr32_y0 = row + dim.ymin;
+		xr32_have_region = true;
 		image.x += dim.xmin;
 		image.y += dim.ymin;
 		image.w = dim.xmax - dim.xmin + 1;
@@ -621,7 +621,7 @@ void image_writer_t::write_obj(FILE* outfp, obj_node_t& parent, std::string an_i
 	node.check_and_write_header(outfp);
 
 	/* ----------------------------------------------------------------------
-	 * STLAB-RGBA32-END-TO-END-MAKEOBJ-RUNTIME-01 -- NOT FOR COMMIT.
+	 * XR32 makeobj writer.
 	 *
 	 * The legacy IMG above is finished and untouched. Beside it, and from the same
 	 * pixels, build the candidate node body. It is only queued here: the node itself
@@ -632,34 +632,34 @@ void image_writer_t::write_obj(FILE* outfp, obj_node_t& parent, std::string an_i
 	 * takes the records that fall inside it. Running it per tile would clip the
 	 * 8-neighbourhood at the tile border and change the result.
 	 * ---------------------------------------------------------------------- */
-	if(  stlab_semantic_masks_requested()  &&  !stlab_writer_enabled()  ) {
+	if(  xr32_semantic_masks_requested()  &&  !xr32_writer_enabled()  ) {
 		static bool told = false;
 		if(  !told  ) {
-			dbg->warning("stlab_semantic_masks", "semantic_masks=1 is ignored: the XR32 writer is off (STLAB_XR32_WRITE=1)");
+			dbg->warning("xr32_semantic_masks", "semantic_masks=1 is ignored: the XR32 writer is off (STLAB_XR32_WRITE=1)");
 			told = true;
 		}
 	}
-	/* XR32-SEMANTIC-MASK-PIPELINE-01 -- NOT FOR COMMIT. An object that opted in with
+	/* XR32 semantic masks. An object that opted in with
 	 * semantic_masks=1 and whose sheet has masks gets a v2 node built from the masks; the
 	 * heuristic extractor is not run for it. Everything else takes the v1 path unchanged. */
-	const bool stlab_want_masks = stlab_semantic_masks_requested();
-	const bool stlab_want_night = stlab_night_images_requested();   // XR32-PRISSI-NIGHT-IMAGE-PROTOTYPE-01
-	if(  stlab_writer_enabled()  &&  (stlab_want_masks  ||  stlab_want_night)  &&  stlab_have_region
+	const bool xr32_want_masks = xr32_semantic_masks_requested();
+	const bool xr32_want_night = xr32_night_images_requested();   // XR32 night images (experiment)
+	if(  xr32_writer_enabled()  &&  (xr32_want_masks  ||  xr32_want_night)  &&  xr32_have_region
 	     &&  image.h > 0  &&  image.w > 0  ) {
-		if(  stlab_masks_file != last_img_file  ) {
+		if(  xr32_masks_file != last_img_file  ) {
 			std::vector<uint8> base;
-			stlab_rgba_from_input(base, stlab_masks_w, stlab_masks_h);
-			stlab_masks_present = stlab_want_masks
-			                      &&  stlab_semantic_masks_solve(last_img_file, &base[0], stlab_masks_w, stlab_masks_h,
-			                                                     stlab_masks_under, stlab_masks_contribs);
-			const uint8 *ns = stlab_want_night ? stlab_night_sheet(last_img_file, stlab_masks_w, stlab_masks_h) : NULL;
-			stlab_night_present = ns != NULL;
-			if(  !stlab_masks_present  ) {
+			xr32_rgba_from_input(base, xr32_masks_w, xr32_masks_h);
+			xr32_masks_present = xr32_want_masks
+			                      &&  xr32_semantic_masks_solve(last_img_file, &base[0], xr32_masks_w, xr32_masks_h,
+			                                                     xr32_masks_under, xr32_masks_contribs);
+			const uint8 *ns = xr32_want_night ? xr32_night_sheet(last_img_file, xr32_masks_w, xr32_masks_h) : NULL;
+			xr32_night_present = ns != NULL;
+			if(  !xr32_masks_present  ) {
 				// night image without player-colour semantics: the day image is the under plane, and an
 				// exact special colour in it is ordinary paint (semantics are never inferred from RGB)
-				stlab_masks_under = base;
-				stlab_masks_contribs.clear();
-				if(  stlab_night_present  ) {
+				xr32_masks_under = base;
+				xr32_masks_contribs.clear();
+				if(  xr32_night_present  ) {
 					uint32 keys = 0;
 					for(  size_t i = 0;  i < base.size();  i += 4  ) {
 						const uint32 rgb = ((uint32)base[i] << 16) | ((uint32)base[i + 1] << 8) | base[i + 2];
@@ -668,88 +668,88 @@ void image_writer_t::write_obj(FILE* outfp, obj_node_t& parent, std::string an_i
 						}
 					}
 					if(  keys  ) {
-						dbg->warning("stlab_night", "'%s': %u pixels are exact special colours but no player-colour image "
+						dbg->warning("xr32_night", "'%s': %u pixels are exact special colours but no player-colour image "
 						             "or mask declares them: ordinary paint in XR32, still special in the legacy image",
 						             last_img_file.c_str(), keys);
 					}
 				}
 			}
-			if(  stlab_night_present  ) {
-				stlab_night_under(last_img_file, &base[0], ns, stlab_masks_w, stlab_masks_h,
-				                  stlab_masks_under, stlab_masks_contribs, stlab_night_plane);
+			if(  xr32_night_present  ) {
+				xr32_night_under(last_img_file, &base[0], ns, xr32_masks_w, xr32_masks_h,
+				                  xr32_masks_under, xr32_masks_contribs, xr32_night_plane);
 			}
-			stlab_masks_file = last_img_file;
+			xr32_masks_file = last_img_file;
 		}
-		if(  stlab_masks_present  ||  stlab_night_present  ) {
-			const int x0 = stlab_x0, y0 = stlab_y0, rw = image.w, rh = image.h;
+		if(  xr32_masks_present  ||  xr32_night_present  ) {
+			const int x0 = xr32_x0, y0 = xr32_y0, rw = image.w, rh = image.h;
 			std::vector<uint8> region((size_t)rw * rh * 4);
 			for(  int yy = 0;  yy < rh;  yy++  ) {
 				memcpy(&region[(size_t)yy * rw * 4],
-				       &stlab_masks_under[((size_t)(y0 + yy) * stlab_masks_w + x0) * 4], (size_t)rw * 4);
+				       &xr32_masks_under[((size_t)(y0 + yy) * xr32_masks_w + x0) * 4], (size_t)rw * 4);
 			}
-			std::vector<stlab_sem_contrib_t> local;
-			for(  size_t i = 0;  i < stlab_masks_contribs.size();  i++  ) {
-				const stlab_sem_contrib_t &c = stlab_masks_contribs[i];
-				const int sy = (int)(c.position / (uint32)stlab_masks_w);
-				const int sx = (int)(c.position % (uint32)stlab_masks_w);
+			std::vector<xr32_sem_contrib_t> local;
+			for(  size_t i = 0;  i < xr32_masks_contribs.size();  i++  ) {
+				const xr32_sem_contrib_t &c = xr32_masks_contribs[i];
+				const int sy = (int)(c.position / (uint32)xr32_masks_w);
+				const int sx = (int)(c.position % (uint32)xr32_masks_w);
 				if(  sy < y0  ||  sy >= y0 + rh  ||  sx < x0  ||  sx >= x0 + rw  ) continue;
-				stlab_sem_contrib_t l = c;
+				xr32_sem_contrib_t l = c;
 				l.position = (uint32)((sy - y0) * rw + (sx - x0));
 				local.push_back(l);
 			}
-			stlab_pending_node_t pn;
+			xr32_pending_node_t pn;
 			pn.img_index = (uint16)index;
-			stlab_xr32_build_body_v2(&region[0], rw, rh, (sint16)image.x, (sint16)image.y,
+			xr32_build_body_v2(&region[0], rw, rh, (sint16)image.x, (sint16)image.y,
 			                         image.zoomable, (uint16)index, local, pn.body);
-			stlab_sem_counters.v2_nodes++;
-			stlab_pending_nodes().push_back(pn);
-			if(  stlab_night_present  ) {
+			xr32_sem_counters.v2_nodes++;
+			xr32_pending_nodes().push_back(pn);
+			if(  xr32_night_present  ) {
 				for(  int yy = 0;  yy < rh;  yy++  ) {
 					memcpy(&region[(size_t)yy * rw * 4],
-					       &stlab_night_plane[((size_t)(y0 + yy) * stlab_masks_w + x0) * 4], (size_t)rw * 4);
+					       &xr32_night_plane[((size_t)(y0 + yy) * xr32_masks_w + x0) * 4], (size_t)rw * 4);
 				}
-				stlab_pending_node_t nn;
+				xr32_pending_node_t nn;
 				nn.img_index = (uint16)index;
 				nn.night = true;
-				stlab_xnex_build_body(&region[0], rw, rh, (sint16)image.x, (sint16)image.y, (uint16)index, nn.body);
-				stlab_night_counters.nodes++;
-				stlab_pending_nodes().push_back(nn);
+				xr32_xnex_build_body(&region[0], rw, rh, (sint16)image.x, (sint16)image.y, (uint16)index, nn.body);
+				xr32_night_counters.nodes++;
+				xr32_pending_nodes().push_back(nn);
 			}
 			return;
 		}
 	}
-	if(  stlab_writer_enabled()  &&  stlab_have_region  &&  image.h > 0  &&  image.w > 0  ) {
-		if(  stlab_cached_file != last_img_file  ) {
-			stlab_rgba_from_input(stlab_cached_rgba, stlab_cached_w, stlab_cached_h);
-			stlab_extract_semantics(&stlab_cached_rgba[0], stlab_cached_w, stlab_cached_h,
-			                        stlab_cached_records, NULL);
-			stlab_cached_file = last_img_file;
+	if(  xr32_writer_enabled()  &&  xr32_have_region  &&  image.h > 0  &&  image.w > 0  ) {
+		if(  xr32_cached_file != last_img_file  ) {
+			xr32_rgba_from_input(xr32_cached_rgba, xr32_cached_w, xr32_cached_h);
+			xr32_extract_semantics(&xr32_cached_rgba[0], xr32_cached_w, xr32_cached_h,
+			                        xr32_cached_records, NULL);
+			xr32_cached_file = last_img_file;
 		}
-		const int x0 = stlab_x0;
-		const int y0 = stlab_y0;
+		const int x0 = xr32_x0;
+		const int y0 = xr32_y0;
 		const int rw = image.w, rh = image.h;
 
 		std::vector<uint8> region((size_t)rw * rh * 4);
 		for(  int yy = 0;  yy < rh;  yy++  ) {
-			const uint8 *src = &stlab_cached_rgba[((size_t)(y0 + yy) * stlab_cached_w + x0) * 4];
+			const uint8 *src = &xr32_cached_rgba[((size_t)(y0 + yy) * xr32_cached_w + x0) * 4];
 			memcpy(&region[(size_t)yy * rw * 4], src, (size_t)rw * 4);
 		}
 
-		std::vector<stlab_semantic_record_t> local;
-		for(  size_t i = 0;  i < stlab_cached_records.size();  i++  ) {
-			const stlab_semantic_record_t &r = stlab_cached_records[i];
-			const int sy = (int)(r.position / (uint32)stlab_cached_w);
-			const int sx = (int)(r.position % (uint32)stlab_cached_w);
+		std::vector<xr32_semantic_record_t> local;
+		for(  size_t i = 0;  i < xr32_cached_records.size();  i++  ) {
+			const xr32_semantic_record_t &r = xr32_cached_records[i];
+			const int sy = (int)(r.position / (uint32)xr32_cached_w);
+			const int sx = (int)(r.position % (uint32)xr32_cached_w);
 			if(  sy < y0  ||  sy >= y0 + rh  ||  sx < x0  ||  sx >= x0 + rw  ) continue;
-			stlab_semantic_record_t l = r;
+			xr32_semantic_record_t l = r;
 			l.position = (uint32)((sy - y0) * rw + (sx - x0));
 			local.push_back(l);
 		}
 
-		stlab_pending_node_t pn;
+		xr32_pending_node_t pn;
 		pn.img_index = (uint16)index;
-		stlab_xr32_build_body(&region[0], rw, rh, (sint16)image.x, (sint16)image.y,
+		xr32_build_body(&region[0], rw, rh, (sint16)image.x, (sint16)image.y,
 		                      image.zoomable, (uint16)index, local, pn.body);
-		stlab_pending_nodes().push_back(pn);
+		xr32_pending_nodes().push_back(pn);
 	}
 }

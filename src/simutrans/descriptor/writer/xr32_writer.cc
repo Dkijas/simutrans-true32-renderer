@@ -1,6 +1,6 @@
 /*
- * STLAB-RGBA32-END-TO-END-MAKEOBJ-RUNTIME-01 -- FORMAT CANDIDATE v1 serializer.
- * NOT FOR COMMIT. Laboratory only.
+ * XR32 makeobj writer -- FORMAT CANDIDATE v1 serializer.
+ * Under review; not part of the trunk.
  *
  * Layout, from RGBA32-NODE-V1-CANDIDATE.md, little-endian throughout:
  *
@@ -25,7 +25,7 @@
  *   varint(start - previous_end), varint(length), class, parameter, coverage
  *   [, under R, G, B  when coverage != 255 and the UNDER_IS_FRAMEBUFFER bit is clear]
  */
-#include "stlab_xr32_writer.h"
+#include "xr32_writer.h"
 
 #include <cstdlib>
 #include <cstring>
@@ -34,8 +34,8 @@
 #include "obj_node.h"
 #include "../../simdebug.h"
 
-stlab_xr32_writer_t stlab_xr32_writer_t::the_instance;
-stlab_xnex_writer_t stlab_xnex_writer_t::the_instance;
+xr32_writer_t xr32_writer_t::the_instance;
+xr32_xnex_writer_t xr32_xnex_writer_t::the_instance;
 
 static const uint8 XR32_VERSION        = 1;
 static const uint8 XR32_CLASS_REGISTRY = 1;
@@ -45,7 +45,7 @@ static const uint8 XR32_FLAG_CRC32 = 0x02;
 static const uint8 XR32_UNDER_IS_FRAMEBUFFER = 0x80;
 
 
-bool stlab_xr32_deflate_enabled()
+bool xr32_deflate_enabled()
 {
 	static int cached = -1;
 	if(  cached < 0  ) {
@@ -56,9 +56,9 @@ bool stlab_xr32_deflate_enabled()
 }
 
 
-std::vector<stlab_pending_node_t> &stlab_pending_nodes()
+std::vector<xr32_pending_node_t> &xr32_pending_nodes()
 {
-	static std::vector<stlab_pending_node_t> pending;
+	static std::vector<xr32_pending_node_t> pending;
 	return pending;
 }
 
@@ -90,16 +90,16 @@ static void put_varint(std::vector<uint8> &b, uint32 v)
 }
 
 
-void stlab_xr32_build_body(const uint8 *rgba, int w, int h, sint16 x, sint16 y,
+void xr32_build_body(const uint8 *rgba, int w, int h, sint16 x, sint16 y,
                            uint8 zoomable, uint16 img_index,
-                           const std::vector<stlab_semantic_record_t> &records,
+                           const std::vector<xr32_semantic_record_t> &records,
                            std::vector<uint8> &body)
 {
 	const size_t plane_len = (size_t)w * h * 4;
 
 	std::vector<uint8> plane;
 	uint8 flags = 0;
-	if(  stlab_xr32_deflate_enabled()  ) {
+	if(  xr32_deflate_enabled()  ) {
 		uLongf cap = compressBound((uLong)plane_len);
 		plane.resize(cap);
 		if(  compress2(&plane[0], &cap, rgba, (uLong)plane_len, 9) != Z_OK  ) {
@@ -119,7 +119,7 @@ void stlab_xr32_build_body(const uint8 *rgba, int w, int h, sint16 x, sint16 y,
 	uint32 run_count = 0, prev_end = 0;
 	size_t i = 0;
 	while(  i < records.size()  ) {
-		const stlab_semantic_record_t &r = records[i];
+		const xr32_semantic_record_t &r = records[i];
 		size_t j = i + 1;
 		while(  j < records.size()
 		        &&  records[j].position == records[j - 1].position + 1
@@ -177,31 +177,31 @@ void stlab_xr32_build_body(const uint8 *rgba, int w, int h, sint16 x, sint16 y,
 	body.resize(at + 4);
 	put32(body, at, crc);
 
-	stlab_semantic_counters.rgba_raw_bytes += plane_len;
-	stlab_semantic_counters.rgba_compressed_bytes += plane.size();
-	stlab_semantic_counters.semantic_bytes += runs.size();
+	xr32_semantic_counters.rgba_raw_bytes += plane_len;
+	xr32_semantic_counters.rgba_compressed_bytes += plane.size();
+	xr32_semantic_counters.semantic_bytes += runs.size();
 }
 
 
-void stlab_xr32_flush(FILE *fp, obj_node_t &parent)
+void xr32_flush(FILE *fp, obj_node_t &parent)
 {
-	std::vector<stlab_pending_node_t> &pending = stlab_pending_nodes();
+	std::vector<xr32_pending_node_t> &pending = xr32_pending_nodes();
 	for(  size_t i = 0;  i < pending.size();  i++  ) {
 		// creating the node bumps parent->nchildren, which is the only bookkeeping needed;
 		// the parent's own body still reports the IMG count, so get_image() is untouched
-		obj_writer_t *w = pending[i].night ? (obj_writer_t *)stlab_xnex_writer_t::instance()
-		                                   : (obj_writer_t *)stlab_xr32_writer_t::instance();
+		obj_writer_t *w = pending[i].night ? (obj_writer_t *)xr32_xnex_writer_t::instance()
+		                                   : (obj_writer_t *)xr32_writer_t::instance();
 		obj_node_t node(w, (uint32)pending[i].body.size(), &parent);
 		node.write_bytes(fp, (uint32)pending[i].body.size(), &pending[i].body[0]);
 		node.check_and_write_header(fp);
-		stlab_semantic_counters.xr32_nodes_written++;
+		xr32_semantic_counters.xr32_nodes_written++;
 	}
 	pending.clear();
 }
 
 
 /* ==========================================================================
- * XR32-SEMANTIC-MASK-PIPELINE-01 -- FORMAT v2 (class registry 2). NOT FOR COMMIT.
+ * XR32 semantic masks -- FORMAT v2 (class registry 2).
  *
  * The header is the v1 header with version = 2 and class_registry = 2. The plane is the
  * UNDER plane: the colour of the non-semantic surface of every pixel, alpha = the pixel's.
@@ -228,9 +228,9 @@ struct v2_run_t {
 }
 
 
-void stlab_xr32_build_body_v2(const uint8 *under, int w, int h, sint16 x, sint16 y,
+void xr32_build_body_v2(const uint8 *under, int w, int h, sint16 x, sint16 y,
                               uint8 zoomable, uint16 img_index,
-                              const std::vector<stlab_sem_contrib_t> &contribs,
+                              const std::vector<xr32_sem_contrib_t> &contribs,
                               std::vector<uint8> &body)
 {
 	const size_t plane_len = (size_t)w * h * 4;
@@ -255,7 +255,7 @@ void stlab_xr32_build_body_v2(const uint8 *under, int w, int h, sint16 x, sint16
 		v2_run_t cur;
 		bool open = false;
 		for(  size_t i = 0;  i < contribs.size();  i++  ) {
-			const stlab_sem_contrib_t &c = contribs[i];
+			const xr32_sem_contrib_t &c = contribs[i];
 			if(  c.id != id  ) continue;
 			if(  open  &&  c.position == cur.start + cur.length  &&  c.coverage == cur.coverage  ) {
 				cur.length++;
@@ -302,24 +302,24 @@ void stlab_xr32_build_body_v2(const uint8 *under, int w, int h, sint16 x, sint16
 	body.resize(at + 4);
 	put32(body, at, crc);
 
-	stlab_semantic_counters.rgba_raw_bytes += plane_len;
-	stlab_semantic_counters.rgba_compressed_bytes += plane.size();
-	stlab_semantic_counters.semantic_bytes += runs.size();
+	xr32_semantic_counters.rgba_raw_bytes += plane_len;
+	xr32_semantic_counters.rgba_compressed_bytes += plane.size();
+	xr32_semantic_counters.semantic_bytes += runs.size();
 }
 
 
 /* ==========================================================================
- * XR32-PRISSI-NIGHT-IMAGE-PROTOTYPE-01 -- EXPERIMENTAL night node XNEX (NOT A FORMAT).
- * Layout in display/stlab_xr32.h; the reader is written from that comment, not from this code.
+ * XR32 night images (experiment) -- night node XNEX (NOT A FORMAT).
+ * Layout in display/xr32_image.h; the reader is written from that comment, not from this code.
  * ==========================================================================*/
-void stlab_xnex_build_body(const uint8 *night_under, int w, int h, sint16 x, sint16 y, uint16 img_index,
+void xr32_xnex_build_body(const uint8 *night_under, int w, int h, sint16 x, sint16 y, uint16 img_index,
                            std::vector<uint8> &body)
 {
 	const size_t plane_len = (size_t)w * h * 4;
 	uLongf cap = compressBound((uLong)plane_len);
 	std::vector<uint8> plane(cap);
 	if(  compress2(&plane[0], &cap, night_under, (uLong)plane_len, 9) != Z_OK  ) {
-		dbg->fatal("stlab_xnex", "cannot compress a night plane");
+		dbg->fatal("xr32_xnex", "cannot compress a night plane");
 	}
 	plane.resize(cap);
 	body.assign(24, 0);

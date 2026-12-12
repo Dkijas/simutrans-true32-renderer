@@ -18,7 +18,7 @@ log_t::level_t debuglevel = log_t::LEVEL_WARN;
 #include "../simutrans/descriptor/writer/obj_pak_exception.h"
 #include "../simutrans/descriptor/writer/root_writer.h"
 #include "../simutrans/descriptor/writer/image_writer.h"
-#include "../simutrans/descriptor/writer/stlab_mres_writer.h"
+#include "../simutrans/descriptor/writer/mres_writer.h"
 
 
 // Needed to avoid linking problems
@@ -57,7 +57,7 @@ int main(int argc, char* argv[])
 	}
 
 	if (argc >= 4 && !STRICMP(argv[0], "mres")) {
-		return stlab_mres_main(argv[1], argv[2], argv[3]);
+		return mres_main(argv[1], argv[2], argv[3]);
 	}
 
 	if (argc && !STRICMP(argv[0], "capabilities")) {

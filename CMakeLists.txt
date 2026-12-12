@@ -214,7 +214,7 @@ if (SIMUTRANS_BACKEND STREQUAL "sdl2")
 	# SIMUTRANS_TRUE32=ON compiles the 32-bit renderer instead of simgraph16 and
 	# sets COLOUR_DEPTH=32, which is what simgraph.cc keys g_simgraph32 off.
 	if (SIMUTRANS_TRUE32)
-		target_sources(simutrans PRIVATE src/simutrans/display/simgraph32.cc src/simutrans/display/stlab_xr32.cc src/simutrans/sys/simsys_s2.cc src/simutrans/sound/sdl2_sound.cc)
+		target_sources(simutrans PRIVATE src/simutrans/display/simgraph32.cc src/simutrans/display/xr32_image.cc src/simutrans/sys/simsys_s2.cc src/simutrans/sound/sdl2_sound.cc)
 	else ()
 		target_sources(simutrans PRIVATE src/simutrans/display/simgraph16.cc src/simutrans/sys/simsys_s2.cc src/simutrans/sound/sdl2_sound.cc)
 	endif ()
@@ -261,7 +261,7 @@ elseif (SIMUTRANS_BACKEND STREQUAL "sdl3")
 	# comes from the same per-platform routines, selected further down, unless
 	# SIMUTRANS_USE_SDL3_MIXER is set.
 	if (SIMUTRANS_TRUE32)
-		target_sources(simutrans PRIVATE src/simutrans/display/simgraph32.cc src/simutrans/display/stlab_xr32.cc src/simutrans/sys/simsys_s3.cc
+		target_sources(simutrans PRIVATE src/simutrans/display/simgraph32.cc src/simutrans/display/xr32_image.cc src/simutrans/sys/simsys_s3.cc
 			src/simutrans/sound/sdl3_sound.cc)
 	else ()
 		target_sources(simutrans PRIVATE src/simutrans/display/simgraph16.cc src/simutrans/sys/simsys_s3.cc

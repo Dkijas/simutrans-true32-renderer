@@ -3,8 +3,8 @@
  * (see LICENSE.txt)
  */
 
-#ifndef DESCRIPTOR_WRITER_STLAB_MRES_WRITER_H
-#define DESCRIPTOR_WRITER_STLAB_MRES_WRITER_H
+#ifndef DESCRIPTOR_WRITER_MRES_WRITER_H
+#define DESCRIPTOR_WRITER_MRES_WRITER_H
 
 
 /**
@@ -18,7 +18,7 @@
  *
  * @return 0 on success, 1 on failure (a message has been printed)
  */
-int stlab_mres_main(const char *out_name, const char *base_name, const char *hires_name);
+int mres_main(const char *out_name, const char *base_name, const char *hires_name);
 
 
 #endif

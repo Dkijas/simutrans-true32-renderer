@@ -37,12 +37,12 @@ public:
 
 	static void set_img_size(int _img_size) { img_size = _img_size; }
 
-	/* STLAB-RGBA32-END-TO-END-MAKEOBJ-RUNTIME-01 -- NOT FOR COMMIT.
+	/* XR32 makeobj writer.
 	 * Load a PNG through makeobj's own loader and hand back a straight RGBA8888 view
 	 * of it (source alpha convention, 255 = opaque). The semantic extractor reads
 	 * exactly the pixels the legacy writer reads: no second decoder, no external file. */
-	static bool stlab_load_rgba(const char *fname, std::vector<uint8> &rgba, int &w, int &h);
-	static void stlab_rgba_from_input(std::vector<uint8> &rgba, int &w, int &h);
+	static bool xr32_load_rgba(const char *fname, std::vector<uint8> &rgba, int &w, int &h);
+	static void xr32_rgba_from_input(std::vector<uint8> &rgba, int &w, int &h);
 
 	obj_type get_type() const OVERRIDE { return obj_image; }
 	const char* get_type_name() const OVERRIDE { return "image"; }

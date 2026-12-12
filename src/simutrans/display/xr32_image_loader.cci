@@ -14,14 +14,14 @@
 #include <map>
 #include <vector>
 #include "../descriptor/image.h"
-#include "../display/stlab_xr32.h"
+#include "../display/xr32_image.h"
 
-static std::vector<stlab_xr32_image_t *> stlab_pending_candidates;
-static std::vector<stlab_xnex_t *> stlab_pending_nights;   ///< XR32-PRISSI-NIGHT-IMAGE-PROTOTYPE-01
+static std::vector<xr32_image_t *> xr32_pending_candidates;
+static std::vector<xr32_xnex_t *> xr32_pending_nights;   ///< XR32 night images (experiment)
 
 
-/// XR32-PRISSI-NIGHT-IMAGE-PROTOTYPE-01: read one experimental night node; true if consumed
-static bool stlab_xnex_read_candidate(FILE *fp, uint32 size)
+/// XR32 night images (experiment): read one experimental night node; true if consumed
+static bool xr32_xnex_read_candidate(FILE *fp, uint32 size)
 {
 	uint8 *buf = (uint8 *)malloc(size ? size : 1);
 	if(  buf == NULL  ) {
@@ -31,22 +31,22 @@ static bool stlab_xnex_read_candidate(FILE *fp, uint32 size)
 		free(buf);
 		return false;
 	}
-	stlab_xnex_t *n = NULL;
+	xr32_xnex_t *n = NULL;
 	const char *why = "";
-	const stlab_xr32_status_t st = stlab_xnex_parse(buf, size, n, &why);
+	const xr32_status_t st = xr32_xnex_parse(buf, size, n, &why);
 	free(buf);
-	if(  st == STLAB_XR32_OK  ) {
-		stlab_pending_nights.push_back(n);
+	if(  st == XR32_OK  ) {
+		xr32_pending_nights.push_back(n);
 	}
 	else {
-		dbg->warning("stlab_xr32", "night node ignored, the image keeps its day appearance: %s", why);
+		dbg->warning("xr32", "night node ignored, the image keeps its day appearance: %s", why);
 	}
 	return true;
 }
 
 
 /// read and parse one candidate node body; true if the body was consumed from the stream
-static bool stlab_xr32_read_candidate(FILE *fp, uint32 size)
+static bool xr32_read_candidate(FILE *fp, uint32 size)
 {
 	uint8 *buf = (uint8 *)malloc(size ? size : 1);
 	if(  buf == NULL  ) {
@@ -56,27 +56,27 @@ static bool stlab_xr32_read_candidate(FILE *fp, uint32 size)
 		free(buf);
 		return false;                      // let the caller fall back to the plain skip
 	}
-	stlab_xr32_image_t *img = NULL;
+	xr32_image_t *img = NULL;
 	const char *why = "";
-	const stlab_xr32_status_t st = stlab_xr32_parse(buf, size, img, &why);
+	const xr32_status_t st = xr32_parse(buf, size, img, &why);
 	free(buf);
 
 	switch(  st  ) {
-		case STLAB_XR32_OK:
-			stlab_pending_candidates.push_back(img);
+		case XR32_OK:
+			xr32_pending_candidates.push_back(img);
 			break;
-		case STLAB_XR32_UNSUPPORTED:
-			dbg->warning("stlab_xr32", "candidate node ignored, using the legacy IMG: %s", why);
+		case XR32_UNSUPPORTED:
+			dbg->warning("xr32", "candidate node ignored, using the legacy IMG: %s", why);
 			break;
 		default:
-			dbg->warning("stlab_xr32", "candidate node rejected, using the legacy IMG: %s", why);
+			dbg->warning("xr32", "candidate node rejected, using the legacy IMG: %s", why);
 			break;
 	}
 	return true;                           // the body was consumed either way
 }
 
 
-/* XR32-IMAGE-IDENTITY-01: image identity.
+/* XR32 image identity: image identity.
  *
  * The image reader merges images whose 16-bit data is identical: the second one gets the first
  * one's image_t, and so its image id. XR32 data is paired by image id afterwards, so two image
@@ -89,13 +89,13 @@ static bool stlab_xr32_read_candidate(FILE *fp, uint32 size)
  * XR32 data - and twins with identical data are shared in turn. The pak format and the 16-bit
  * merge are unchanged, and a pakset without XR32 data never makes a twin.
  */
-static std::vector<uint16> stlab_image_users;                    ///< image slots paired so far, per image id
-static std::multimap<image_id, image_t *> stlab_image_twins;    ///< reader image id -> twins split off it
-static uint32 stlab_identity_shared = 0, stlab_identity_split = 0, stlab_identity_reused = 0;
+static std::vector<uint16> xr32_image_users;                    ///< image slots paired so far, per image id
+static std::multimap<image_id, image_t *> xr32_image_twins;    ///< reader image id -> twins split off it
+static uint32 xr32_identity_shared = 0, xr32_identity_split = 0, xr32_identity_reused = 0;
 
 
-/// the geometry guard of stlab_xr32_attach(), asked before attaching
-static bool stlab_xr32_fits(const stlab_xr32_image_t *img, const image_t *im)
+/// the geometry guard of xr32_attach(), asked before attaching
+static bool xr32_fits(const xr32_image_t *img, const image_t *im)
 {
 	return  img->width == (uint16)(sint16)im->w  &&  img->height == (uint16)(sint16)im->h
 	    &&  img->x == (sint16)im->x  &&  img->y == (sint16)im->y  &&  img->zoomable == im->zoomable;
@@ -103,16 +103,16 @@ static bool stlab_xr32_fits(const stlab_xr32_image_t *img, const image_t *im)
 
 
 /// give image @p id the day node @p day (may be NULL) and the night node @p night (may be NULL); both are consumed
-static void stlab_xr32_attach_pair(image_id id, const image_t *im, stlab_xr32_image_t *day, stlab_xnex_t *night)
+static void xr32_attach_pair(image_id id, const image_t *im, xr32_image_t *day, xr32_xnex_t *night)
 {
-	if(  day  &&  !stlab_xr32_attach( id, day, im->x, im->y, im->w, im->h, im->zoomable )  ) {
-		dbg->warning("stlab_xr32", "candidate node could not be paired with an image, using the legacy IMG");
+	if(  day  &&  !xr32_attach( id, day, im->x, im->y, im->w, im->h, im->zoomable )  ) {
+		dbg->warning("xr32", "candidate node could not be paired with an image, using the legacy IMG");
 		delete day;
 	}
 	if(  night  ) {
-		const char *why = stlab_xnex_attach( id, night );
+		const char *why = xr32_xnex_attach( id, night );
 		if(  why != NULL  ) {
-			dbg->warning("stlab_xr32", "night node not used (%s), the image keeps its day appearance", why);
+			dbg->warning("xr32", "night node not used (%s), the image keeps its day appearance", why);
 		}
 		delete night;
 	}
@@ -120,46 +120,46 @@ static void stlab_xr32_attach_pair(image_id id, const image_t *im, stlab_xr32_im
 
 
 /// pair every candidate parsed while reading this node's children with its sibling IMG
-static void stlab_xr32_pair_candidates(obj_desc_t **children, int nchildren, const obj_type *kinds)
+static void xr32_pair_candidates(obj_desc_t **children, int nchildren, const obj_type *kinds)
 {
 	if(  children == NULL  ||  kinds == NULL  ||  nchildren <= 0  ) {
-		for(  size_t i = 0;  i < stlab_pending_candidates.size();  i++  ) {
-			dbg->warning("stlab_xr32", "candidate node could not be paired with an image, using the legacy IMG");
-			delete stlab_pending_candidates[i];
+		for(  size_t i = 0;  i < xr32_pending_candidates.size();  i++  ) {
+			dbg->warning("xr32", "candidate node could not be paired with an image, using the legacy IMG");
+			delete xr32_pending_candidates[i];
 		}
-		for(  size_t i = 0;  i < stlab_pending_nights.size();  i++  ) {
-			dbg->warning("stlab_xr32", "night node not used (its img_index does not name an image), the image keeps its day appearance");
-			delete stlab_pending_nights[i];
+		for(  size_t i = 0;  i < xr32_pending_nights.size();  i++  ) {
+			dbg->warning("xr32", "night node not used (its img_index does not name an image), the image keeps its day appearance");
+			delete xr32_pending_nights[i];
 		}
-		stlab_pending_candidates.clear();
-		stlab_pending_nights.clear();
+		xr32_pending_candidates.clear();
+		xr32_pending_nights.clear();
 		return;
 	}
 
 	// which XR32 data was authored for each image child. Only a child that was READ as an IMG node
 	// is an image: img_index may name any child (a TEXT name, an XREF, a list), and casting that
 	// to image_t is undefined
-	static std::vector<stlab_xr32_image_t *> day;
-	static std::vector<stlab_xnex_t *> night;
+	static std::vector<xr32_image_t *> day;
+	static std::vector<xr32_xnex_t *> night;
 	day.assign( nchildren, NULL );
 	night.assign( nchildren, NULL );
-	for(  size_t c = 0;  c < stlab_pending_candidates.size();  c++  ) {
-		stlab_xr32_image_t *img = stlab_pending_candidates[c];
+	for(  size_t c = 0;  c < xr32_pending_candidates.size();  c++  ) {
+		xr32_image_t *img = xr32_pending_candidates[c];
 		const int k = img->img_index;
 		const image_t *im = (k < nchildren  &&  kinds[k] == obj_image) ? static_cast<const image_t *>(children[k]) : NULL;
-		if(  im == NULL  ||  im->get_id() == IMG_EMPTY  ||  !stlab_xr32_fits( img, im )  ) {
-			dbg->warning("stlab_xr32", "candidate node could not be paired with an image, using the legacy IMG");
+		if(  im == NULL  ||  im->get_id() == IMG_EMPTY  ||  !xr32_fits( img, im )  ) {
+			dbg->warning("xr32", "candidate node could not be paired with an image, using the legacy IMG");
 			delete img;
 			continue;
 		}
 		delete day[k];   // a later node for the same image replaces an earlier one, as before
 		day[k] = img;
 	}
-	stlab_pending_candidates.clear();
+	xr32_pending_candidates.clear();
 
-	// XR32-PRISSI-NIGHT-IMAGE-PROTOTYPE-01: a night plane belongs to the v2 day node of its image
-	for(  size_t c = 0;  c < stlab_pending_nights.size();  c++  ) {
-		stlab_xnex_t *n = stlab_pending_nights[c];
+	// XR32 night images (experiment): a night plane belongs to the v2 day node of its image
+	for(  size_t c = 0;  c < xr32_pending_nights.size();  c++  ) {
+		xr32_xnex_t *n = xr32_pending_nights[c];
 		const int k = n->img_index;
 		const image_t *im = (k < nchildren  &&  kinds[k] == obj_image) ? static_cast<const image_t *>(children[k]) : NULL;
 		const char *why = NULL;
@@ -172,15 +172,15 @@ static void stlab_xr32_pair_candidates(obj_desc_t **children, int nchildren, con
 		}
 		else if(  night[k] != NULL  ) { why = "the image already has a night node (duplicate)"; }   // the first one stays
 		if(  why != NULL  ) {
-			dbg->warning("stlab_xr32", "night node not used (%s), the image keeps its day appearance", why);
+			dbg->warning("xr32", "night node not used (%s), the image keeps its day appearance", why);
 			delete n;
 			continue;
 		}
 		night[k] = n;
 	}
-	stlab_pending_nights.clear();
+	xr32_pending_nights.clear();
 
-	// XR32-IMAGE-IDENTITY-01: every image slot shows its own data
+	// XR32 image identity: every image slot shows its own data
 	for(  int k = 0;  k < nchildren;  k++  ) {
 		if(  kinds[k] != obj_image  ||  children[k] == NULL  ) {
 			continue;
@@ -191,59 +191,59 @@ static void stlab_xr32_pair_candidates(obj_desc_t **children, int nchildren, con
 			continue;
 		}
 		const uint8 *night_plane = night[k] ? night[k]->rgba : NULL;
-		if(  id >= stlab_image_users.size()  ) {
-			stlab_image_users.resize( id + 1, 0 );
+		if(  id >= xr32_image_users.size()  ) {
+			xr32_image_users.resize( id + 1, 0 );
 		}
-		const bool first = stlab_image_users[id] == 0;
-		if(  stlab_image_users[id] < 0xFFFF  ) {
-			stlab_image_users[id]++;
+		const bool first = xr32_image_users[id] == 0;
+		if(  xr32_image_users[id] < 0xFFFF  ) {
+			xr32_image_users[id]++;
 		}
 
-		if(  stlab_xr32_shows( id, day[k], night_plane )  ) {
+		if(  xr32_shows( id, day[k], night_plane )  ) {
 			// the image already shows exactly this: no XR32 data, or the same XR32 data
 			if(  day[k]  ) {
-				stlab_identity_shared++;
+				xr32_identity_shared++;
 			}
 			delete day[k];
 			delete night[k];
 			continue;
 		}
-		if(  first  &&  !stlab_xr32_has_authored( id )  ) {
+		if(  first  &&  !xr32_has_authored( id )  ) {
 			// the only slot of this image so far: it gets this slot's data
-			stlab_xr32_attach_pair( id, im, day[k], night[k] );
+			xr32_attach_pair( id, im, day[k], night[k] );
 			continue;
 		}
 		// another slot already shows this image with other XR32 data, or without: use a twin
 		image_t *twin = NULL;
-		for(  auto t = stlab_image_twins.equal_range( id );  t.first != t.second;  ++t.first  ) {
-			if(  stlab_xr32_shows( t.first->second->get_id(), day[k], night_plane )  ) {
+		for(  auto t = xr32_image_twins.equal_range( id );  t.first != t.second;  ++t.first  ) {
+			if(  xr32_shows( t.first->second->get_id(), day[k], night_plane )  ) {
 				twin = t.first->second;
 				break;
 			}
 		}
 		if(  twin  ) {
-			stlab_identity_reused++;
+			xr32_identity_reused++;
 			delete day[k];
 			delete night[k];
 		}
 		else {
 			twin = image_t::copy_image( *im );
 			twin->register_image();
-			stlab_xr32_attach_pair( twin->get_id(), twin, day[k], night[k] );
-			stlab_image_twins.insert( std::make_pair( id, twin ) );
-			stlab_identity_split++;
+			xr32_attach_pair( twin->get_id(), twin, day[k], night[k] );
+			xr32_image_twins.insert( std::make_pair( id, twin ) );
+			xr32_identity_split++;
 		}
 		children[k] = twin;
 	}
 }
 
 
-/// XR32-IMAGE-IDENTITY-01: after loading: say what the identity pairing did, and drop its tables
-static void stlab_xr32_identity_finish()
+/// XR32 image identity: after loading: say what the identity pairing did, and drop its tables
+static void xr32_identity_finish()
 {
-	dbg->message("stlab_xr32", "image identity: %u image slots share an image with identical XR32 data; "
+	dbg->message("xr32", "image identity: %u image slots share an image with identical XR32 data; "
 	             "%u images split off for slots whose XR32 data differs (%u slots reuse one)",
-	             stlab_identity_shared, stlab_identity_split, stlab_identity_reused);
-	std::vector<uint16>().swap( stlab_image_users );
-	stlab_image_twins.clear();
+	             xr32_identity_shared, xr32_identity_split, xr32_identity_reused);
+	std::vector<uint16>().swap( xr32_image_users );
+	xr32_image_twins.clear();
 }

@@ -1,12 +1,12 @@
 /*
- * STLAB-RGBA32-END-TO-END-MAKEOBJ-RUNTIME-01 -- semantic extractor for makeobj.
- * NOT FOR COMMIT. Laboratory only.
+ * XR32 makeobj writer -- semantic extractor for makeobj.
+ * Under review; not part of the trunk.
  *
  * A mechanical port of probe.py::reconstruct() and records.py::build(). Every fidelity
  * decision is written down beside the code it governs, because the acceptance gate of this
  * mission is exact equality with the Python oracle, record for record.
  */
-#include "stlab_semantic.h"
+#include "xr32_semantic.h"
 
 #include <algorithm>
 #include <cfenv>
@@ -16,7 +16,7 @@
 
 #include "../image.h"
 
-stlab_semantic_counters_t stlab_semantic_counters;
+xr32_semantic_counters_t xr32_semantic_counters;
 
 /* ---------------------------------------------------------------- CONFIG (probe.py) --
  * Copied verbatim from CONFIG in tools/probe.py. Changing any of these changes what the
@@ -41,7 +41,7 @@ static const int NB[8][2] = {
 };
 
 
-bool stlab_writer_enabled()
+bool xr32_writer_enabled()
 {
 	static int cached = -1;
 	if(  cached < 0  ) {
@@ -52,30 +52,30 @@ bool stlab_writer_enabled()
 }
 
 
-stlab_taxonomy_t stlab_taxonomy_of(stlab_solver_class_t c)
+xr32_taxonomy_t xr32_taxonomy_of(xr32_solver_class_t c)
 {
 	switch(  c  ) {
-		case STLAB_CLEANLY_RECONSTRUCTABLE:  return STLAB_CLEAN;
-		case STLAB_RECONSTRUCTABLE_WITH_ERROR:
-		case STLAB_COMPLEX_INTERNAL_BLEND:   return STLAB_AMBIGUOUS;
-		default:                             return STLAB_UNRECOVERABLE;
+		case XR32_CLEANLY_RECONSTRUCTABLE:  return XR32_CLEAN;
+		case XR32_RECONSTRUCTABLE_WITH_ERROR:
+		case XR32_COMPLEX_INTERNAL_BLEND:   return XR32_AMBIGUOUS;
+		default:                             return XR32_UNRECOVERABLE;
 	}
 }
 
 
-const char *stlab_solver_class_name(stlab_solver_class_t c)
+const char *xr32_solver_class_name(xr32_solver_class_t c)
 {
 	static const char *N[] = { "CLEANLY_RECONSTRUCTABLE", "RECONSTRUCTABLE_WITH_ERROR",
 	                           "COMPLEX_INTERNAL_BLEND", "NOT_AN_EDGE",
 	                           "NOT_RECONSTRUCTABLE", "AMBIGUOUS" };
-	return (c < STLAB_SOLVER_CLASS_COUNT) ? N[c] : "?";
+	return (c < XR32_SOLVER_CLASS_COUNT) ? N[c] : "?";
 }
 
 
-const char *stlab_taxonomy_name(stlab_taxonomy_t t)
+const char *xr32_taxonomy_name(xr32_taxonomy_t t)
 {
 	static const char *N[] = { "CLEAN", "AMBIGUOUS", "UNRECOVERABLE" };
-	return (t < STLAB_TAXONOMY_COUNT) ? N[t] : "?";
+	return (t < XR32_TAXONOMY_COUNT) ? N[t] : "?";
 }
 
 
@@ -143,12 +143,12 @@ struct ordered_unders_t {
  * Note that a pixel with 7 < alpha < 255 is neither hole nor opaque: it takes no part in the
  * edge reconstruction, exactly as in the oracle. An exact marker with such an alpha still gets
  * its coverage-255 record in step 1 (the oracle dropped it, and XR32 then drew the literal key). */
-#define STLAB_SPECIAL_TRANSPARENT (0x00E7FFFFu)
+#define XR32_SPECIAL_TRANSPARENT (0x00E7FFFFu)
 
 
-void stlab_extract_semantics(const uint8 *rgba, int w, int h,
-                             std::vector<stlab_semantic_record_t> &out,
-                             std::vector<stlab_edge_candidate_t> *edges)
+void xr32_extract_semantics(const uint8 *rgba, int w, int h,
+                             std::vector<xr32_semantic_record_t> &out,
+                             std::vector<xr32_edge_candidate_t> *edges)
 {
 	out.clear();
 	if(  edges  ) edges->clear();
@@ -164,7 +164,7 @@ void stlab_extract_semantics(const uint8 *rgba, int w, int h,
 		const uint8 *p = rgba + i * 4;
 		const uint32 packed = ((uint32)p[0] << 16) | ((uint32)p[1] << 8) | (uint32)p[2];
 		const uint8 a = p[3];
-		hole[i] = (packed == STLAB_SPECIAL_TRANSPARENT  ||  a <= 7) ? 1 : 0;
+		hole[i] = (packed == XR32_SPECIAL_TRANSPARENT  ||  a <= 7) ? 1 : 0;
 		opaque[i] = (!hole[i]  &&  a == 255) ? 1 : 0;
 		// probe.py assigns midx marker by marker in table order, so a duplicate RGB would
 		// leave the LAST index. image_t::rgbtab has no duplicates, but the loop keeps the
@@ -182,15 +182,15 @@ void stlab_extract_semantics(const uint8 *rgba, int w, int h,
 	// A TRANSLUCENT exact marker (7 < alpha < 255) is a marker too: the legacy encoder keeps it
 	// special (pixrgb_to_pixval: 0x8020 + i*31 + alpha, or 0x8000 + i for alpha 248..254) and the
 	// 16-bit renderer recolours it per company. Its record sets the colour; the plane keeps its
-	// 8-bit alpha (stlab_xr32_resolve). It does NOT seed the edge stage below, which stays opaque.
+	// 8-bit alpha (xr32_resolve). It does NOT seed the edge stage below, which stays opaque.
 	for(  size_t i = 0;  i < npx;  i++  ) {
 		if(  hole[i]  ||  midx[i] < 0  ) continue;
 		const int m = midx[i];
-		stlab_semantic_record_t r;
+		xr32_semantic_record_t r;
 		r.position = (uint32)i;
-		if(  m < 8  )        { r.semantic_class = STLAB_CLASS_PLAYER_1; r.semantic_parameter = (uint8)m; }
-		else if(  m < 16  )  { r.semantic_class = STLAB_CLASS_PLAYER_2; r.semantic_parameter = (uint8)(m - 8); }
-		else                 { r.semantic_class = STLAB_CLASS_LIGHT;    r.semantic_parameter = (uint8)(m - 16); }
+		if(  m < 8  )        { r.semantic_class = XR32_SEMANTIC_CLASS_PLAYER_1; r.semantic_parameter = (uint8)m; }
+		else if(  m < 16  )  { r.semantic_class = XR32_SEMANTIC_CLASS_PLAYER_2; r.semantic_parameter = (uint8)(m - 8); }
+		else                 { r.semantic_class = XR32_SEMANTIC_CLASS_LIGHT;    r.semantic_parameter = (uint8)(m - 16); }
 		r.coverage_alpha8 = 255;
 		r.under_r = r.under_g = r.under_b = 0;
 		r.has_under = false;
@@ -207,7 +207,7 @@ void stlab_extract_semantics(const uint8 *rgba, int w, int h,
 	bool any_pm = false;
 	for(  size_t i = 0;  i < npx  &&  !any_pm;  i++  ) any_pm = pm[i] != 0;
 
-	std::vector<stlab_semantic_record_t> edge_records;
+	std::vector<xr32_semantic_record_t> edge_records;
 
 	if(  any_pm  ) {
 		for(  int y = 0;  y < h;  y++  ) {
@@ -273,7 +273,7 @@ void stlab_extract_semantics(const uint8 *rgba, int w, int h,
 					}
 				}
 
-				stlab_edge_candidate_t rec;
+				xr32_edge_candidate_t rec;
 				rec.y = (uint32)y; rec.x = (uint32)x;
 				rec.er = ep[0]; rec.eg = ep[1]; rec.eb = ep[2];
 				rec.touches_hole = touches_hole;
@@ -283,7 +283,7 @@ void stlab_extract_semantics(const uint8 *rgba, int w, int h,
 				if(  fits.empty()  ) {
 					// probe.py: "no opaque under-colour in the neighbourhood"; it records
 					// the FIRST marker of Ms and no under-colour at all.
-					rec.cls = STLAB_NO_UNDER_COLOUR;
+					rec.cls = XR32_NO_UNDER_COLOUR;
 					rec.marker_index = Ms.vals[0];
 					rec.residual = -1.0;
 					rec.alpha_raw = rec.alpha_clamped = -1.0;
@@ -291,7 +291,7 @@ void stlab_extract_semantics(const uint8 *rgba, int w, int h,
 					rec.has_under = false;
 					rec.under_r = rec.under_g = rec.under_b = 0;
 					if(  edges  ) edges->push_back(rec);
-					stlab_semantic_counters.unrecoverable_edges++;
+					xr32_semantic_counters.unrecoverable_edges++;
 					continue;
 				}
 
@@ -327,19 +327,19 @@ void stlab_extract_semantics(const uint8 *rgba, int w, int h,
 				// the class test uses the RAW alpha, not the clamped one
 				const bool a_ok = (CFG_ALPHA_MIN <= best.alpha  &&  best.alpha <= CFG_ALPHA_MAX);
 				if(  !a_ok  &&  best.res <= CFG_RESIDUAL_WITHERROR  ) {
-					rec.cls = STLAB_NOT_AN_EDGE;
+					rec.cls = XR32_NOT_AN_EDGE;
 				}
 				else if(  best.res > CFG_RESIDUAL_WITHERROR  ) {
-					rec.cls = STLAB_NOT_RECONSTRUCTABLE;
+					rec.cls = XR32_NOT_RECONSTRUCTABLE;
 				}
 				else if(  rival != NULL  ) {
-					rec.cls = STLAB_COMPLEX_INTERNAL_BLEND;
+					rec.cls = XR32_COMPLEX_INTERNAL_BLEND;
 				}
 				else if(  best.res <= CFG_RESIDUAL_CLEAN  ) {
-					rec.cls = STLAB_CLEANLY_RECONSTRUCTABLE;
+					rec.cls = XR32_CLEANLY_RECONSTRUCTABLE;
 				}
 				else {
-					rec.cls = STLAB_RECONSTRUCTABLE_WITH_ERROR;
+					rec.cls = XR32_RECONSTRUCTABLE_WITH_ERROR;
 				}
 
 				rec.marker_index = best.mi;
@@ -355,21 +355,21 @@ void stlab_extract_semantics(const uint8 *rgba, int w, int h,
 				}
 				if(  edges  ) edges->push_back(rec);
 
-				switch(  stlab_taxonomy_of(rec.cls)  ) {
-					case STLAB_CLEAN:       stlab_semantic_counters.clean_semantic_edges++; break;
-					case STLAB_AMBIGUOUS:   stlab_semantic_counters.ambiguous_edges++;      break;
-					default:                stlab_semantic_counters.unrecoverable_edges++;  break;
+				switch(  xr32_taxonomy_of(rec.cls)  ) {
+					case XR32_CLEAN:       xr32_semantic_counters.clean_semantic_edges++; break;
+					case XR32_AMBIGUOUS:   xr32_semantic_counters.ambiguous_edges++;      break;
+					default:                xr32_semantic_counters.unrecoverable_edges++;  break;
 				}
 
 				// records.py step 2: only the three usable classes, only with an
 				// under-colour, only with 0 < coverage < 255.
-				const bool usable = (rec.cls == STLAB_CLEANLY_RECONSTRUCTABLE
-				                  || rec.cls == STLAB_RECONSTRUCTABLE_WITH_ERROR
-				                  || rec.cls == STLAB_COMPLEX_INTERNAL_BLEND);
+				const bool usable = (rec.cls == XR32_CLEANLY_RECONSTRUCTABLE
+				                  || rec.cls == XR32_RECONSTRUCTABLE_WITH_ERROR
+				                  || rec.cls == XR32_COMPLEX_INTERNAL_BLEND);
 				if(  usable  &&  rec.coverage > 0  &&  rec.coverage < 255  ) {
-					stlab_semantic_record_t s;
+					xr32_semantic_record_t s;
 					s.position = (uint32)i;
-					s.semantic_class = (best.mi < 8) ? STLAB_CLASS_PLAYER_1 : STLAB_CLASS_PLAYER_2;
+					s.semantic_class = (best.mi < 8) ? XR32_SEMANTIC_CLASS_PLAYER_1 : XR32_SEMANTIC_CLASS_PLAYER_2;
 					s.semantic_parameter = (uint8)(best.mi % 8);
 					s.coverage_alpha8 = (uint8)rec.coverage;
 					s.under_r = best.N.r; s.under_g = best.N.g; s.under_b = best.N.b;
@@ -385,18 +385,18 @@ void stlab_extract_semantics(const uint8 *rgba, int w, int h,
 	// pixels, so the two sets are disjoint by construction.
 	out.insert(out.end(), edge_records.begin(), edge_records.end());
 	std::stable_sort(out.begin(), out.end(),
-	                 [](const stlab_semantic_record_t &a, const stlab_semantic_record_t &b) {
+	                 [](const xr32_semantic_record_t &a, const xr32_semantic_record_t &b) {
 		                 return a.position < b.position;
 	                 });
 
 	for(  size_t i = 0;  i < out.size();  i++  ) {
 		switch(  out[i].semantic_class  ) {
-			case STLAB_CLASS_PLAYER_1: stlab_semantic_counters.player1_records++; break;
-			case STLAB_CLASS_PLAYER_2: stlab_semantic_counters.player2_records++; break;
-			default:                   stlab_semantic_counters.light_marker_records++; break;
+			case XR32_SEMANTIC_CLASS_PLAYER_1: xr32_semantic_counters.player1_records++; break;
+			case XR32_SEMANTIC_CLASS_PLAYER_2: xr32_semantic_counters.player2_records++; break;
+			default:                   xr32_semantic_counters.light_marker_records++; break;
 		}
-		if(  out[i].coverage_alpha8 == 255  ) stlab_semantic_counters.exact_marker_records++;
+		if(  out[i].coverage_alpha8 == 255  ) xr32_semantic_counters.exact_marker_records++;
 	}
-	stlab_semantic_counters.semantic_records_total += (uint32)out.size();
-	stlab_semantic_counters.rgba32_images_seen++;
+	xr32_semantic_counters.semantic_records_total += (uint32)out.size();
+	xr32_semantic_counters.rgba32_images_seen++;
 }
