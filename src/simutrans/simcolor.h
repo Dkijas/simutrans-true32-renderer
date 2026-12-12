@@ -62,7 +62,11 @@ typedef unsigned int FLAGGED_PIXVAL;
 #endif
 
 /// How far the draw flags of a FLAGGED_PIXVAL sit above bits 19-23, their place in a saved colour word.
-#define FLAGGED_PIXVAL_FLAG_SHIFT (0)
+#if defined(COLOUR_DEPTH) && COLOUR_DEPTH == 32
+#	define FLAGGED_PIXVAL_FLAG_SHIFT (16)
+#else
+#	define FLAGGED_PIXVAL_FLAG_SHIFT (0)
+#endif
 
 /// The screen colour carried by a flagged value.
 inline PIXVAL get_flagged_colour(FLAGGED_PIXVAL c)
@@ -123,78 +127,6 @@ static_assert(sizeof(SAVED_PIXVAL) == 4, "saved message colour must stay 32 bit"
 typedef uint16 NETWORK_PIXVAL;
 
 static_assert(sizeof(NETWORK_PIXVAL) == 2, "gameinfo map colour must stay 16 bit");
-
-/*
- * The screen colour is the only one of these three that may change width, so
- * it is the only one that needs converting. At COLOUR_DEPTH 16 every function
- * below is the identity and compiles away.
- */
-#if defined(COLOUR_DEPTH) && COLOUR_DEPTH == 32
-/// Screen colour (ARGB8888) -> the frozen 16 bit RGB565 representation.
-inline uint16 screen_colour_to_rgb565(PIXVAL c)
-{
-	return (uint16)( ((c >> 8) & 0xF800) | ((c >> 5) & 0x07E0) | ((c >> 3) & 0x001F) );
-}
-
-/// Frozen 16 bit RGB565 -> screen colour (ARGB8888), fully opaque.
-inline PIXVAL rgb565_to_screen_colour(uint16 c)
-{
-	const uint32 r = (c >> 11) & 0x1F;
-	const uint32 g = (c >>  5) & 0x3F;
-	const uint32 b = (c      ) & 0x1F;
-	// scale each channel so that an all-ones input gives 0xFF
-	return 0xFF000000u | ((r * 255 / 31) << 16) | ((g * 255 / 63) << 8) | (b * 255 / 31);
-}
-#else
-inline uint16 screen_colour_to_rgb565(PIXVAL c) { return c; }
-inline PIXVAL rgb565_to_screen_colour(uint16 c) { return c; }
-#endif
-
-/// Screen colour -> the 16 bit word the gameinfo protocol carries.
-inline NETWORK_PIXVAL network_colour_from_screen(PIXVAL c)
-{
-	return (NETWORK_PIXVAL)screen_colour_to_rgb565( c );
-}
-
-/// The 16 bit word the gameinfo protocol carries -> screen colour.
-inline PIXVAL screen_colour_from_network(NETWORK_PIXVAL c)
-{
-	return rgb565_to_screen_colour( (uint16)c );
-}
-
-/**
- * Flagged screen colour -> the frozen savegame word.
- *
- * The savegame layout does not move: draw flags at bits 19-23, and in the low
- * 16 bits either a player number (when PLAYER_FLAG is set) or an RGB565
- * colour. Only the screen colour may be wider, so only it is converted.
- */
-inline SAVED_PIXVAL flagged_colour_to_saved(FLAGGED_PIXVAL c)
-{
-#if defined(COLOUR_DEPTH) && COLOUR_DEPTH == 32
-	const SAVED_PIXVAL flags = (SAVED_PIXVAL)((c >> 16) & 0x00F80000u);
-	const SAVED_PIXVAL payload = (c & PLAYER_FLAG)
-		? (SAVED_PIXVAL)(c & 0xFFFFu)
-		: (SAVED_PIXVAL)screen_colour_to_rgb565( get_flagged_colour( c ) );
-	return flags | payload;
-#else
-	return (SAVED_PIXVAL)c;
-#endif
-}
-
-/// The frozen savegame word -> flagged screen colour.
-inline FLAGGED_PIXVAL saved_to_flagged_colour(SAVED_PIXVAL c)
-{
-#if defined(COLOUR_DEPTH) && COLOUR_DEPTH == 32
-	const FLAGGED_PIXVAL flags = ((FLAGGED_PIXVAL)(c & 0x00F80000u)) << 16;
-	const FLAGGED_PIXVAL payload = (flags & PLAYER_FLAG)
-		? (FLAGGED_PIXVAL)(c & 0xFFFFu)
-		: (FLAGGED_PIXVAL)rgb565_to_screen_colour( (uint16)(c & 0xFFFFu) );
-	return flags | payload;
-#else
-	return (FLAGGED_PIXVAL)c;
-#endif
-}
 
 // Menu colours (they don't change between day and night)
 #define MN_GREY0            229
