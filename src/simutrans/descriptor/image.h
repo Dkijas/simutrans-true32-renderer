@@ -81,7 +81,7 @@ public:
 		return RGBA{ 0,0,0,0 };
 	}
 
-	inline STORED_PIXVAL get_pixval(RGBA) const { return 0xFFFF;  }
+	inline STORED_PIXVAL get_pixval(RGBA, bool = false) const { return 0xFFFF;  }
 
 	void register_image() { this->imageid = gfx->register_image(this); }
 
@@ -221,7 +221,11 @@ public:
 		return rgba;
 	}
 
-	inline STORED_PIXVAL get_pixval(RGBA rgba) const {
+	/**
+	 * @param nospecial if true, a colour equal to a special (player or light) colour
+	 *        is stored as the ordinary RGB colour it is; for colours computed at run time
+	 */
+	inline STORED_PIXVAL get_pixval(RGBA rgba, bool nospecial = false) const {
 		uint16 pix;
 
 		// find about alpha
@@ -236,7 +240,7 @@ public:
 		if (rgba.a > 0x07) { // transparencies smaller than this are considered opaque
 			sint16 alpha = (((255 - rgba.a) * 33) / 255) - 1; // alpha = 31 would be transparent -1 opaque
 
-			for (int i = 0; i < SPECIAL; i++) {
+			for (int i = 0; i < SPECIAL  &&  !nospecial; i++) {
 				if (image_t::rgbtab[i] == rgb) {
 					// player or light color
 					pix = 0x8020 + (i * 31) + alpha;
@@ -250,7 +254,7 @@ public:
 		}
 
 		// force non-transparent pixel special
-		for (int i = 0; i < SPECIAL; i++) {
+		for (int i = 0; i < SPECIAL  &&  !nospecial; i++) {
 			if (image_t::rgbtab[i] == (uint32)rgb) {
 				pix = 0x8000 + i;
 				return pix;

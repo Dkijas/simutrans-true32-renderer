@@ -70,9 +70,9 @@ static image_t* create_textured_tile(const image_t* image_lightmap, const image_
 					rgba.b = (bc > 255) ? 255 : bc;
 					rgba.a = 0;	// ignore alpha for light blending
 
-					// always an ordinary RGB555 colour: a mixed colour that happens to equal
-					// a player or light colour must not become one
-					*dest++ = ((rgba.r & 0xF8) << 7) | ((rgba.g & 0xF8) << 2) | (rgba.b >> 3);
+					// nospecial: a mixed colour that happens to equal a player or light
+					// colour must not become one
+					*dest++ = image_dest->get_pixval(rgba, true);
 				}
 				else {
 					*dest++ = texture[offset + x];
@@ -219,7 +219,8 @@ static image_t* create_alpha_tile(const image_t* image_lightmap, slope_t::type s
 				STORED_PIXVAL px = alphamap[alphamap_offset];
 				if (px & 0x8000) {
 					image_t::RGBA rgba = image_alphamap->get_rgba(px);
-					px = ((rgba.r & 0xF8) << 7) | ((rgba.g & 0xF8) << 2) | (rgba.b >> 3);
+					rgba.a = 0;
+					px = image_alphamap->get_pixval(rgba, true);
 				}
 				*dest++ = px;
 				tile_x++;
