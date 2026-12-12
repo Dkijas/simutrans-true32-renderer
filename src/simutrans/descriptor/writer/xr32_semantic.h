@@ -114,10 +114,6 @@ void xr32_extract_semantics(const uint8 *rgba, int w, int h,
                              std::vector<xr32_semantic_record_t> &out,
                              std::vector<xr32_edge_candidate_t> *edges);
 
-/// diagnostic dump command, defined in xr32_semanticdump.cc
-int xr32_semanticdump_main(const char *png, const char *recs_out, const char *cand_out,
-                            int tile_size);
-
 /// is the XR32 writer enabled at all? (env MAKEOBJ_XR32_WRITE=1)
 bool xr32_writer_enabled();
 
