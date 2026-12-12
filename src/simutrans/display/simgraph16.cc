@@ -33,7 +33,7 @@
 #include <cstring>
 
 
-#ifdef RBG555
+#ifdef RGB555
 #error "Use at least 16 bit per pixel!"
 #endif
 
