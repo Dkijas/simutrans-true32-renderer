@@ -108,7 +108,7 @@ bool xr32_semantic_masks_solve(const std::string &sheet_png, const uint8 *rgba, 
 	static bool report_registered = false;
 	if(  !report_registered  ) {
 		report_registered = true;
-		const char *e = getenv("STLAB_SEM_REPORT");
+		const char *e = xr32_makeobj_getenv("MAKEOBJ_XR32_SEMANTIC_REPORT", "STLAB_SEM_REPORT");
 		if(  e != NULL  &&  e[0] == '1'  ) {
 			atexit(xr32_semantic_masks_report);
 		}
@@ -395,7 +395,7 @@ const uint8 *xr32_night_sheet(const std::string &sheet_png, int w, int h)
 	static bool report_registered = false;
 	if(  !report_registered  ) {
 		report_registered = true;
-		const char *e = getenv("STLAB_SEM_REPORT");
+		const char *e = xr32_makeobj_getenv("MAKEOBJ_XR32_SEMANTIC_REPORT", "STLAB_SEM_REPORT");
 		if(  e != NULL  &&  e[0] == '1'  &&  xr32_sem_counters.sheets_opted_in == 0  ) {
 			atexit(xr32_semantic_masks_report);
 		}
@@ -420,10 +420,10 @@ void xr32_night_unrequested_check(const std::string &sheet_png)
 }
 
 
-/// STLAB_NIGHT_UNMIX=ratio selects the first prototype's ratio unmix (kept for the measured comparison)
+/// MAKEOBJ_XR32_NIGHT_UNMIX=ratio selects the first prototype's ratio unmix (kept for the measured comparison)
 static bool xr32_night_unmix_ratio()
 {
-	const char *e = getenv("STLAB_NIGHT_UNMIX");
+	const char *e = xr32_makeobj_getenv("MAKEOBJ_XR32_NIGHT_UNMIX", "STLAB_NIGHT_UNMIX");
 	return e != NULL  &&  strcmp(e, "ratio") == 0;
 }
 

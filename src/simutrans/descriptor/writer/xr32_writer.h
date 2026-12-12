@@ -59,7 +59,7 @@ public:
 void xr32_xnex_build_body(const uint8 *night_under, int w, int h, sint16 x, sint16 y, uint16 img_index,
                            std::vector<uint8> &body);
 
-/// should the base plane be deflated? (env STLAB_XR32_DEFLATE, default yes)
+/// should the base plane be deflated? (env MAKEOBJ_XR32_DEFLATE, default yes)
 bool xr32_deflate_enabled();
 
 /**

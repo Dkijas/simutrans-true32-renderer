@@ -79,7 +79,7 @@ bool xr32_semantic_masks_requested();
 bool xr32_semantic_masks_solve(const std::string &sheet_png, const uint8 *rgba, int w, int h,
                                 std::vector<uint8> &under, std::vector<xr32_sem_contrib_t> &contribs);
 
-/// print the counters (makeobj verbose / STLAB_SEM_REPORT)
+/// print the counters (makeobj verbose / MAKEOBJ_XR32_SEMANTIC_REPORT)
 void xr32_semantic_masks_report();
 
 
@@ -120,7 +120,7 @@ struct xr32_night_counters_t {
 	uint32 bbox_grown = 0;            ///< tiles whose IMG box grew to hold night-only pixels
 	uint32 pc_image_pixels = 0;       ///< contributors that came from X.pc1/X.pc2.png
 	uint32 local_key_pixels = 0;      ///< night under-colours unmixed with the local night key
-	uint32 ratio_pixels = 0;          ///< ... with the day ratio (fallback, or STLAB_NIGHT_UNMIX=ratio)
+	uint32 ratio_pixels = 0;          ///< ... with the day ratio (fallback, or MAKEOBJ_XR32_NIGHT_UNMIX=ratio)
 };
 extern xr32_night_counters_t xr32_night_counters;
 

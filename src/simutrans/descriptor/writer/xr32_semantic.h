@@ -118,7 +118,10 @@ void xr32_extract_semantics(const uint8 *rgba, int w, int h,
 int xr32_semanticdump_main(const char *png, const char *recs_out, const char *cand_out,
                             int tile_size);
 
-/// is the laboratory writer enabled at all? (env STLAB_XR32_WRITE=1)
+/// is the XR32 writer enabled at all? (env MAKEOBJ_XR32_WRITE=1)
 bool xr32_writer_enabled();
+
+/// getenv(name), or getenv(deprecated_name) with a warning: the makeobj variables were called STLAB_* before
+const char *xr32_makeobj_getenv(const char *name, const char *deprecated_name);
 
 #endif

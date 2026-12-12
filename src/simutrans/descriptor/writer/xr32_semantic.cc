@@ -15,6 +15,7 @@
 #include <cstring>
 
 #include "../image.h"
+#include "../../simdebug.h"
 
 xr32_semantic_counters_t xr32_semantic_counters;
 
@@ -41,11 +42,24 @@ static const int NB[8][2] = {
 };
 
 
+const char *xr32_makeobj_getenv(const char *name, const char *deprecated_name)
+{
+	if(  const char *e = getenv(name)  ) {
+		return e;
+	}
+	const char *e = getenv(deprecated_name);
+	if(  e != NULL  ) {
+		dbg->warning("xr32_makeobj_getenv", "%s is deprecated, use %s", deprecated_name, name);
+	}
+	return e;
+}
+
+
 bool xr32_writer_enabled()
 {
 	static int cached = -1;
 	if(  cached < 0  ) {
-		const char *e = getenv("STLAB_XR32_WRITE");
+		const char *e = xr32_makeobj_getenv("MAKEOBJ_XR32_WRITE", "STLAB_XR32_WRITE");
 		cached = (e != NULL  &&  e[0] == '1') ? 1 : 0;
 	}
 	return cached == 1;

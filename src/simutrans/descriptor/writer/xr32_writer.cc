@@ -49,7 +49,7 @@ bool xr32_deflate_enabled()
 {
 	static int cached = -1;
 	if(  cached < 0  ) {
-		const char *e = getenv("STLAB_XR32_DEFLATE");
+		const char *e = xr32_makeobj_getenv("MAKEOBJ_XR32_DEFLATE", "STLAB_XR32_DEFLATE");
 		cached = (e != NULL  &&  e[0] == '0') ? 0 : 1;   // default: compress
 	}
 	return cached == 1;

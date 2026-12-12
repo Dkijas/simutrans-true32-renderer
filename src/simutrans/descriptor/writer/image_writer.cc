@@ -635,7 +635,7 @@ void image_writer_t::write_obj(FILE* outfp, obj_node_t& parent, std::string an_i
 	if(  xr32_semantic_masks_requested()  &&  !xr32_writer_enabled()  ) {
 		static bool told = false;
 		if(  !told  ) {
-			dbg->warning("xr32_semantic_masks", "semantic_masks=1 is ignored: the XR32 writer is off (STLAB_XR32_WRITE=1)");
+			dbg->warning("xr32_semantic_masks", "semantic_masks=1 is ignored: the XR32 writer is off (MAKEOBJ_XR32_WRITE=1)");
 			told = true;
 		}
 	}
