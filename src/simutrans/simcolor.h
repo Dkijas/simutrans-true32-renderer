@@ -37,6 +37,9 @@ typedef unsigned int FLAGGED_PIXVAL;
  */
 #define FLAGGED_PIXVAL_COLOUR_MASK (0xFFFFu)
 
+/// How far the draw flags of a FLAGGED_PIXVAL sit above bits 19-23, their place in a saved colour word.
+#define FLAGGED_PIXVAL_FLAG_SHIFT (0)
+
 /// The screen colour carried by a flagged value.
 inline PIXVAL get_flagged_colour(FLAGGED_PIXVAL c)
 {
