@@ -1,0 +1,53 @@
+== dumpdiff XR32 2026-12-12T07:12:02+01:00
+pak128.german-25c-NK C(x3rb) vs D(old) 32-bit: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+    rc=0
+pak128.german-25c-NK C(x3rb 32) vs stage-2 tip (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-NK D(old 32) vs r12423 (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-LA C(x3rb) vs D(old) 32-bit: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 4 spA 4 spB 0 | differing words 4
+    rc=0
+pak128.german-25c-LA C(x3rb 32) vs stage-2 tip (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-LA D(old 32) vs r12423 (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 4 spB 4 | differing words 0
+pak128.german-25c-AM C(x3rb) vs D(old) 32-bit: A rec 2014 words 8892560 diff 309084 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 309084
+    rc=0
+pak128.german-25c-AM C(x3rb 32) vs stage-2 tip (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-AM D(old 32) vs r12423 (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-TA C(x3rb) vs D(old) 32-bit: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 27 spA 3 spB 0 | differing words 27
+    rc=0
+pak128.german-25c-TA C(x3rb 32) vs stage-2 tip (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-TA D(old 32) vs r12423 (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 3 spB 3 | differing words 0
+pak64.german C(x3rb) vs D(old) 32-bit: A rec 464 words 527123 diff 12362 spA 0 spB 0 ; B rec 75 words 85200 diff 0 spA 0 spB 0 ; T rec 120 words 136320 diff 40 spA 40 spB 0 | differing words 12402
+    rc=0
+pak64.german C(x3rb 32) vs stage-2 tip (16): A rec 464 words 527123 diff 0 spA 0 spB 0 ; B rec 75 words 85200 diff 0 spA 0 spB 0 ; T rec 120 words 136320 diff 0 spA 0 spB 0 | differing words 0
+pak64.german D(old 32) vs r12423 (16): A rec 464 words 527123 diff 0 spA 0 spB 0 ; B rec 75 words 85200 diff 0 spA 0 spB 0 ; T rec 120 words 136320 diff 0 spA 40 spB 40 | differing words 0
+pak128.german-25c C(x3rb) vs D(old) 32-bit: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+    rc=0
+pak128.german-25c C(x3rb 32) vs stage-2 tip (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c D(old 32) vs r12423 (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-NK1 C(x3rb) vs D(old) 32-bit: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+    rc=0
+pak128.german-25c-NK1 C(x3rb 32) vs stage-2 tip (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-NK1 D(old 32) vs r12423 (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-LA1 C(x3rb) vs D(old) 32-bit: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+    rc=0
+pak128.german-25c-LA1 C(x3rb 32) vs stage-2 tip (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-LA1 D(old 32) vs r12423 (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-TK C(x3rb) vs D(old) 32-bit: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 213 spA 213 spB 0 | differing words 213
+    rc=0
+pak128.german-25c-TK C(x3rb 32) vs stage-2 tip (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-TK D(old 32) vs r12423 (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 213 spB 213 | differing words 0
+pak128.german-25c-TK1 C(x3rb) vs D(old) 32-bit: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+    rc=0
+pak128.german-25c-TK1 C(x3rb 32) vs stage-2 tip (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-TK1 D(old 32) vs r12423 (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-TW C(x3rb) vs D(old) 32-bit: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 768 spB 768 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+    rc=0
+pak128.german-25c-TW C(x3rb 32) vs stage-2 tip (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 768 spB 768 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-TW D(old 32) vs r12423 (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 768 spB 768 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-LB C(x3rb) vs D(old) 32-bit: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+    rc=0
+pak128.german-25c-LB C(x3rb 32) vs stage-2 tip (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-LB D(old 32) vs r12423 (16): A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak48.Excentrique C(x3rb) vs D(old) 32-bit: A rec 464 words 314191 diff 6554 spA 0 spB 0 ; B rec 15 words 10156 diff 0 spA 0 spB 0 ; T rec 120 words 81248 diff 0 spA 0 spB 0 | differing words 6554
+    rc=0
+pak48.Excentrique C(x3rb 32) vs stage-2 tip (16): A rec 464 words 314191 diff 0 spA 0 spB 0 ; B rec 15 words 10156 diff 0 spA 0 spB 0 ; T rec 120 words 81248 diff 0 spA 0 spB 0 | differing words 0
+pak48.Excentrique D(old 32) vs r12423 (16): A rec 464 words 314191 diff 0 spA 0 spB 0 ; B rec 15 words 10156 diff 0 spA 0 spB 0 ; T rec 120 words 81248 diff 0 spA 0 spB 0 | differing words 0

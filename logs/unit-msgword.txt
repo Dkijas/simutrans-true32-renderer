@@ -1,0 +1,30 @@
+== msgword 16 bit 2026-12-12T06:08:39+01:00, tree wt-stage2 (S2-4 working copy), test sha256 791a14fbf0c68e17
+S2-4 depth 16: 4194304 cases, 0 save mismatches, 0 load mismatches
+rc=0
+rc=1
+MUTANT depth 16: 4194304 cases, 2031616 save mismatches, 0 load mismatches
+== msgword 32 bit 2026-12-12T06:24:21+01:00, tree wt-xr32 8652054, test sha256 791a14fbf0c68e17
+S2-4 depth 32: 18874368 cases, 0 save mismatches, 0 load mismatches
+rc=0
+rc=1
+MUTANT depth 32: 18874368 cases, 16252928 save mismatches, 2031616 load mismatches
+== r12425's simmesg expressions compiled at depth 32 (against the old XR32 helpers)
+save mismatch c=0xff000000 ref=0 new=0xff000000
+save mismatch c=0xff000020 ref=0x4 new=0xff000004
+save mismatch c=0xff000040 ref=0x8 new=0xff000008
+load mismatch s=0x80000 ref=0x8ff000000 new=0xff080000
+load mismatch s=0x80001 ref=0x8ff000008 new=0xff080008
+load mismatch s=0x80002 ref=0x8ff000010 new=0xff080010
+R12425 CODE depth 32: 18874368 cases, 16777216 save mismatches, 2031616 load mismatches
+rc=1
+== msgword rerun 2026-12-12T06:34:40+01:00, test sha256 0e48eacb0bf60b1f; trees s2/tip-frozen=8de5f13 x3r/tip-frozen=bf01f06
+S2-4 depth 16: 4194304 cases, 0 save mismatches, 0 load mismatches
+s2-16 rc=0
+MUTANT depth 16: 4194304 cases, 2031616 save mismatches, 0 load mismatches
+s2-16-MUTANT rc=1
+S2-4 depth 32: 18874368 cases, 0 save mismatches, 0 load mismatches
+x3r-32 rc=0
+MUTANT depth 32: 18874368 cases, 16252928 save mismatches, 2031616 load mismatches
+x3r-32-MUTANT rc=1
+R12425 CODE depth 32: 18874368 cases, 16777216 save mismatches, 2031616 load mismatches
+x3r-32-R12425 rc=1

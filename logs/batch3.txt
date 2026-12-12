@@ -1,0 +1,54 @@
+== batch3 2026-12-12T06:43:45+01:00
+x3-X32-s3 ref=8652054a4b0f90928d9c6cf2fbb9c5c8b1570901 rc=2 NO EXECUTABLE ole32-edit=no
+    $LAB/_stlab-xr32-feedback-01/build/src-x3-X32-s3/src/simutrans/display/simgraph32.cc:152:39: error: 'simgraph32_rgb_to_pixval' was not declared in this scope
+    $LAB/_stlab-xr32-feedback-01/build/src-x3-X32-s3/src/simutrans/display/simgraph32.cc:166:25: error: 'simgraph32_rgb_to_pixval' was not declared in this scope
+    $LAB/_stlab-xr32-feedback-01/build/src-x3-X32-s3/src/simutrans/display/simgraph32.cc:175:48: error: 'simgraph32_rgb_to_pixval' was not declared in this scope
+    $LAB/_stlab-xr32-feedback-01/build/src-x3-X32-s3/src/simutrans/display/simgraph32.cc:180:70: error: 'simgraph32_rgb_to_pixval' was not declared in this scope
+    $LAB/_stlab-xr32-feedback-01/build/src-x3-X32-s3/src/simutrans/display/simgraph32.cc:210:25: error: 'simgraph32_rgb_to_pixval' was not declared in this scope
+x3-X16-s3 ref=8652054a4b0f90928d9c6cf2fbb9c5c8b1570901 tree=93de5ee83a23 rc=0 warnings=26 size 20508551 sha256 0c0c5c263c809f93cabc3613689c1f77dd4fc9532182099d3bb8a2f44107e482 depth=16 backend=sdl3 backend_cache=sdl3 flags= rev=12425 dump=0 ole32-edit=no build_s=59
+x3-X32-s2 ref=8652054a4b0f90928d9c6cf2fbb9c5c8b1570901 rc=2 NO EXECUTABLE ole32-edit=no
+    $LAB/_stlab-xr32-feedback-01/build/src-x3-X32-s2/src/simutrans/display/simgraph32.cc:152:39: error: 'simgraph32_rgb_to_pixval' was not declared in this scope
+    $LAB/_stlab-xr32-feedback-01/build/src-x3-X32-s2/src/simutrans/display/simgraph32.cc:166:25: error: 'simgraph32_rgb_to_pixval' was not declared in this scope
+    $LAB/_stlab-xr32-feedback-01/build/src-x3-X32-s2/src/simutrans/display/simgraph32.cc:175:48: error: 'simgraph32_rgb_to_pixval' was not declared in this scope
+    $LAB/_stlab-xr32-feedback-01/build/src-x3-X32-s2/src/simutrans/display/simgraph32.cc:180:70: error: 'simgraph32_rgb_to_pixval' was not declared in this scope
+    $LAB/_stlab-xr32-feedback-01/build/src-x3-X32-s2/src/simutrans/display/simgraph32.cc:210:25: error: 'simgraph32_rgb_to_pixval' was not declared in this scope
+x3-X32-gdi ref=8652054a4b0f90928d9c6cf2fbb9c5c8b1570901 tree=93de5ee83a23 rc=0 warnings=50 size 15239836 sha256 17cf6c7d6235b3088175a367c9f0f2022580928a0989457e6ac3fcfc307bfe40 depth=32 backend=gdi backend_cache=gdi flags= rev=12425 dump=0 ole32-edit=no build_s=58
+x3-none ref=8652054a4b0f90928d9c6cf2fbb9c5c8b1570901 tree=93de5ee83a23 rc=0 warnings=285 size 11849553 sha256 c3523dbe257b8b977a8f81b842075609b9d381cc38c85d5361d8155c8989ca63 depth=16 backend=none backend_cache=none flags= rev=12425 dump=0 ole32-edit=no build_s=56
+x3-makeobj ref=8652054a4b0f90928d9c6cf2fbb9c5c8b1570901 tree=93de5ee83a23 rc=0 warnings=18 size 1602704 sha256 91c51dc16bfaa2e00cbbb0095469499a02e0fd998ff612717657cba55f45d214 depth=16 backend=none backend_cache=none flags= rev=12425 dump=0 ole32-edit=no build_s=6
+old-X32-s3 ref=6d00fa113c4a40df6357842f70c3e8c82cbbc62d tree=fe8f17d66e36 rc=0 warnings=26 size 20657208 sha256 27c9430de932736c271f86080da52576e0f649765e2b1c67c281eda88a87d167 depth=32 backend=sdl3 backend_cache=sdl3 flags= rev=12423 dump=0 ole32-edit=yes build_s=59
+old-X16-s3 ref=6d00fa113c4a40df6357842f70c3e8c82cbbc62d tree=fe8f17d66e36 rc=0 warnings=26 size 20504446 sha256 a015bb182532287c18972800a8e1bd69355a4eb7293bce6263c6dfbaffb55046 depth=16 backend=sdl3 backend_cache=sdl3 flags= rev=12423 dump=0 ole32-edit=yes build_s=61
+old-X32-s2 ref=6d00fa113c4a40df6357842f70c3e8c82cbbc62d tree=fe8f17d66e36 rc=0 warnings=26 size 18185533 sha256 1ca7753ca48671ceef48fe84c8f6eb141f341ab9127bc1f32ea3239978ae3107 depth=32 backend=sdl2 backend_cache=sdl2 flags= rev=12423 dump=0 ole32-edit=yes build_s=66
+old-X32-gdi ref=6d00fa113c4a40df6357842f70c3e8c82cbbc62d tree=fe8f17d66e36 rc=0 warnings=50 size 15235219 sha256 0e0a7944c3bcba6ff2c7a3be7d6e748733abe35ca446f2343e0e8c57abe811db depth=32 backend=gdi backend_cache=gdi flags= rev=12423 dump=0 ole32-edit=yes build_s=59
+old-makeobj ref=6d00fa113c4a40df6357842f70c3e8c82cbbc62d tree=fe8f17d66e36 rc=0 warnings=18 size 1602704 sha256 91c51dc16bfaa2e00cbbb0095469499a02e0fd998ff612717657cba55f45d214 depth=16 backend=none backend_cache=none flags= rev=12423 dump=0 ole32-edit=yes build_s=5
+d-x3-X32 ref=8652054a4b0f90928d9c6cf2fbb9c5c8b1570901 rc=2 NO EXECUTABLE ole32-edit=no
+    $LAB/_stlab-xr32-feedback-01/build/src-d-x3-X32/src/simutrans/display/simgraph32.cc:152:39: error: 'simgraph32_rgb_to_pixval' was not declared in this scope
+    $LAB/_stlab-xr32-feedback-01/build/src-d-x3-X32/src/simutrans/display/simgraph32.cc:166:25: error: 'simgraph32_rgb_to_pixval' was not declared in this scope
+    $LAB/_stlab-xr32-feedback-01/build/src-d-x3-X32/src/simutrans/display/simgraph32.cc:175:48: error: 'simgraph32_rgb_to_pixval' was not declared in this scope
+    $LAB/_stlab-xr32-feedback-01/build/src-d-x3-X32/src/simutrans/display/simgraph32.cc:180:70: error: 'simgraph32_rgb_to_pixval' was not declared in this scope
+    $LAB/_stlab-xr32-feedback-01/build/src-d-x3-X32/src/simutrans/display/simgraph32.cc:210:25: error: 'simgraph32_rgb_to_pixval' was not declared in this scope
+d-old-X32 ref=6d00fa113c4a40df6357842f70c3e8c82cbbc62d tree=fe8f17d66e36 rc=0 warnings=26 size 20657937 sha256 49e237535803b75c4bd35b8cc15c9ff59b5d882c5c23000f2e0b4d67705184bb depth=32 backend=sdl3 backend_cache=sdl3 flags= rev=12423 dump=1 ole32-edit=yes build_s=61
+-- warning sets (line:col stripped): new XR32 vs old XR32 (different bases: r12425+stage2 vs r12423)
+  x3-X32-s3 vs old-X32-s3: 16 unique, set diff 6
+      8a9,14
+      > src/simutrans/music/w32_midi.cc: warning: deleting object of polymorphic class type 'AudioEngineNotify' which has non-virtual destructor might cause undefined behavior [-Wdelete-non-virtual-dtor]
+      > src/simutrans/music/w32_midi.cc: warning: unused parameter 'eventCode' [-Wunused-parameter]
+      > src/simutrans/music/w32_midi.cc: warning: unused parameter 'param1' [-Wunused-parameter]
+      > src/simutrans/music/w32_midi.cc: warning: unused parameter 'param2' [-Wunused-parameter]
+      > src/simutrans/music/w32_midi.cc:27: warning: ignoring '#pragma comment ' [-Wunknown-pragmas]
+      > src/simutrans/music/w32_midi.cc:28: warning: ignoring '#pragma comment ' [-Wunknown-pragmas]
+  x3-X16-s3 vs old-X16-s3: 22 unique, set diff 0
+  x3-X32-s2 vs old-X32-s2: 16 unique, set diff 6
+      8a9,14
+      > src/simutrans/music/w32_midi.cc: warning: deleting object of polymorphic class type 'AudioEngineNotify' which has non-virtual destructor might cause undefined behavior [-Wdelete-non-virtual-dtor]
+      > src/simutrans/music/w32_midi.cc: warning: unused parameter 'eventCode' [-Wunused-parameter]
+      > src/simutrans/music/w32_midi.cc: warning: unused parameter 'param1' [-Wunused-parameter]
+      > src/simutrans/music/w32_midi.cc: warning: unused parameter 'param2' [-Wunused-parameter]
+      > src/simutrans/music/w32_midi.cc:27: warning: ignoring '#pragma comment ' [-Wunknown-pragmas]
+      > src/simutrans/music/w32_midi.cc:28: warning: ignoring '#pragma comment ' [-Wunknown-pragmas]
+  x3-X32-gdi vs old-X32-gdi: 42 unique, set diff 0
+  x3-makeobj vs old-makeobj: 3 unique, set diff 0
+-- new XR32 16 bit vs stage-2 tip 16 bit (same base)
+  x3-X16-s3 vs s2t-sdl3: set diff 0
+  x3-none vs s2t-none: set diff 0
+  x3-makeobj vs s2t-makeobj: set diff 0
+BATCH3_DONE 2026-12-12T06:58:55+01:00

@@ -1,0 +1,28 @@
+== batch1 2026-12-12T06:03:13+01:00
+base-sdl3 ref=fe7b94944807f56dfb17c8a3febd5eecf056206e tree=56d4e1624616 rc=0 warnings=27 size 20483495 sha256 530633cac69618d813c4dfe75d1495a05b1f5c7a4ba25c14d9bbdf3023c8006d depth=16 backend=sdl3 backend_cache=sdl3 flags= rev=12425 dump=0 ole32-edit=no build_s=56
+base-sdl2 ref=fe7b94944807f56dfb17c8a3febd5eecf056206e tree=56d4e1624616 rc=0 warnings=27 size 18011098 sha256 dae8faf23c3c81da557037a1e5ddee1650bc3633fd8641d6f9cff9668bc8d7ef depth=16 backend=sdl2 backend_cache=sdl2 flags= rev=12425 dump=0 ole32-edit=no build_s=57
+base-gdi ref=fe7b94944807f56dfb17c8a3febd5eecf056206e tree=56d4e1624616 rc=0 warnings=51 size 15215292 sha256 60ec81215db1b6a2efe193e7bb4c086f6813513722f54cd3b2759f2580345d61 depth=16 backend=gdi backend_cache=gdi flags= rev=12425 dump=0 ole32-edit=no build_s=66
+base-none ref=fe7b94944807f56dfb17c8a3febd5eecf056206e tree=56d4e1624616 rc=0 warnings=285 size 11827612 sha256 d3268313f08a98eb808586a7e4c6b84bc93f3020e957fde77b4069f25633b1db depth=16 backend=none backend_cache=none flags= rev=12425 dump=0 ole32-edit=no build_s=60
+base-makeobj ref=fe7b94944807f56dfb17c8a3febd5eecf056206e tree=56d4e1624616 rc=0 warnings=16 size 1432181 sha256 38e949ef43a1657ae70c92b0c67d20ef82513cf87474ede3cdb33e55c5f533e0 depth=16 backend=none backend_cache=none flags= rev=12425 dump=0 ole32-edit=no build_s=6
+st2-sdl3 ref=2eb369673fb8a9aab53aaee15e345c0361571de4 tree=4d04754d687f rc=0 warnings=27 size 20483429 sha256 e842e468c1517cb0ac148005d30baa8c35f485ddbb10d710681f66fe39f22d75 depth=16 backend=sdl3 backend_cache=sdl3 flags= rev=12425 dump=0 ole32-edit=no build_s=62
+st2-sdl2 ref=2eb369673fb8a9aab53aaee15e345c0361571de4 tree=4d04754d687f rc=0 warnings=27 size 18011032 sha256 ce8992ac1ecc3270d80cf72d5bccac154c54386d1f90d6e9bfbed26406923a0c depth=16 backend=sdl2 backend_cache=sdl2 flags= rev=12425 dump=0 ole32-edit=no build_s=62
+st2-gdi ref=2eb369673fb8a9aab53aaee15e345c0361571de4 tree=4d04754d687f rc=0 warnings=51 size 15215226 sha256 3b26bd62d695b7ad0b260636fd55030e8cec847d6209f164185d31227e0b4f38 depth=16 backend=gdi backend_cache=gdi flags= rev=12425 dump=0 ole32-edit=no build_s=57
+st2-none ref=2eb369673fb8a9aab53aaee15e345c0361571de4 tree=4d04754d687f rc=0 warnings=285 size 11827546 sha256 731d51640dca23683b7d4f396cf11929ee333f8506688cc0b64bb90fd1ce2310 depth=16 backend=none backend_cache=none flags= rev=12425 dump=0 ole32-edit=no build_s=53
+st2-makeobj ref=2eb369673fb8a9aab53aaee15e345c0361571de4 tree=4d04754d687f rc=0 warnings=16 size 1432181 sha256 38e949ef43a1657ae70c92b0c67d20ef82513cf87474ede3cdb33e55c5f533e0 depth=16 backend=none backend_cache=none flags= rev=12425 dump=0 ole32-edit=no build_s=5
+st2c1-none ref=ddca08c36d680c527ed6cfb0cecc7d1c36819f0a tree=c06b0140b8ed rc=0 warnings=285 size 11827612 sha256 28d74117e26f78cc599ebf16f800121bf281c0303b539e3cab979e3da203e5d6 depth=16 backend=none backend_cache=none flags= rev=12425 dump=0 ole32-edit=no build_s=53
+st2c1-sdl3 ref=ddca08c36d680c527ed6cfb0cecc7d1c36819f0a tree=c06b0140b8ed rc=0 warnings=27 size 20483495 sha256 530633cac69618d813c4dfe75d1495a05b1f5c7a4ba25c14d9bbdf3023c8006d depth=16 backend=sdl3 backend_cache=sdl3 flags= rev=12425 dump=0 ole32-edit=no build_s=58
+st2c2-sdl3 ref=3a7ab302bc2e4d9b065d603ebc76dfbad0772946 tree=608c578919ee rc=0 warnings=27 size 20483495 sha256 17fdf458349067f1c2ff99115396910794d40b923041b64cda1bacf5b195726a depth=16 backend=sdl3 backend_cache=sdl3 flags= rev=12425 dump=0 ole32-edit=no build_s=55
+st2c2-makeobj ref=3a7ab302bc2e4d9b065d603ebc76dfbad0772946 tree=608c578919ee rc=0 warnings=16 size 1432181 sha256 38e949ef43a1657ae70c92b0c67d20ef82513cf87474ede3cdb33e55c5f533e0 depth=16 backend=none backend_cache=none flags= rev=12425 dump=0 ole32-edit=no build_s=4
+-- warning sets (line:col stripped) vs base
+  st2-sdl3 vs base-sdl3: 23 unique, set diff 0
+  st2-sdl2 vs base-sdl2: 23 unique, set diff 0
+  st2-gdi vs base-gdi: 43 unique, set diff 0
+  st2-none vs base-none: 36 unique, set diff 0
+  st2-makeobj vs base-makeobj: 3 unique, set diff 0
+  st2c1-none vs base-none: 36 unique, set diff 0
+  st2c1-sdl3 vs base-sdl3: 23 unique, set diff 0
+  st2c2-sdl3 vs base-sdl3: 23 unique, set diff 0
+  st2c2-makeobj vs base-makeobj: 3 unique, set diff 0
+-- control: base-none vs base-makeobj (different targets, must differ)
+  35 lines
+BATCH1_DONE 2026-12-12T06:18:40+01:00

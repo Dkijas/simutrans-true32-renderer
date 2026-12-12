@@ -1,0 +1,20 @@
+== 2026-12-12T06:54:41+01:00 base $LAB/_stlab-xr32-feedback-01/work/svn-r12425 (svn export r12425, LF) tree of svn-r12425 56d4e16
+  base has src/simutrans/builder (16 files)
+-- each patch alone on r12425
+  S2-1-simgraph0-full-colour-palette.diff on fresh r12425: rc=0 fuzz=0 offset=0 files=3 +37/-26 CR=0
+  S2-2-nospecial-flag.diff on fresh r12425: rc=0 fuzz=0 offset=0 files=2 +13/-8 CR=0
+  S2-3-drop-get_system_color-RGB555-guard.diff on fresh r12425: rc=0 fuzz=0 offset=0 files=5 +1/-46 CR=0
+  S2-4-simmesg-colour-through-gfx.diff on fresh r12425: rc=0 fuzz=0 offset=0 files=2 +10/-5 CR=0
+  S2-5-gameinfo-without-if-constexpr.diff on fresh r12425: rc=0 fuzz=0 offset=0 files=1 +8/-12 CR=0
+-- the series in order on r12425
+  series result vs git archive s2/tip-frozen (src/): 0 differences
+-- CONTROL: S2-1 with one context line altered must fuzz or fail
+  S2-1-mut.diff on fresh r12425 (mutant): rc=0 fuzz=1 offset=0 files=3 +37/-26 CR=0
+-- CONTROL: the series check must see a missing patch (S2-5 left out)
+  4-patch series vs s2/tip-frozen: 1 differences
+-- SHA256
+7a8416deee93c733be71c979537b8e3f54963187714f29577b029fe6c9508f89  S2-1-simgraph0-full-colour-palette.diff  bytes=3918 lines=106
+c8615af86b334a82e8bf82616f89e52249c8a5b65fb09fb8221f22cde70b6722  S2-2-nospecial-flag.diff  bytes=2787 lines=71
+17f1fe854e56876960252328bc1d79ec5bff89a2ff82d7a6211483cc6e4079e8  S2-3-drop-get_system_color-RGB555-guard.diff  bytes=2956 lines=110
+8cc1438bd62ee23e526af39e93940988d53fa02f5f8d79bc70894fc5b54f5d0b  S2-4-simmesg-colour-through-gfx.diff  bytes=2223 lines=39
+37c6704fec344615866a7e89880d79a9018b4650e91b15363ced9b038507bbbc  S2-5-gameinfo-without-if-constexpr.diff  bytes=1267 lines=33

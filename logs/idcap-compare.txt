@@ -1,0 +1,6 @@
+== idcap compare 2026-12-12T07:20:12+01:00
+C (x3rb) vs D (old, fresh): T-N rows 2600 differing 0 | T-NK rows 2600 differing 0 | W rows 650 differing 0 | DN rows 50823 differing 0 | TOTAL rows 56673 differing 0
+C vs testing-8 t8c: T-N rows 2600 differing 0 | T-NK rows 2600 differing 0 | W rows 650 differing 0 | DN rows 50823 differing 0 | TOTAL rows 56673 differing 0
+D vs testing-8 t8c: T-N rows 2600 differing 0 | T-NK rows 2600 differing 0 | W rows 650 differing 0 | DN rows 50823 differing 0 | TOTAL rows 56673 differing 0
+CONTROL testing-7 T0 vs t8c: T-N rows 2600 differing 0 | T-NK rows 2600 differing 0 | W rows 650 differing 0 | DN rows 50823 differing 71 | TOTAL rows 56673 differing 71
+CONTROL C vs testing-7 T0: T-N rows 2600 differing 0 | T-NK rows 2600 differing 0 | W rows 650 differing 0 | DN rows 50823 differing 71 | TOTAL rows 56673 differing 71

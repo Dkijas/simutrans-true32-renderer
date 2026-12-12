@@ -1,0 +1,26 @@
+------------------------------------------------------------------------
+r12424 | prissi | 2026-12-10 14:16:53 +0100 (ju. 10 de dic. de 2026) | 1 línea
+Rutas cambiadas:
+   M /simutrans/trunk/CMakeLists.txt
+   M /simutrans/trunk/src/simutrans/dataobj/gameinfo.cc
+   M /simutrans/trunk/src/simutrans/dataobj/tabfile.cc
+   M /simutrans/trunk/src/simutrans/descriptor/ground_desc.cc
+   M /simutrans/trunk/src/simutrans/descriptor/image.h
+   M /simutrans/trunk/src/simutrans/descriptor/reader/image_reader.cc
+   M /simutrans/trunk/src/simutrans/descriptor/writer/image_writer.cc
+   M /simutrans/trunk/src/simutrans/display/simgraph.h
+   M /simutrans/trunk/src/simutrans/display/simgraph0.cc
+   M /simutrans/trunk/src/simutrans/display/simgraph16.cc
+   M /simutrans/trunk/src/simutrans/simcolor.h
+   M /simutrans/trunk/src/simutrans/simconst.h
+   M /simutrans/trunk/src/simutrans/simmesg.cc
+   M /simutrans/trunk/src/simutrans/sys/simsys.h
+
+(victor_18993) Patch 1 to prepare for 32 bit support
+------------------------------------------------------------------------
+r12425 | prissi | 2026-12-10 14:43:14 +0100 (ju. 10 de dic. de 2026) | 1 línea
+Rutas cambiadas:
+   A /simutrans/trunk/src/simutrans/display/simgraph_palette.h
+
+ADD missing palette file
+------------------------------------------------------------------------

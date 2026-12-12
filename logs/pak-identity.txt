@@ -1,0 +1,9 @@
+# pak identities 2026-12-12T07:31:19+01:00: sha256 over sorted 'size path' of every file
+run/pak (pak64; suites, server) f229ede248f90e0d files 943
+run-tcc/pak192.comic 82924a5ea47fb23c files 3993
+run-tcc/pak128.german-25c 9e0c7e4f1f5ed59a files 980
+run-tcc/pak128.german-25c-NK cd010189508254cc files 980
+run-cfg/pak128.german-b1201 2228a605fd03e81e files 980
+save srv.sve 2fdc17154064386a
+run-tcc/save/terrainA12scene.sve a588ebf4ebe51209
+run-tcc/save/coastworld.sve 5f9e976554dc06ea

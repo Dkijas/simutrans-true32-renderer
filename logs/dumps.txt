@@ -1,0 +1,115 @@
+== dumps 2026-12-12T06:44:16+01:00 exes: d-r12423 d-r12425 d-s2t
+exe d-r12423 sha256 e7bb259565140e0bb8d8309e19aff19681cb24b1cc836016fe534e2fcc916fd6
+exe d-r12425 sha256 26f78f7ec33b29c84c56218b4a2e2a8c002b9d077636736b94d3fbb674527285
+exe d-s2t sha256 bc24a8c97b6f82485cc3023f051db0b77defc2ab60231627b10bb1562e28b72b
+pak pak128.german-25c-NK identity cd010189508254ccb2d92b4fc338b86d02110c5a3f4f8baa9c3ddf55e050afce
+  dump d-r12423 pak128.german-25c-NK rc=0 size 236505998 sha256 3109889443881139
+  dump d-r12425 pak128.german-25c-NK rc=0 size 236505998 sha256 3109889443881139
+  dump d-s2t pak128.german-25c-NK rc=0 size 236505998 sha256 3109889443881139
+pak pak128.german-25c-LA identity 7c91b8ccec279287f174c7e9bf9340083523aabd075653bd7b37c54045366aac
+  dump d-r12423 pak128.german-25c-LA rc=0 size 236505998 sha256 58237b69001ec1eb
+  dump d-r12425 pak128.german-25c-LA rc=0 size 236505998 sha256 73a82d6697b24e0b
+  dump d-s2t pak128.german-25c-LA rc=0 size 236505998 sha256 73a82d6697b24e0b
+pak pak128.german-25c-AM identity 9e0c7e4f1f5ed59ad5177f074a4c932c9e98bc6beb422a9982ba855ad92c3b2d
+  dump d-r12423 pak128.german-25c-AM rc=0 size 236505998 sha256 2603c351b547792f
+  dump d-r12425 pak128.german-25c-AM rc=0 size 236505998 sha256 2db07e937892504e
+  dump d-s2t pak128.german-25c-AM rc=0 size 236505998 sha256 2db07e937892504e
+pak pak128.german-25c-TA identity eb5a20a06d79022d9b52bdef827123684be78bdde72c84fe1586b27e0d4e8308
+  dump d-r12423 pak128.german-25c-TA rc=0 size 236510678 sha256 232505e8eee25c00
+  dump d-r12425 pak128.german-25c-TA rc=0 size 236510678 sha256 4157854fe85b8564
+  dump d-s2t pak128.german-25c-TA rc=0 size 236510678 sha256 4157854fe85b8564
+pak pak64.german identity 6ec5dace76a2b6049ad314ecda0907a599f23a6207804bbb3dc5dfda79d82e2b
+  dump d-r12423 pak64.german rc=0 size 8686355 sha256 7590216fe560f165
+  dump d-r12425 pak64.german rc=0 size 8686355 sha256 43c43eb632c25aae
+  dump d-s2t pak64.german rc=0 size 8686355 sha256 43c43eb632c25aae
+pak pak128.german-25c identity 9e0c7e4f1f5ed59ad5177f074a4c932c9e98bc6beb422a9982ba855ad92c3b2d
+  dump d-r12423 pak128.german-25c rc=0 size 236505998 sha256 bc1131f73696d769
+  dump d-r12425 pak128.german-25c rc=0 size 236505998 sha256 bc1131f73696d769
+  dump d-s2t pak128.german-25c rc=0 size 236505998 sha256 bc1131f73696d769
+pak pak128.german-25c-NK1 identity a5903325f9f0835160495f9e4479c4b2b22d24503a79f8d2feb5a6c25f84cfb8
+  dump d-r12423 pak128.german-25c-NK1 rc=0 size 236505998 sha256 bc1131f73696d769
+  dump d-r12425 pak128.german-25c-NK1 rc=0 size 236505998 sha256 bc1131f73696d769
+  dump d-s2t pak128.german-25c-NK1 rc=0 size 236505998 sha256 bc1131f73696d769
+pak pak128.german-25c-LA1 identity e7e25baa3c35aa2b10f8b06109468bccaa48cb536f1ff0d5e729f939687d6393
+  dump d-r12423 pak128.german-25c-LA1 rc=0 size 236505998 sha256 32b1b9e4430b57dd
+  dump d-r12425 pak128.german-25c-LA1 rc=0 size 236505998 sha256 32b1b9e4430b57dd
+  dump d-s2t pak128.german-25c-LA1 rc=0 size 236505998 sha256 32b1b9e4430b57dd
+pak pak128.german-25c-TK identity e0cec75524106e2e2074f1d6282bada08af4b28ce5475a1fe7497d2c40a3eeb9
+  dump d-r12423 pak128.german-25c-TK rc=0 size 236505998 sha256 ac79440bcd3b7eee
+  dump d-r12425 pak128.german-25c-TK rc=0 size 236505998 sha256 0468d6a1a8d55a5b
+  dump d-s2t pak128.german-25c-TK rc=0 size 236505998 sha256 0468d6a1a8d55a5b
+pak pak128.german-25c-TK1 identity bda52e5525b129e6ab5073862abd16337d83e6d56045c51a390c3e1a1fc7e53a
+  dump d-r12423 pak128.german-25c-TK1 rc=0 size 236505998 sha256 4c74133b4b055d40
+  dump d-r12425 pak128.german-25c-TK1 rc=0 size 236505998 sha256 4c74133b4b055d40
+  dump d-s2t pak128.german-25c-TK1 rc=0 size 236505998 sha256 4c74133b4b055d40
+pak pak128.german-25c-TW identity cf02d2b572392540a4333c96deda79bba4099b0bc3a398dcc60f95beea0ff5d3
+  dump d-r12423 pak128.german-25c-TW rc=0 size 236505998 sha256 56898d6ea1a5fdee
+  dump d-r12425 pak128.german-25c-TW rc=0 size 236505998 sha256 56898d6ea1a5fdee
+  dump d-s2t pak128.german-25c-TW rc=0 size 236505998 sha256 56898d6ea1a5fdee
+pak pak128.german-25c-LB identity c50d5d4d0550da32ade934a559e3d10c07beef07994181434772808bfd7b202b
+  dump d-r12423 pak128.german-25c-LB rc=0 size 236505998 sha256 32b1b9e4430b57dd
+  dump d-r12425 pak128.german-25c-LB rc=0 size 236505998 sha256 32b1b9e4430b57dd
+  dump d-s2t pak128.german-25c-LB rc=0 size 236505998 sha256 32b1b9e4430b57dd
+pak pak48.Excentrique identity e60b76926a9e5892e3a52ed3a0fcce1d0a3942b1d7768c8f0a0b45f9739b2ff9
+  dump d-r12423 pak48.Excentrique rc=0 size 4591623 sha256 fdec6254d6f7d2b8
+  dump d-r12425 pak48.Excentrique rc=0 size 4591623 sha256 52e30b25b2123be9
+  dump d-s2t pak48.Excentrique rc=0 size 4591623 sha256 52e30b25b2123be9
+DUMPS_DONE 2026-12-12T06:47:55+01:00
+== dumps 2026-12-12T06:59:02+01:00 exes: d-old-X32
+exe d-old-X32 sha256 49e237535803b75c4bd35b8cc15c9ff59b5d882c5c23000f2e0b4d67705184bb
+pak pak128.german-25c-NK identity cd010189508254ccb2d92b4fc338b86d02110c5a3f4f8baa9c3ddf55e050afce
+  dump d-old-X32 pak128.german-25c-NK rc=0 size 236505998 sha256 3109889443881139
+pak pak128.german-25c-LA identity 7c91b8ccec279287f174c7e9bf9340083523aabd075653bd7b37c54045366aac
+  dump d-old-X32 pak128.german-25c-LA rc=0 size 236505998 sha256 58237b69001ec1eb
+pak pak128.german-25c-AM identity 9e0c7e4f1f5ed59ad5177f074a4c932c9e98bc6beb422a9982ba855ad92c3b2d
+  dump d-old-X32 pak128.german-25c-AM rc=0 size 236505998 sha256 2603c351b547792f
+pak pak128.german-25c-TA identity eb5a20a06d79022d9b52bdef827123684be78bdde72c84fe1586b27e0d4e8308
+  dump d-old-X32 pak128.german-25c-TA rc=0 size 236510678 sha256 232505e8eee25c00
+pak pak64.german identity 6ec5dace76a2b6049ad314ecda0907a599f23a6207804bbb3dc5dfda79d82e2b
+  dump d-old-X32 pak64.german rc=0 size 8686355 sha256 7590216fe560f165
+pak pak128.german-25c identity 9e0c7e4f1f5ed59ad5177f074a4c932c9e98bc6beb422a9982ba855ad92c3b2d
+  dump d-old-X32 pak128.german-25c rc=0 size 236505998 sha256 bc1131f73696d769
+pak pak128.german-25c-NK1 identity a5903325f9f0835160495f9e4479c4b2b22d24503a79f8d2feb5a6c25f84cfb8
+  dump d-old-X32 pak128.german-25c-NK1 rc=0 size 236505998 sha256 bc1131f73696d769
+pak pak128.german-25c-LA1 identity e7e25baa3c35aa2b10f8b06109468bccaa48cb536f1ff0d5e729f939687d6393
+  dump d-old-X32 pak128.german-25c-LA1 rc=0 size 236505998 sha256 32b1b9e4430b57dd
+pak pak128.german-25c-TK identity e0cec75524106e2e2074f1d6282bada08af4b28ce5475a1fe7497d2c40a3eeb9
+  dump d-old-X32 pak128.german-25c-TK rc=0 size 236505998 sha256 ac79440bcd3b7eee
+pak pak128.german-25c-TK1 identity bda52e5525b129e6ab5073862abd16337d83e6d56045c51a390c3e1a1fc7e53a
+  dump d-old-X32 pak128.german-25c-TK1 rc=0 size 236505998 sha256 4c74133b4b055d40
+pak pak128.german-25c-TW identity cf02d2b572392540a4333c96deda79bba4099b0bc3a398dcc60f95beea0ff5d3
+  dump d-old-X32 pak128.german-25c-TW rc=0 size 236505998 sha256 56898d6ea1a5fdee
+pak pak128.german-25c-LB identity c50d5d4d0550da32ade934a559e3d10c07beef07994181434772808bfd7b202b
+  dump d-old-X32 pak128.german-25c-LB rc=0 size 236505998 sha256 32b1b9e4430b57dd
+pak pak48.Excentrique identity e60b76926a9e5892e3a52ed3a0fcce1d0a3942b1d7768c8f0a0b45f9739b2ff9
+  dump d-old-X32 pak48.Excentrique rc=0 size 4591623 sha256 fdec6254d6f7d2b8
+DUMPS_DONE 2026-12-12T07:00:10+01:00
+== dumps 2026-12-12T07:10:55+01:00 exes: d-x3rb-X32
+exe d-x3rb-X32 sha256 910967980a8ac1e6a309abdf5d19082bf3e4fd4d51bba9dbfc69d2810a718f9f
+pak pak128.german-25c-NK identity cd010189508254ccb2d92b4fc338b86d02110c5a3f4f8baa9c3ddf55e050afce
+  dump d-x3rb-X32 pak128.german-25c-NK rc=0 size 236505998 sha256 3109889443881139
+pak pak128.german-25c-LA identity 7c91b8ccec279287f174c7e9bf9340083523aabd075653bd7b37c54045366aac
+  dump d-x3rb-X32 pak128.german-25c-LA rc=0 size 236505998 sha256 73a82d6697b24e0b
+pak pak128.german-25c-AM identity 9e0c7e4f1f5ed59ad5177f074a4c932c9e98bc6beb422a9982ba855ad92c3b2d
+  dump d-x3rb-X32 pak128.german-25c-AM rc=0 size 236505998 sha256 2db07e937892504e
+pak pak128.german-25c-TA identity eb5a20a06d79022d9b52bdef827123684be78bdde72c84fe1586b27e0d4e8308
+  dump d-x3rb-X32 pak128.german-25c-TA rc=0 size 236510678 sha256 4157854fe85b8564
+pak pak64.german identity 6ec5dace76a2b6049ad314ecda0907a599f23a6207804bbb3dc5dfda79d82e2b
+  dump d-x3rb-X32 pak64.german rc=0 size 8686355 sha256 43c43eb632c25aae
+pak pak128.german-25c identity 9e0c7e4f1f5ed59ad5177f074a4c932c9e98bc6beb422a9982ba855ad92c3b2d
+  dump d-x3rb-X32 pak128.german-25c rc=0 size 236505998 sha256 bc1131f73696d769
+pak pak128.german-25c-NK1 identity a5903325f9f0835160495f9e4479c4b2b22d24503a79f8d2feb5a6c25f84cfb8
+  dump d-x3rb-X32 pak128.german-25c-NK1 rc=0 size 236505998 sha256 bc1131f73696d769
+pak pak128.german-25c-LA1 identity e7e25baa3c35aa2b10f8b06109468bccaa48cb536f1ff0d5e729f939687d6393
+  dump d-x3rb-X32 pak128.german-25c-LA1 rc=0 size 236505998 sha256 32b1b9e4430b57dd
+pak pak128.german-25c-TK identity e0cec75524106e2e2074f1d6282bada08af4b28ce5475a1fe7497d2c40a3eeb9
+  dump d-x3rb-X32 pak128.german-25c-TK rc=0 size 236505998 sha256 0468d6a1a8d55a5b
+pak pak128.german-25c-TK1 identity bda52e5525b129e6ab5073862abd16337d83e6d56045c51a390c3e1a1fc7e53a
+  dump d-x3rb-X32 pak128.german-25c-TK1 rc=0 size 236505998 sha256 4c74133b4b055d40
+pak pak128.german-25c-TW identity cf02d2b572392540a4333c96deda79bba4099b0bc3a398dcc60f95beea0ff5d3
+  dump d-x3rb-X32 pak128.german-25c-TW rc=0 size 236505998 sha256 56898d6ea1a5fdee
+pak pak128.german-25c-LB identity c50d5d4d0550da32ade934a559e3d10c07beef07994181434772808bfd7b202b
+  dump d-x3rb-X32 pak128.german-25c-LB rc=0 size 236505998 sha256 32b1b9e4430b57dd
+pak pak48.Excentrique identity e60b76926a9e5892e3a52ed3a0fcce1d0a3942b1d7768c8f0a0b45f9739b2ff9
+  dump d-x3rb-X32 pak48.Excentrique rc=0 size 4591623 sha256 52e30b25b2123be9
+DUMPS_DONE 2026-12-12T07:11:55+01:00

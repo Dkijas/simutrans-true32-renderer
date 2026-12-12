@@ -1,0 +1,12 @@
+== cfgtest 2026-12-12T07:04:32+01:00 C=x3rb-X32-s3 D=old-X32-s3 beta zip bd8c8830a6cbae29
+C1: rc=0 errors "errors": [] "images_with_night_plane": 87 "xr32_slots": 50940  slot_symbols 
+C2: rc=0 errors "errors": [] "images_with_night_plane": 0 "xr32_slots": 0  slot_symbols 
+C3: rc=0 errors "errors": [] "images_with_night_plane": 0 "xr32_slots": 0  slot_symbols 
+C4: rc=0 errors "errors": [] "images_with_night_plane": 0 "xr32_slots": 0  slot_symbols 
+C5: rc=0 errors "errors": [] "images_with_night_plane": 87 "xr32_slots": 50940  slot_symbols 
+-- night check (wieslet_check.py, arch-01's, read only) on C1 and C5
+  C1: TOTAL images 87; compared pixels 377842; run pixels (level 0 != D, excluded) 0; E4 differing 0 (max channel diff 0); legacy night differs from level 4 on 353954 pixels VERDICT E0 PASS, E4 PASS 
+  C5: TOTAL images 87; compared pixels 377842; run pixels (level 0 != D, excluded) 0; E4 differing 0 (max channel diff 0); legacy night differs from level 4 on 353954 pixels VERDICT E0 PASS, E4 PASS 
+  CONTROL (C1, night plane := day plane): VERDICT E0 PASS, E4 FAIL
+-- C1 vs C5 night dumps byte for byte: 0 files differ of 349
+CFGTEST_DONE 2026-12-12T07:30:55+01:00

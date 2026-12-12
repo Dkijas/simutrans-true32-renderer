@@ -1,0 +1,5 @@
+== nospecial 2026-12-12T06:51:03+01:00 tree s2/tip-frozen=8de5f13 test sha256 fe911620c0f72c7e rgbtab lines 35 mutant edits 1
+  s2: cases 16777216; nospecial=true vs r12424 word: 0 differ; CONTROL nospecial=false: 31 differ (31 of them special colours, 31 in rgbtab)
+  s2 rc=0
+  mut: cases 16777216; nospecial=true vs r12424 word: 31 differ; CONTROL nospecial=false: 31 differ (31 of them special colours, 31 in rgbtab)
+  mut rc=1

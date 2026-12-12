@@ -1,0 +1,5 @@
+== roundtrip 2026-12-12T06:19:54+01:00 tree wt-stage2 8de5f13
+CANDIDATE: 65536 values; renderer round trip wrong: simgraph0 0, simgraph16 0; protocol round trip wrong: simgraph0 0, simgraph16 0
+rc=0
+MUTANT: 65536 values; renderer round trip wrong: simgraph0 32768, simgraph16 0; protocol round trip wrong: simgraph0 32768, simgraph16 0
+rc=1

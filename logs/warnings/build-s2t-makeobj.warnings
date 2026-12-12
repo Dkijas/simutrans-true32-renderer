@@ -1,0 +1,3 @@
+src/simutrans/descriptor/image.h: warning: unused parameter 'pix' [-Wunused-parameter]
+src/simutrans/descriptor/writer/obj_writer.cc: warning: format '%lu' expects argument of type 'long unsigned int', but argument 2 has type 'size_t' {aka 'long long unsigned int'} [-Wformat=]
+src/simutrans/utils/simstring.cc: warning: 'char* strncpy(char*, const char*, size_t)' specified bound depends on the length of the source argument [-Wstringop-truncation]

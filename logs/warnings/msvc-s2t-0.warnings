@@ -1,0 +1,24 @@
+﻿dataobj\tabfile.cc: warning C4267: '+=': conversión de 'size_t' a 'int'; posible pérdida de datos
+dataobj\tabfile.cc: warning C4267: '=': conversión de 'size_t' a 'int'; posible pérdida de datos
+dataobj\tabfile.cc: warning C4267: 'argumento': conversión de 'size_t' a 'int'; posible pérdida de datos
+dataobj\tabfile.cc: warning C4267: 'inicializando': conversión de 'size_t' a 'const int'; posible pérdida de datos
+dataobj\tabfile.cc: warning C4267: 'inicializando': conversión de 'size_t' a 'int'; posible pérdida de datos
+descriptor\../tpl/freelist_tpl.h: warning C4267: '=': conversión de 'size_t' a 'char'; posible pérdida de datos
+display\../dataobj/loadsave.h: warning C4267: 'return': conversión de 'size_t' a 'unsigned int'; posible pérdida de datos
+gui\components\../../utils/cbuffer.h: warning C4267: 'return': conversión de 'size_t' a 'int'; posible pérdida de datos
+gui\components\gui_container.h: warning C4267: 'argumento': conversión de 'size_t' a 'uint'; posible pérdida de datos
+gui\components\gui_textinput.h: warning C4267: 'argumento': conversión de 'size_t' a 'const int'; posible pérdida de datos
+gui\components\gui_textinput.h: warning C4267: 'return': conversión de 'size_t' a 'scr_coord_val'; posible pérdida de datos
+network\../utils/cbuffer.h: warning C4267: 'return': conversión de 'size_t' a 'int'; posible pérdida de datos
+simmesg.cc: warning C4244: 'argumento': conversión de 'uint16' a 'palette_index_t'; posible pérdida de datos
+sys\../gui/components/gui_textinput.h: warning C4267: 'argumento': conversión de 'size_t' a 'const int'; posible pérdida de datos
+sys\../gui/components/gui_textinput.h: warning C4267: 'return': conversión de 'size_t' a 'scr_coord_val'; posible pérdida de datos
+sys\simsys_w.cc: warning C4244: '=': conversión de 'WPARAM' a 'unsigned long'; posible pérdida de datos
+sys\simsys_w.cc: warning C4244: 'inicializando': conversión de 'LPARAM' a 'sint16'; posible pérdida de datos
+sys\simsys_w.cc: warning C4244: 'return': conversión de 'long' a 'sint16'; posible pérdida de datos
+sys\simsys_w.cc: warning C4267: 'argumento': conversión de 'size_t' a 'const int'; posible pérdida de datos
+sys\simsys_w.cc: warning C4267: 'argumento': conversión de 'size_t' a 'DWORD'; posible pérdida de datos
+sys\simsys_w.cc: warning C4267: 'argumento': conversión de 'size_t' a 'int'; posible pérdida de datos
+sys\simsys_w.cc: warning C4305: '=': truncamiento de 'sim_keycode_t' a 'sint16'
+sys\simsys_w.cc: warning C4309: '=': truncamiento de valor constante
+world\../dataobj/loadsave.h: warning C4267: 'return': conversión de 'size_t' a 'unsigned int'; posible pérdida de datos

@@ -1,0 +1,5 @@
+7a8416deee93c733be71c979537b8e3f54963187714f29577b029fe6c9508f89  S2-1-simgraph0-full-colour-palette.diff  bytes=3918 lines=106
+c8615af86b334a82e8bf82616f89e52249c8a5b65fb09fb8221f22cde70b6722  S2-2-nospecial-flag.diff  bytes=2787 lines=71
+17f1fe854e56876960252328bc1d79ec5bff89a2ff82d7a6211483cc6e4079e8  S2-3-drop-get_system_color-RGB555-guard.diff  bytes=2956 lines=110
+8cc1438bd62ee23e526af39e93940988d53fa02f5f8d79bc70894fc5b54f5d0b  S2-4-simmesg-colour-through-gfx.diff  bytes=2223 lines=39
+37c6704fec344615866a7e89880d79a9018b4650e91b15363ced9b038507bbbc  S2-5-gameinfo-without-if-constexpr.diff  bytes=1267 lines=33

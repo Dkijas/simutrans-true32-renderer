@@ -1,0 +1,17 @@
+code tokens compared 85835
+files 25, token streams differing 0 -> PASS
+candidate rc=0
+DIFF CMakeLists.txt -> CMakeLists.txt at token 1307: ['if', '(', 'SIMUTRANS_TRUE32', ')'] vs ['if_mutant', '(', 'SIMUTRANS_TRUE32', ')']
+code tokens compared 85835
+files 25, token streams differing 1 -> FAIL
+mutant(first file) rc=1
+DIFF src/simutrans/display/stlab_xr32_hook.cci -> src/simutrans/display/xr32_image_renderer.cci at token 5570: ['const', 'STORED_PIXVAL', '*', 'sea_data'] vs ['const_mutant', 'STORED_PIXVAL', '*', 'sea_data']
+code tokens compared 85835
+files 25, token streams differing 1 -> FAIL
+mutant(renderer .cci, mid-file) rc=1
+== R1 replayed as e9423b9 on 6afe774 (A1 fixed) 2026-12-12T06:46:50+01:00
+code tokens compared 85835
+files 25, token streams differing 0 -> PASS
+candidate rc=0
+files 25, token streams differing 1 -> FAIL
+mutant rc=1

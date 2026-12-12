@@ -1,0 +1,140 @@
+== ident16 2026-12-12T07:11:50+01:00 gdbgate 151f3a279f591173
+  run base-sdl3 px40scene: rc=124 frames 0 errors 
+-- first attempt aborted: base-sdl3 px40scene rc=124, 0 frames (paks missing: cp -al of a junction failed and the script went on)
+== ident16 2026-12-12T07:34:05+01:00 gdbgate 151f3a279f591173
+  run base-sdl3 px40scene: rc=0 frames 16 errors "errors": []
+  run base-sdl3b px40scene: rc=0 frames 16 errors "errors": []
+  run s2t-sdl3 px40scene: rc=0 frames 16 errors "errors": []
+  run base-sdl2 px40scene: rc=0 frames 16 errors "errors": []
+  run s2t-sdl2 px40scene: rc=0 frames 16 errors "errors": []
+  run old-X16-s3 px40scene: rc=0 frames 16 errors "errors": []
+  run x3rb-X16-s3 px40scene: rc=0 frames 16 errors "errors": []
+  STABLE base-sdl3 on px40scene: 8 of 8
+  STABLE base-sdl3b on px40scene: 8 of 8
+  STABLE s2t-sdl3 on px40scene: 8 of 8
+  STABLE base-sdl2 on px40scene: 8 of 8
+  STABLE s2t-sdl2 on px40scene: 8 of 8
+  STABLE old-X16-s3 on px40scene: 8 of 8
+  STABLE x3rb-X16-s3 on px40scene: 8 of 8
+  COMPARE base-sdl3b vs base-sdl3 on px40scene: 16 of 16 frames identical
+  COMPARE s2t-sdl3 vs base-sdl3 on px40scene: 16 of 16 frames identical
+  COMPARE s2t-sdl2 vs base-sdl2 on px40scene: 16 of 16 frames identical
+  COMPARE x3rb-X16-s3 vs old-X16-s3 on px40scene: 0 of 16 frames identical; differ: z0-l0a.raw z0-l0b.raw z0-l4a.raw z0-l4b.raw z10-l0a.raw z10-l0b.raw z10-l4a.raw z10-l4b.raw z13-l0a.raw z13-l0b.raw z13-l4a.raw z13-l4b.raw z7-l0a.raw z7-l0b.raw z7-l4a.raw z7-l4b.raw
+  COMPARE x3rb-X16-s3 vs base-sdl3 on px40scene: 12 of 16 frames identical; differ: z10-l0a.raw z10-l0b.raw z10-l4a.raw z10-l4b.raw
+  run base-sdl3 tpyr: rc=0 frames 16 errors "errors": []
+  run base-sdl3b tpyr: rc=0 frames 16 errors "errors": []
+  run s2t-sdl3 tpyr: rc=0 frames 16 errors "errors": []
+  run base-sdl2 tpyr: rc=0 frames 16 errors "errors": []
+  run s2t-sdl2 tpyr: rc=0 frames 16 errors "errors": []
+  run old-X16-s3 tpyr: rc=0 frames 16 errors "errors": []
+  run x3rb-X16-s3 tpyr: rc=0 frames 16 errors "errors": []
+  STABLE base-sdl3 on tpyr: 8 of 8
+  STABLE base-sdl3b on tpyr: 8 of 8
+  STABLE s2t-sdl3 on tpyr: 8 of 8
+  STABLE base-sdl2 on tpyr: 8 of 8
+  STABLE s2t-sdl2 on tpyr: 8 of 8
+  STABLE old-X16-s3 on tpyr: 8 of 8
+  STABLE x3rb-X16-s3 on tpyr: 8 of 8
+  COMPARE base-sdl3b vs base-sdl3 on tpyr: 16 of 16 frames identical
+  COMPARE s2t-sdl3 vs base-sdl3 on tpyr: 16 of 16 frames identical
+  COMPARE s2t-sdl2 vs base-sdl2 on tpyr: 16 of 16 frames identical
+  COMPARE x3rb-X16-s3 vs old-X16-s3 on tpyr: 16 of 16 frames identical
+  COMPARE x3rb-X16-s3 vs base-sdl3 on tpyr: 8 of 16 frames identical; differ: z10-l0a.raw z10-l0b.raw z10-l4a.raw z10-l4b.raw z13-l0a.raw z13-l0b.raw z13-l4a.raw z13-l4b.raw
+  run base-sdl3 tflat: rc=0 frames 16 errors "errors": []
+  run base-sdl3b tflat: rc=0 frames 16 errors "errors": []
+  run s2t-sdl3 tflat: rc=0 frames 16 errors "errors": []
+  run base-sdl2 tflat: rc=0 frames 16 errors "errors": []
+  run s2t-sdl2 tflat: rc=0 frames 16 errors "errors": []
+  run old-X16-s3 tflat: rc=0 frames 16 errors "errors": []
+  run x3rb-X16-s3 tflat: rc=0 frames 16 errors "errors": []
+  STABLE base-sdl3 on tflat: 8 of 8
+  STABLE base-sdl3b on tflat: 8 of 8
+  STABLE s2t-sdl3 on tflat: 8 of 8
+  STABLE base-sdl2 on tflat: 8 of 8
+  STABLE s2t-sdl2 on tflat: 8 of 8
+  STABLE old-X16-s3 on tflat: 8 of 8
+  STABLE x3rb-X16-s3 on tflat: 8 of 8
+  COMPARE base-sdl3b vs base-sdl3 on tflat: 16 of 16 frames identical
+  COMPARE s2t-sdl3 vs base-sdl3 on tflat: 16 of 16 frames identical
+  COMPARE s2t-sdl2 vs base-sdl2 on tflat: 16 of 16 frames identical
+  COMPARE x3rb-X16-s3 vs old-X16-s3 on tflat: 0 of 16 frames identical; differ: z0-l0a.raw z0-l0b.raw z0-l4a.raw z0-l4b.raw z10-l0a.raw z10-l0b.raw z10-l4a.raw z10-l4b.raw z13-l0a.raw z13-l0b.raw z13-l4a.raw z13-l4b.raw z7-l0a.raw z7-l0b.raw z7-l4a.raw z7-l4b.raw
+  COMPARE x3rb-X16-s3 vs base-sdl3 on tflat: 0 of 16 frames identical; differ: z0-l0a.raw z0-l0b.raw z0-l4a.raw z0-l4b.raw z10-l0a.raw z10-l0b.raw z10-l4a.raw z10-l4b.raw z13-l0a.raw z13-l0b.raw z13-l4a.raw z13-l4b.raw z7-l0a.raw z7-l0b.raw z7-l4a.raw z7-l4b.raw
+IDENT16_DONE 2026-12-12T07:41:04+01:00
+== ident16b 2026-12-12T07:41:06+01:00: separating the XR32 change from the upstream r12423 -> r12425 change
+  run r12423-sdl3 px40scene: rc=0 frames 16 errors "errors": []
+  STABLE r12423-sdl3 on px40scene: 8 of 8
+  COMPARE x3rb-X16-s3 vs s2t-sdl3 on px40scene: 12 of 16 frames identical; differ: z10-l0a.raw z10-l0b.raw z10-l4a.raw z10-l4b.raw 
+  COMPARE old-X16-s3 vs r12423-sdl3 on px40scene: 12 of 16 frames identical; differ: z10-l0a.raw z10-l0b.raw z10-l4a.raw z10-l4b.raw 
+  COMPARE r12423-sdl3 vs base-sdl3 on px40scene: 0 of 16 frames identical; differ: z0-l0a.raw z0-l0b.raw z0-l4a.raw z0-l4b.raw z10-l0a.raw z10-l0b.raw z10-l4a.raw z10-l4b.raw z13-l0a.raw z13-l0b.raw z13-l4a.raw z13-l4b.raw z7-l0a.raw z7-l0b.raw z7-l4a.raw z7-l4b.raw 
+  SAME FRAME SET: XR32 differs from its base on the same frames before and after the rebase
+  C16-vs-D16 frames not explained by the upstream change: none
+  run r12423-sdl3 tpyr: rc=0 frames 16 errors "errors": []
+  STABLE r12423-sdl3 on tpyr: 8 of 8
+  COMPARE x3rb-X16-s3 vs s2t-sdl3 on tpyr: 8 of 16 frames identical; differ: z10-l0a.raw z10-l0b.raw z10-l4a.raw z10-l4b.raw z13-l0a.raw z13-l0b.raw z13-l4a.raw z13-l4b.raw 
+  COMPARE old-X16-s3 vs r12423-sdl3 on tpyr: 8 of 16 frames identical; differ: z10-l0a.raw z10-l0b.raw z10-l4a.raw z10-l4b.raw z13-l0a.raw z13-l0b.raw z13-l4a.raw z13-l4b.raw 
+  COMPARE r12423-sdl3 vs base-sdl3 on tpyr: 16 of 16 frames identical
+  SAME FRAME SET: XR32 differs from its base on the same frames before and after the rebase
+  C16-vs-D16 frames not explained by the upstream change: none
+  run r12423-sdl3 tflat: rc=0 frames 16 errors "errors": []
+  STABLE r12423-sdl3 on tflat: 8 of 8
+  COMPARE x3rb-X16-s3 vs s2t-sdl3 on tflat: 0 of 16 frames identical; differ: z0-l0a.raw z0-l0b.raw z0-l4a.raw z0-l4b.raw z10-l0a.raw z10-l0b.raw z10-l4a.raw z10-l4b.raw z13-l0a.raw z13-l0b.raw z13-l4a.raw z13-l4b.raw z7-l0a.raw z7-l0b.raw z7-l4a.raw z7-l4b.raw 
+  COMPARE old-X16-s3 vs r12423-sdl3 on tflat: 0 of 16 frames identical; differ: z0-l0a.raw z0-l0b.raw z0-l4a.raw z0-l4b.raw z10-l0a.raw z10-l0b.raw z10-l4a.raw z10-l4b.raw z13-l0a.raw z13-l0b.raw z13-l4a.raw z13-l4b.raw z7-l0a.raw z7-l0b.raw z7-l4a.raw z7-l4b.raw 
+  COMPARE r12423-sdl3 vs base-sdl3 on tflat: 0 of 16 frames identical; differ: z0-l0a.raw z0-l0b.raw z0-l4a.raw z0-l4b.raw z10-l0a.raw z10-l0b.raw z10-l4a.raw z10-l4b.raw z13-l0a.raw z13-l0b.raw z13-l4a.raw z13-l4b.raw z7-l0a.raw z7-l0b.raw z7-l4a.raw z7-l4b.raw 
+  SAME FRAME SET: XR32 differs from its base on the same frames before and after the rebase
+  C16-vs-D16 frames not explained by the upstream change: none
+IDENT16B_DONE 2026-12-12T07:42:25+01:00
+== ident16c 2026-12-12T07:42:32+01:00: repeat runs on tflat
+  run x3rb-X16-s3 tflat #1: rc=0 frames 16
+  run old-X16-s3 tflat #1: rc=0 frames 16
+  run s2t-sdl3 tflat #1: rc=0 frames 16
+  run x3rb-X16-s3 tflat #2: rc=0 frames 16
+  run old-X16-s3 tflat #2: rc=0 frames 16
+  run s2t-sdl3 tflat #2: rc=0 frames 16
+  run x3rb-X16-s3 tflat #3: rc=0 frames 16
+  run old-X16-s3 tflat #3: rc=0 frames 16
+  run s2t-sdl3 tflat #3: rc=0 frames 16
+-- status-bar digit region (x 140..155, y 785..796) hash of z7-l0a, per run (tflat)
+  i16-base-sdl2-tflat          e3b0c442
+  i16-base-sdl3-tflat          88dbb964
+  i16-base-sdl3b-tflat         88dbb964
+  i16-old-X16-s3-tflat         88dbb964
+  i16-r12423-sdl3-tflat        6586498f
+  i16-s2t-sdl2-tflat           e3b0c442
+  i16-s2t-sdl3-tflat           88dbb964
+  i16-x3rb-X16-s3-tflat        6586498f
+  i16r-old-X16-s3-tflat-1      6586498f
+  i16r-old-X16-s3-tflat-2      88dbb964
+  i16r-old-X16-s3-tflat-3      88dbb964
+  i16r-s2t-sdl3-tflat-1        88dbb964
+  i16r-s2t-sdl3-tflat-2        88dbb964
+  i16r-s2t-sdl3-tflat-3        6586498f
+  i16r-x3rb-X16-s3-tflat-1     6586498f
+  i16r-x3rb-X16-s3-tflat-2     88dbb964
+  i16r-x3rb-X16-s3-tflat-3     6586498f
+-- comparisons with rows 784..799 masked
+  base-sdl3b  vs base-sdl3   on px40scene: unmasked 16/16, masked 16/16  [A/A]
+  s2t-sdl3    vs base-sdl3   on px40scene: unmasked 16/16, masked 16/16
+  x3rb-X16-s3 vs old-X16-s3  on px40scene: unmasked  0/16, masked  0/16; masked differences (px): z0-l0a:32 z0-l0b:32 z0-l4a:164 z0-l4b:164 z10-l0a:98 z10-l0b:98 z10-l4a:87 z10-l4b:87 z13-l0a:179 z13-l0b:179 z13-l4a:72 z13-l4b:72 z7-l0a:144 z7-l0b:144 z7-l4a:188 z7-l4b:188  [C16 vs D16]
+  x3rb-X16-s3 vs s2t-sdl3    on px40scene: unmasked 12/16, masked 12/16; masked differences (px): z10-l0a:445494 z10-l0b:445494 z10-l4a:445494 z10-l4b:445494  [C16 vs B]
+  old-X16-s3  vs r12423-sdl3 on px40scene: unmasked 12/16, masked 12/16; masked differences (px): z10-l0a:445494 z10-l0b:445494 z10-l4a:445494 z10-l4b:445494  [D16 vs A0]
+  r12423-sdl3 vs base-sdl3   on px40scene: unmasked  0/16, masked  0/16; masked differences (px): z0-l0a:32 z0-l0b:32 z0-l4a:164 z0-l4b:164 z10-l0a:242 z10-l0b:242 z10-l4a:231 z10-l4b:231 z13-l0a:179 z13-l0b:179 z13-l4a:72 z13-l4b:72 z7-l0a:144 z7-l0b:144 z7-l4a:188 z7-l4b:188  [A0 vs A: upstream]
+  base-sdl3b  vs base-sdl3   on tpyr     : unmasked 16/16, masked 16/16  [A/A]
+  s2t-sdl3    vs base-sdl3   on tpyr     : unmasked 16/16, masked 16/16
+  x3rb-X16-s3 vs old-X16-s3  on tpyr     : unmasked 16/16, masked 16/16  [C16 vs D16]
+  x3rb-X16-s3 vs s2t-sdl3    on tpyr     : unmasked  8/16, masked  8/16; masked differences (px): z10-l0a:100657 z10-l0b:100657 z10-l4a:100657 z10-l4b:100657 z13-l0a:697297 z13-l0b:697297 z13-l4a:697297 z13-l4b:697297  [C16 vs B]
+  old-X16-s3  vs r12423-sdl3 on tpyr     : unmasked  8/16, masked  8/16; masked differences (px): z10-l0a:100657 z10-l0b:100657 z10-l4a:100657 z10-l4b:100657 z13-l0a:697297 z13-l0b:697297 z13-l4a:697297 z13-l4b:697297  [D16 vs A0]
+  r12423-sdl3 vs base-sdl3   on tpyr     : unmasked 16/16, masked 16/16  [A0 vs A: upstream]
+  base-sdl3b  vs base-sdl3   on tflat    : unmasked 16/16, masked 16/16  [A/A]
+  s2t-sdl3    vs base-sdl3   on tflat    : unmasked 16/16, masked 16/16
+  x3rb-X16-s3 vs old-X16-s3  on tflat    : unmasked  0/16, masked 16/16  [C16 vs D16]
+  x3rb-X16-s3 vs s2t-sdl3    on tflat    : unmasked  0/16, masked 12/16; masked differences (px): z13-l0a:132702 z13-l0b:132702 z13-l4a:132695 z13-l4b:132695  [C16 vs B]
+  old-X16-s3  vs r12423-sdl3 on tflat    : unmasked  0/16, masked 12/16; masked differences (px): z13-l0a:132702 z13-l0b:132702 z13-l4a:132695 z13-l4b:132695  [D16 vs A0]
+  r12423-sdl3 vs base-sdl3   on tflat    : unmasked  0/16, masked 16/16  [A0 vs A: upstream]
+-- repeat runs on tflat against run #1 of the same exe (masked / unmasked)
+  x3rb-X16-s3 #2 vs #1: unmasked 0/16, masked 16/16
+  x3rb-X16-s3 #3 vs #1: unmasked 16/16, masked 16/16
+  old-X16-s3 #2 vs #1: unmasked 0/16, masked 16/16
+  old-X16-s3 #3 vs #1: unmasked 0/16, masked 16/16
+  s2t-sdl3 #2 vs #1: unmasked 16/16, masked 16/16
+  s2t-sdl3 #3 vs #1: unmasked 0/16, masked 16/16
+IDENT16C_DONE 2026-12-12T07:45:28+01:00

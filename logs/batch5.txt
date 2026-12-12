@@ -1,0 +1,26 @@
+== batch5 2026-12-12T06:59:13+01:00
+x3ba1-X32-s3 ref=498906942fc0dfe064f8e22b412ec3188d3a82a8 rc=2 NO EXECUTABLE ole32-edit=no
+    $LAB/_stlab-xr32-feedback-01/build/src-x3ba1-X32-s3/src/simutrans/display/simgraph32.cc:48:17: error: redefinition of 'rgb888_t display_day_lights [15]'
+x3b-X32-s3 ref=6afe774eeb50f9e948fb5ca19f97f8e6152257f1 tree=1c1178bc8a78 rc=0 warnings=26 size 20658753 sha256 27c7dbfebf15e53b4cf87d26716dd329e35ece8812aeb9064083d80153b3affe depth=32 backend=sdl3 backend_cache=sdl3 flags= rev=12425 dump=0 ole32-edit=no build_s=60
+x3b-makeobj ref=6afe774eeb50f9e948fb5ca19f97f8e6152257f1 tree=1c1178bc8a78 rc=0 warnings=18 size 1602704 sha256 91c51dc16bfaa2e00cbbb0095469499a02e0fd998ff612717657cba55f45d214 depth=16 backend=none backend_cache=none flags= rev=12425 dump=0 ole32-edit=no build_s=6
+x3rb-X32-s3 ref=5a6767c39802a6dae3c325ac07912cf65a1258ca tree=891989c73102 rc=0 warnings=26 size 20658185 sha256 025a41b149ae72c6bcada98a1e08d0b8a00cdb6d88ed784b8eb4467c3cad70ef depth=32 backend=sdl3 backend_cache=sdl3 flags= rev=12425 dump=0 ole32-edit=no build_s=60
+x3rb-X32-s2 ref=5a6767c39802a6dae3c325ac07912cf65a1258ca tree=891989c73102 rc=0 warnings=26 size 18185998 sha256 064de67367ed04da81ba6706e216482bb4c643e3509a495705ea1566be32b9ed depth=32 backend=sdl2 backend_cache=sdl2 flags= rev=12425 dump=0 ole32-edit=no build_s=63
+x3rb-X32-gdi ref=5a6767c39802a6dae3c325ac07912cf65a1258ca tree=891989c73102 rc=0 warnings=50 size 15239836 sha256 17cf6c7d6235b3088175a367c9f0f2022580928a0989457e6ac3fcfc307bfe40 depth=32 backend=gdi backend_cache=gdi flags= rev=12425 dump=0 ole32-edit=no build_s=61
+x3rb-X16-s3 ref=5a6767c39802a6dae3c325ac07912cf65a1258ca tree=891989c73102 rc=0 warnings=26 size 20508551 sha256 0c0c5c263c809f93cabc3613689c1f77dd4fc9532182099d3bb8a2f44107e482 depth=16 backend=sdl3 backend_cache=sdl3 flags= rev=12425 dump=0 ole32-edit=no build_s=60
+x3rb-none ref=5a6767c39802a6dae3c325ac07912cf65a1258ca tree=891989c73102 rc=0 warnings=285 size 11849553 sha256 c3523dbe257b8b977a8f81b842075609b9d381cc38c85d5361d8155c8989ca63 depth=16 backend=none backend_cache=none flags= rev=12425 dump=0 ole32-edit=no build_s=58
+x3rb-makeobj ref=5a6767c39802a6dae3c325ac07912cf65a1258ca tree=891989c73102 rc=0 warnings=18 size 1602915 sha256 e09f683b80a437cd80ae776ed74fd581fc74cdd779a6716a863e71c40a62ee0f depth=16 backend=none backend_cache=none flags= rev=12425 dump=0 ole32-edit=no build_s=6
+d-x3rb-X32 ref=5a6767c39802a6dae3c325ac07912cf65a1258ca tree=891989c73102 rc=0 warnings=26 size 20658914 sha256 910967980a8ac1e6a309abdf5d19082bf3e4fd4d51bba9dbfc69d2810a718f9f depth=32 backend=sdl3 backend_cache=sdl3 flags= rev=12425 dump=1 ole32-edit=no build_s=62
+-- warning sets: x3rb vs x3b (x3b file names mapped to the new ones)
+  x3rb-X32-s3 vs x3b-X32-s3: 22 unique, set diff 0
+  x3rb-makeobj vs x3b-makeobj: 3 unique, set diff 0
+-- warning sets: new XR32 vs published XR32 (different bases: r12425+stage2 vs r12423), old file names mapped
+  x3rb-X32-s3 vs old-X32-s3: 22 unique, set diff 0
+  x3rb-X32-s2 vs old-X32-s2: 22 unique, set diff 0
+  x3rb-X32-gdi vs old-X32-gdi: 42 unique, set diff 0
+  x3rb-X16-s3 vs old-X16-s3: 22 unique, set diff 0
+  x3rb-makeobj vs old-makeobj: 3 unique, set diff 0
+-- new XR32 16 bit / headless / makeobj vs stage-2 tip (same base)
+  x3rb-X16-s3 vs s2t-sdl3: set diff 0
+  x3rb-none vs s2t-none: set diff 0
+  x3rb-makeobj vs s2t-makeobj: set diff 0
+BATCH5_DONE 2026-12-12T07:10:35+01:00

@@ -1,0 +1,4 @@
+== simmesg.cc object identity, s2/c3 vs s2/c4, COLOUR_DEPTH=0, flags of build/s2c4-none/flags.make (g++ 16.1.0) 2026-12-12T06:37:07+01:00
+  -O3 (the build): objdump -d c3 aaf7b8215522d2fa c4 aaf7b8215522d2fa -> IDENTICAL
+  -O0 (control, sources differ): c3 69f28f849413859c c4 685e9a4382446697 -> DIFFERENT
+  => explains s2c3-none == s2c4-none (35794bdc): GCC proves the S2-4 expressions equal to r12425's at depth <= 16

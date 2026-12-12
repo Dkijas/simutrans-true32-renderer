@@ -1,0 +1,29 @@
+repeatability: base-sdl3 r1==r2 True, base-none r1==r2 True, st2-none r1==r2 True
+base-none-r1 vs graphical server: 4096 of 4096 minimap pixels differ (46 distinct colours on the wire; e.g. sent/expected 0x00a2->0x2280, 0x0061->0x08ae, 0x00a4->0x4381)
+st2-none-r1 vs graphical server: 7 of 4096 minimap pixels differ (46 distinct colours on the wire; e.g. sent/expected 0x0000->0x532d)
+== srv_batch 2026-12-12T06:35:56+01:00: s2c1-none s2c4-none s2t-none s2t-sdl3 base-none  (save srv.sve sha256 2fdc17154064386a)
+  s2c1-none-r1 rc=0 exe sha256 600cac34f1e128ef s2c1-none-r1.json: 4096 words, 46 distinct, max 0xffe8, server pid 27644 stopped
+  s2c1-none-r2 rc=0 exe sha256 600cac34f1e128ef s2c1-none-r2.json: 4096 words, 46 distinct, max 0xffe8, server pid 24328 stopped
+  s2c4-none-r1 rc=0 exe sha256 35794bdce65984ad s2c4-none-r1.json: 4096 words, 46 distinct, max 0xffe8, server pid 9480 stopped
+  s2c4-none-r2 rc=0 exe sha256 35794bdce65984ad s2c4-none-r2.json: 4096 words, 46 distinct, max 0xffe8, server pid 25500 stopped
+  s2t-none-r1 rc=0 exe sha256 3573c3337d0fe233 s2t-none-r1.json: 4096 words, 46 distinct, max 0xffe8, server pid 20184 stopped
+  s2t-none-r2 rc=0 exe sha256 3573c3337d0fe233 s2t-none-r2.json: 4096 words, 46 distinct, max 0xffe8, server pid 17692 stopped
+  s2t-sdl3-r1 rc=0 exe sha256 c69d2d1039baf5c8 s2t-sdl3-r1.json: 4096 words, 46 distinct, max 0xffe8, server pid 4748 stopped
+  s2t-sdl3-r2 rc=0 exe sha256 c69d2d1039baf5c8 s2t-sdl3-r2.json: 4096 words, 46 distinct, max 0xffe8, server pid 2364 stopped
+  base-none-r1 rc=0 exe sha256 d3268313f08a98eb base-none-r1.json: 4096 words, 46 distinct, max 0xe0, server pid 14136 stopped
+  base-none-r2 rc=0 exe sha256 d3268313f08a98eb base-none-r2.json: 4096 words, 46 distinct, max 0xe0, server pid 22372 stopped
+s2c1-none: loaded True/True, r1==r2 True, 4096 words; vs base-sdl3-r1: 0 of 4096 differ (46 distinct colours on the wire)
+s2c4-none: loaded True/True, r1==r2 True, 4096 words; vs base-sdl3-r1: 0 of 4096 differ (46 distinct colours on the wire)
+s2t-none: loaded True/True, r1==r2 True, 4096 words; vs base-sdl3-r1: 0 of 4096 differ (46 distinct colours on the wire)
+s2t-sdl3: loaded True/True, r1==r2 True, 4096 words; vs base-sdl3-r1: 0 of 4096 differ (46 distinct colours on the wire)
+base-none: loaded True/True, r1==r2 True, 4096 words; vs base-sdl3-r1: 4096 of 4096 differ (46 distinct colours on the wire; sent/expected 0x00a2->0x2280, 0x0061->0x08ae, 0x00a4->0x4381)
+== srv_batch 2026-12-12T07:11:02+01:00: x3rb-X32-s3 old-X32-s3 x3rb-none  (save srv.sve sha256 2fdc17154064386a)
+  x3rb-X32-s3-r1 rc=0 exe sha256 025a41b149ae72c6 x3rb-X32-s3-r1.json: 4096 words, 46 distinct, max 0xffe8, server pid 6944 stopped
+  x3rb-X32-s3-r2 rc=0 exe sha256 025a41b149ae72c6 x3rb-X32-s3-r2.json: 4096 words, 46 distinct, max 0xffe8, server pid 25812 stopped
+  old-X32-s3-r1 rc=0 exe sha256 27c9430de932736c old-X32-s3-r1.json: 4096 words, 46 distinct, max 0xffe8, server pid 14188 stopped
+  old-X32-s3-r2 rc=0 exe sha256 27c9430de932736c old-X32-s3-r2.json: 4096 words, 46 distinct, max 0xffe8, server pid 11592 stopped
+  x3rb-none-r1 rc=0 exe sha256 c3523dbe257b8b97 x3rb-none-r1.json: 4096 words, 46 distinct, max 0xffe8, server pid 23252 stopped
+  x3rb-none-r2 rc=0 exe sha256 c3523dbe257b8b97 x3rb-none-r2.json: 4096 words, 46 distinct, max 0xffe8, server pid 164 stopped
+x3rb-X32-s3: loaded True/True, r1==r2 True, 4096 words; vs base-sdl3-r1: 0 of 4096 differ (46 distinct colours on the wire)
+old-X32-s3: loaded True/True, r1==r2 True, 4096 words; vs base-sdl3-r1: 0 of 4096 differ (46 distinct colours on the wire)
+x3rb-none: loaded True/True, r1==r2 True, 4096 words; vs base-sdl3-r1: 0 of 4096 differ (46 distinct colours on the wire)

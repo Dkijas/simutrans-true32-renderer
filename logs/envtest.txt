@@ -1,0 +1,22 @@
+== envtest 2026-12-12T07:10:46+01:00 x3r makeobj e09f683b80a437cd x3 makeobj 91c51dc16bfaa2e0 png 47c96f4514c90e6a
+  A rc=0 MAKEOBJ_XR32_WRITE=1 size 11660 sha256 93022fc3648f244e deprecation-warnings 0
+  A2 rc=0 MAKEOBJ_XR32_WRITE=1 size 11660 sha256 93022fc3648f244e deprecation-warnings 0
+  B rc=0 STLAB_XR32_WRITE=1 size 11660 sha256 93022fc3648f244e deprecation-warnings 1
+  C rc=0  size 7057 sha256 69008e5db4c9d0d6 deprecation-warnings 0
+  D rc=0 MAKEOBJ_XR32_WRITE=0 STLAB_XR32_WRITE=1 size 7057 sha256 69008e5db4c9d0d6 deprecation-warnings 0
+  E rc=0 STLAB_XR32_WRITE=1 size 11660 sha256 93022fc3648f244e deprecation-warnings 0
+  F rc=0 MAKEOBJ_XR32_WRITE=1 MAKEOBJ_XR32_DEFLATE=0 size 20333 sha256 3e8126824b5382d9 deprecation-warnings 0
+  G rc=0 MAKEOBJ_XR32_WRITE=1 STLAB_XR32_DEFLATE=0 size 20333 sha256 3e8126824b5382d9 deprecation-warnings 1
+  H rc=0 STLAB_XR32_WRITE=1 STLAB_XR32_DEFLATE=0 size 20333 sha256 3e8126824b5382d9 deprecation-warnings 0
+-- expected IDENTICAL
+  A == A2: IDENTICAL
+  A == B: IDENTICAL
+  C == D: IDENTICAL
+  A == E: IDENTICAL
+  F == G: IDENTICAL
+  F == H: IDENTICAL
+-- expected DIFFERENT (controls)
+  A == C: DIFFERENT
+  A == F: DIFFERENT
+-- B's warning: Warning: xr32_makeobj_getenv:	STLAB_XR32_WRITE is deprecated, use MAKEOBJ_XR32_WRITE
+ENVTEST_DONE

@@ -1,0 +1,18 @@
+== suites 2026-12-12T06:35:32+01:00: tests tree = svn r12425:tests c911ea7d47b0a5aaa3d947150de13ba7efd72bad
+suite control-base-sdl3: FAIL (FAILED, last counter [1/310], tests listed 310) exe 530633cac69618d8
+suite base-sdl3: PASS (COMPLETED, last counter [309/309], tests listed 309) exe 530633cac69618d8
+suite s2t-sdl3: PASS (COMPLETED, last counter [309/309], tests listed 309) exe c69d2d1039baf5c8
+suite base-sdl2: PASS (COMPLETED, last counter [309/309], tests listed 309) exe dae8faf23c3c81da
+suite s2t-sdl2: PASS (COMPLETED, last counter [309/309], tests listed 309) exe 04863ed9d983ecd9
+SUITES_DONE
+== suites 2026-12-12T07:00:21+01:00: tests tree = svn r12425:tests c911ea7d47b0a5aaa3d947150de13ba7efd72bad
+suite control-old-X32-s3: FAIL (FAILED, last counter [1/310], tests listed 310) exe 27c9430de932736c
+suite old-X32-s3: PASS (COMPLETED, last counter [309/309], tests listed 309) exe 27c9430de932736c
+suite old-X32-s2: PASS (COMPLETED, last counter [309/309], tests listed 309) exe 1ca7753ca48671ce
+SUITES_DONE
+== suites 2026-12-12T07:10:57+01:00: tests tree = svn r12425:tests c911ea7d47b0a5aaa3d947150de13ba7efd72bad
+suite control-x3rb-X32-s3: FAIL (FAILED, last counter [1/310], tests listed 310) exe 025a41b149ae72c6
+suite x3rb-X32-s3: PASS (COMPLETED, last counter [309/309], tests listed 309) exe 025a41b149ae72c6
+suite x3rb-X32-s2: PASS (COMPLETED, last counter [309/309], tests listed 309) exe 064de67367ed04da
+suite x3rb-X16-s3: PASS (COMPLETED, last counter [309/309], tests listed 309) exe 0c0c5c263c809f93
+SUITES_DONE

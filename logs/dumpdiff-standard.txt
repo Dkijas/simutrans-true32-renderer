@@ -1,0 +1,40 @@
+== dumpdiff 2026-12-12T06:48:04+01:00 (rc of dumpdiff: 1 = record streams differ)
+pak128.german-25c-NK s2t-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+    rc=0
+pak128.german-25c-NK CONTROL r12423-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-LA s2t-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+    rc=0
+pak128.german-25c-LA CONTROL r12423-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 4 spA 4 spB 0 | differing words 4
+pak128.german-25c-AM s2t-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+    rc=0
+pak128.german-25c-AM CONTROL r12423-vs-r12425: A rec 2014 words 8892560 diff 309084 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 309084
+pak128.german-25c-TA s2t-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+    rc=0
+pak128.german-25c-TA CONTROL r12423-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 27 spA 3 spB 0 | differing words 27
+pak64.german s2t-vs-r12425: A rec 464 words 527123 diff 0 spA 0 spB 0 ; B rec 75 words 85200 diff 0 spA 0 spB 0 ; T rec 120 words 136320 diff 0 spA 0 spB 0 | differing words 0
+    rc=0
+pak64.german CONTROL r12423-vs-r12425: A rec 464 words 527123 diff 12362 spA 0 spB 0 ; B rec 75 words 85200 diff 0 spA 0 spB 0 ; T rec 120 words 136320 diff 40 spA 40 spB 0 | differing words 12402
+pak128.german-25c s2t-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+    rc=0
+pak128.german-25c CONTROL r12423-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-NK1 s2t-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+    rc=0
+pak128.german-25c-NK1 CONTROL r12423-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-LA1 s2t-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+    rc=0
+pak128.german-25c-LA1 CONTROL r12423-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-TK s2t-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+    rc=0
+pak128.german-25c-TK CONTROL r12423-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 213 spA 213 spB 0 | differing words 213
+pak128.german-25c-TK1 s2t-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+    rc=0
+pak128.german-25c-TK1 CONTROL r12423-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-TW s2t-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 768 spB 768 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+    rc=0
+pak128.german-25c-TW CONTROL r12423-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 768 spB 768 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak128.german-25c-LB s2t-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+    rc=0
+pak128.german-25c-LB CONTROL r12423-vs-r12425: A rec 2014 words 8892560 diff 0 spA 0 spB 0 ; B rec 2080 words 9183840 diff 0 spA 0 spB 0 ; T rec 520 words 2295960 diff 0 spA 0 spB 0 | differing words 0
+pak48.Excentrique s2t-vs-r12425: A rec 464 words 314191 diff 0 spA 0 spB 0 ; B rec 15 words 10156 diff 0 spA 0 spB 0 ; T rec 120 words 81248 diff 0 spA 0 spB 0 | differing words 0
+    rc=0
+pak48.Excentrique CONTROL r12423-vs-r12425: A rec 464 words 314191 diff 6554 spA 0 spB 0 ; B rec 15 words 10156 diff 0 spA 0 spB 0 ; T rec 120 words 81248 diff 0 spA 0 spB 0 | differing words 6554
